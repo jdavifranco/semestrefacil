@@ -6,24 +6,21 @@ import 'package:semestrefacil/domain/activities/use_cases/add_activity.dart';
 import 'package:semestrefacil/domain/activities/use_cases/get_activity.dart';
 import 'package:semestrefacil/domain/activities/use_cases/update_activity.dart';
 import 'package:semestrefacil/domain/disciplines/models/discipline.dart';
-import 'package:semestrefacil/domain/disciplines/repository/disciplines_repository.dart';
+import 'package:semestrefacil/domain/disciplines/use_cases/add_discipline.dart';
 import 'package:semestrefacil/domain/disciplines/use_cases/get_disciplines.dart';
 import 'package:semestrefacil/presentation/screens/activity_form/activity_form_bloc.dart';
 import 'package:semestrefacil/presentation/screens/activity_form/activity_form_screen.dart';
 
 import '../../fake_activities_repository.dart';
+import '../../fake_disciplines_repository.dart';
 import '../../pump_screen.dart';
 
 const _math = Discipline(id: 'math', name: 'Cálculo II', colorIndex: 0);
 const _database = Discipline(id: 'db', name: 'Banco de Dados', colorIndex: 1);
 
-class _FakeDisciplinesRepository implements DisciplinesRepository {
-  @override
-  Future<List<Discipline>> getDisciplines() async => const [_math, _database];
-}
-
 void main() {
   late FakeActivitiesRepository repository;
+  late FakeDisciplinesRepository disciplines;
 
   Activity existing({DateTime? date}) => Activity(
     id: '1',
@@ -37,13 +34,16 @@ void main() {
     WidgetTester tester, {
     Activity? activity,
     String? activityId,
+    List<Discipline> savedDisciplines = const [_math, _database],
   }) async {
     repository = FakeActivitiesRepository([?activity]);
+    disciplines = FakeDisciplinesRepository(savedDisciplines);
     final bloc = ActivityFormBloc(
-      GetDisciplines(_FakeDisciplinesRepository()),
+      GetDisciplines(disciplines),
       GetActivity(repository),
       AddActivity(repository),
       UpdateActivity(repository),
+      AddDiscipline(disciplines),
       activityId: activityId ?? activity?.id,
     )..init();
     addTearDown(bloc.close);
@@ -74,6 +74,54 @@ void main() {
     expect(find.text('Escolha a disciplina.'), findsOneWidget);
     expect(find.text('Escolha a data.'), findsOneWidget);
     expect(repository.activities, isEmpty);
+  });
+
+  testWidgets('creates a discipline and picks it', (tester) async {
+    final bloc = await pumpForm(tester, savedDisciplines: const []);
+    expect(find.text('Crie uma disciplina primeiro'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Nova disciplina'));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(BottomSheet);
+    await tester.enterText(
+      find.descendant(of: sheet, matching: find.byType(TextField)),
+      'Redes de Computadores',
+    );
+    await tester.tap(find.text('Criar disciplina'));
+    await tester.pumpAndSettle();
+
+    expect(sheet, findsNothing);
+    expect(find.text('Redes de Computadores'), findsOneWidget);
+    expect(disciplines.disciplines.single.name, 'Redes de Computadores');
+
+    expect(bloc.state.discipline?.name, 'Redes de Computadores');
+  });
+
+  testWidgets('will not create a discipline the student already has', (
+    tester,
+  ) async {
+    await pumpForm(tester);
+
+    await tester.tap(find.widgetWithText(TextButton, 'Nova disciplina'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(TextField),
+      ),
+      'banco de dados',
+    );
+    await tester.pump();
+    expect(
+      find.text('Você já tem uma disciplina com esse nome.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Criar disciplina'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(BottomSheet), findsOneWidget);
+    expect(disciplines.disciplines, hasLength(2));
   });
 
   testWidgets('starts an edit from the saved values', (tester) async {

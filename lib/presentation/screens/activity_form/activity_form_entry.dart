@@ -26,6 +26,7 @@ class ActivityFormEntry extends StatelessWidget {
         getIt(),
         getIt(),
         getIt(),
+        getIt(),
         activityId: activityId,
       )..init(),
       child: const ActivityFormScreen(),

@@ -63,6 +63,23 @@ class SyllabusUploadBloc extends Cubit<SyllabusUploadState> {
     );
   }
 
+  void markSaved(SyllabusFile file, int count) {
+    emit(
+      state.copyWith(
+        uploads: [
+          for (final upload in state.uploads)
+            upload.file.id == file.id
+                ? SyllabusUpload(
+                    file: file,
+                    reading: upload.reading,
+                    savedCount: count,
+                  )
+                : upload,
+        ],
+      ),
+    );
+  }
+
   void _read(SyllabusFile file) {
     _readings.remove(file.id)?.cancel();
     _readings[file.id] = _readSyllabusFile(file).listen(

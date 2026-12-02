@@ -8,10 +8,12 @@ import 'package:semestrefacil/presentation/theme/extensions.dart';
 
 import '../../../domain/activities/models/activity.dart';
 import '../../../generated/l10n.dart';
+import '../../widgets/activity_type_display.dart';
 import '../../widgets/centered_message.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/error_view.dart';
 import '../activity_form/activity_form_entry.dart';
+import '../calendar/calendar_entry.dart';
 import '../syllabus_upload/syllabus_upload_entry.dart';
 import 'activities_bloc.dart';
 import 'activities_effect.dart';
@@ -60,6 +62,8 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     }
   }
 
+  void _seeCalendar() => context.push(CalendarEntry.path);
+
   void _addSyllabus() => context.push(SyllabusUploadEntry.path);
 
   void _addActivity() => context.push(ActivityFormEntry.path);
@@ -84,6 +88,11 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
       appBar: AppBar(
         title: Text(s.activitiesTitle),
         actions: [
+          IconButton(
+            onPressed: _seeCalendar,
+            tooltip: s.calendarTitle,
+            icon: const Icon(Icons.calendar_month_outlined),
+          ),
           IconButton(
             onPressed: _addSyllabus,
             tooltip: s.activitiesAddSyllabus,
@@ -502,18 +511,6 @@ class _ActivityTile extends StatelessWidget {
     final typography = context.typography;
     final isPast = daysUntil < 0;
     final weekday = _dateText(context, DateFormat.E, activity.date);
-    final (typeIcon, typeLabel) = switch (activity.type) {
-      ActivityType.exam => (Icons.edit_note_rounded, s.activityTypeExam),
-      ActivityType.assignment => (
-        Icons.assignment_outlined,
-        s.activityTypeAssignment,
-      ),
-      ActivityType.exerciseList => (
-        Icons.format_list_numbered_rounded,
-        s.activityTypeExerciseList,
-      ),
-    };
-
     return InkWell(
       onTap: onEdit,
       child: Padding(
@@ -548,11 +545,15 @@ class _ActivityTile extends StatelessWidget {
                       Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(typeIcon, size: 16, color: colors.textSecondary),
+                          Icon(
+                            activity.type.icon,
+                            size: 16,
+                            color: colors.textSecondary,
+                          ),
                           const SizedBox(width: 4),
                           Flexible(
                             child: Text(
-                              '$typeLabel · $weekday',
+                              '${activity.type.label(s)} · $weekday',
                               style: typography.caption,
                             ),
                           ),

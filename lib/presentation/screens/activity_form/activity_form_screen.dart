@@ -6,11 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:semestrefacil/presentation/theme/extensions.dart';
 
-import '../../../domain/activities/models/activity.dart';
 import '../../../domain/disciplines/models/discipline.dart';
 import '../../../generated/l10n.dart';
+import '../../widgets/activity_type_display.dart';
 import '../../widgets/bottom_action_bar.dart';
+import '../../widgets/date_field.dart';
 import '../../widgets/default_snackbar.dart';
+import '../../widgets/discipline_sheet.dart';
 import '../../widgets/error_view.dart';
 import 'activity_form_bloc.dart';
 import 'activity_form_effect.dart';
@@ -115,20 +117,24 @@ class _ActivityFormState extends State<_ActivityForm> {
   }
 
   Future<void> _pickDate() async {
-    final today = DateTime.now();
-    final current = widget.state.date;
-    final oldest = DateTime(today.year - 1, today.month, today.day);
-    final newest = DateTime(today.year + 2, today.month, today.day);
-
-    final date = await showDatePicker(
-      context: context,
-      initialDate: current ?? today,
-      // Widened when needed: the picker rejects a date outside its range.
-      firstDate: current != null && current.isBefore(oldest) ? current : oldest,
-      lastDate: current != null && current.isAfter(newest) ? current : newest,
+    final date = await showActivityDatePicker(
+      context,
+      current: widget.state.date,
     );
     if (!mounted || date == null) return;
     widget.bloc.changeDate(date);
+  }
+
+  Future<void> _addDiscipline() async {
+    final input = await showDisciplineSheet(
+      context,
+      disciplines: widget.state.disciplines,
+    );
+    if (!mounted || input == null) return;
+    await widget.bloc.addDiscipline(
+      name: input.name,
+      colorIndex: input.colorIndex,
+    );
   }
 
   @override
@@ -144,7 +150,10 @@ class _ActivityFormState extends State<_ActivityForm> {
       children: [
         _Field(
           label: s.activityFormType,
-          child: _TypeChips(selected: state.type, onSelected: bloc.changeType),
+          child: ActivityTypeChips(
+            selected: state.type,
+            onSelected: bloc.changeType,
+          ),
         ),
         _Field(
           label: s.activityFormName,
@@ -166,18 +175,29 @@ class _ActivityFormState extends State<_ActivityForm> {
         ),
         _Field(
           label: s.activityFormDiscipline,
-          child: _DisciplineDropdown(
-            disciplines: state.disciplines,
-            selected: state.discipline,
-            onSelected: bloc.changeDiscipline,
-            errorText: state.showErrors && state.discipline == null
-                ? s.activityFormDisciplineRequired
-                : null,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              _DisciplineDropdown(
+                disciplines: state.disciplines,
+                selected: state.discipline,
+                onSelected: bloc.changeDiscipline,
+                errorText: state.showErrors && state.discipline == null
+                    ? s.activityFormDisciplineRequired
+                    : null,
+              ),
+              const SizedBox(height: 4),
+              TextButton.icon(
+                onPressed: _addDiscipline,
+                icon: const Icon(Icons.add_rounded),
+                label: Text(s.disciplinesAdd),
+              ),
+            ],
           ),
         ),
         _Field(
           label: s.activityFormDate,
-          child: _DateField(
+          child: DateField(
             text: date == null
                 ? null
                 : DateFormat.yMMMMEEEEd(locale).format(date),
@@ -223,36 +243,6 @@ class _Field extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 
-class _TypeChips extends StatelessWidget {
-  final ActivityType selected;
-  final ValueChanged<ActivityType> onSelected;
-
-  const _TypeChips({required this.selected, required this.onSelected});
-
-  @override
-  Widget build(BuildContext context) {
-    final s = S.of(context);
-
-    return Wrap(
-      spacing: 8,
-      children: [
-        for (final type in ActivityType.values)
-          ChoiceChip(
-            selected: type == selected,
-            onSelected: (_) => onSelected(type),
-            label: Text(switch (type) {
-              ActivityType.exam => s.activityTypeExam,
-              ActivityType.assignment => s.activityTypeAssignment,
-              ActivityType.exerciseList => s.activityTypeExerciseList,
-            }),
-          ),
-      ],
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-
 class _DisciplineDropdown extends StatelessWidget {
   final List<Discipline> disciplines;
   final Discipline? selected;
@@ -274,9 +264,14 @@ class _DisciplineDropdown extends StatelessWidget {
     // Keyed by id: disciplines read at different times are different objects.
     // With an aligned dropdown, the menu is as wide as the field and the field's
     // horizontal padding comes from the button.
+    final hintStyle = typography.body.copyWith(color: colors.textSecondary);
+
     return ButtonTheme(
       alignedDropdown: true,
       child: DropdownButtonFormField<String>(
+        // The field only reads its initial value: a new key shows a discipline
+        // picked from outside the menu, as one just created.
+        key: ValueKey(selected?.id),
         initialValue: selected?.id,
         onChanged: (id) => onSelected(
           disciplines.where((discipline) => discipline.id == id).firstOrNull,
@@ -284,9 +279,11 @@ class _DisciplineDropdown extends StatelessWidget {
         isExpanded: true,
         itemHeight: null,
         style: typography.body,
-        hint: Text(
-          S.of(context).activityFormDisciplineHint,
-          style: typography.body.copyWith(color: colors.textSecondary),
+        hint: Text(S.of(context).activityFormDisciplineHint, style: hintStyle),
+        // No disciplines, no menu to open.
+        disabledHint: Text(
+          S.of(context).activityFormNoDisciplines,
+          style: hintStyle,
         ),
         borderRadius: BorderRadius.circular(12),
         decoration: InputDecoration(
@@ -313,50 +310,6 @@ class _DisciplineDropdown extends StatelessWidget {
               ),
             ),
         ],
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-
-class _DateField extends StatelessWidget {
-  /// The chosen date, or null when there is none yet.
-  final String? text;
-  final VoidCallback onTap;
-  final String? errorText;
-
-  const _DateField({
-    required this.text,
-    required this.onTap,
-    required this.errorText,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-
-    return Semantics(
-      button: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
-        child: InputDecorator(
-          decoration: InputDecoration(
-            errorText: errorText,
-            suffixIcon: Icon(
-              Icons.calendar_today_rounded,
-              size: 20,
-              color: colors.textSecondary,
-            ),
-          ),
-          child: Text(
-            text ?? S.of(context).activityFormDateHint,
-            style: context.typography.body.copyWith(
-              color: text == null ? colors.textSecondary : colors.textPrimary,
-            ),
-          ),
-        ),
       ),
     );
   }

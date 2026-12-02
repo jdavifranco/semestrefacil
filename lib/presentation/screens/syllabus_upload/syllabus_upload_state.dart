@@ -5,9 +5,14 @@ class SyllabusUpload {
   final SyllabusFile file;
   final SyllabusReading reading;
 
+  /// How many activities the student saved from this file. Null until the
+  /// dates are reviewed.
+  final int? savedCount;
+
   const SyllabusUpload({
     required this.file,
     this.reading = const SyllabusReadingInProgress(0),
+    this.savedCount,
   });
 }
 
@@ -22,13 +27,9 @@ class SyllabusUploadState {
   bool get isReading =>
       uploads.any((upload) => upload.reading is SyllabusReadingInProgress);
 
-  bool get hasDone =>
-      uploads.any((upload) => upload.reading is SyllabusReadingDone);
-
-  int get dateCount => uploads.fold(0, (total, upload) {
-    final reading = upload.reading;
-    return total + (reading is SyllabusReadingDone ? reading.dateCount : 0);
-  });
+  /// Activities saved from every file.
+  int get savedCount =>
+      uploads.fold(0, (total, upload) => total + (upload.savedCount ?? 0));
 
   SyllabusUploadState copyWith({
     bool? isPicking,

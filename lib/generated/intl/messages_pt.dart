@@ -33,12 +33,40 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m4(title) => "Opções de ${title}";
 
-  static String m5(count) =>
+  static String m5(color) =>
+      "${Intl.select(color, {'green': 'Verde', 'blue': 'Azul', 'red': 'Vermelho', 'purple': 'Roxo', 'amber': 'Âmbar', 'other': 'Azul-petróleo'})}";
+
+  static String m6(count) =>
+      "${Intl.plural(count, zero: 'A disciplina vai sair da sua lista. Não dá para desfazer.', one: 'A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.', other: 'A disciplina e as ${count} atividades dela vão sair da sua lista. Não dá para desfazer.')}";
+
+  static String m7(name) => "Excluir ${name}?";
+
+  static String m8(name) => "Opções de ${name}";
+
+  static String m9(title) => "Corrigir ${title}";
+
+  static String m10(title) => "Incluir ${title}";
+
+  static String m11(dates) =>
+      "O plano também cita ${dates}. Confira qual vale.";
+
+  static String m12(count) =>
+      "${Intl.plural(count, zero: 'Selecione uma atividade', one: 'Salvar ${count} atividade', other: 'Salvar ${count} atividades')}";
+
+  static String m13(count, discipline) =>
+      "${Intl.plural(count, one: '${count} atividade salva em ${discipline}.', other: '${count} atividades salvas em ${discipline}.')}";
+
+  static String m14(selected, total) => "Selecionadas: ${selected} de ${total}";
+
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'Nenhuma data encontrada', one: '${count} data encontrada', other: '${count} datas encontradas')}";
 
-  static String m6(percent) => "Lendo o plano… ${percent}%";
+  static String m16(percent) => "Lendo o plano… ${percent}%";
 
-  static String m7(name) => "Remover ${name}";
+  static String m17(name) => "Remover ${name}";
+
+  static String m18(count) =>
+      "${Intl.plural(count, zero: 'Nenhuma atividade salva', one: '${count} atividade salva', other: '${count} atividades salvas')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -114,6 +142,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "activityFormNewTitle": MessageLookupByLibrary.simpleMessage(
       "Nova atividade",
     ),
+    "activityFormNoDisciplines": MessageLookupByLibrary.simpleMessage(
+      "Crie uma disciplina primeiro",
+    ),
     "activityFormSave": MessageLookupByLibrary.simpleMessage("Salvar"),
     "activityFormType": MessageLookupByLibrary.simpleMessage("Tipo"),
     "activityInDays": m3,
@@ -126,7 +157,63 @@ class MessageLookup extends MessageLookupByLibrary {
     "activityTypeExam": MessageLookupByLibrary.simpleMessage("Prova"),
     "activityTypeExerciseList": MessageLookupByLibrary.simpleMessage("Lista"),
     "appTitle": MessageLookupByLibrary.simpleMessage("SemestreFácil"),
+    "calendarBackToToday": MessageLookupByLibrary.simpleMessage(
+      "Voltar para hoje",
+    ),
+    "calendarEmptyDay": MessageLookupByLibrary.simpleMessage(
+      "Nada marcado neste dia.",
+    ),
+    "calendarEmptyMonth": MessageLookupByLibrary.simpleMessage(
+      "Nada marcado neste mês.",
+    ),
+    "calendarNextMonth": MessageLookupByLibrary.simpleMessage("Próximo mês"),
+    "calendarPreviousMonth": MessageLookupByLibrary.simpleMessage(
+      "Mês anterior",
+    ),
+    "calendarTitle": MessageLookupByLibrary.simpleMessage("Calendário"),
+    "calendarWholeMonth": MessageLookupByLibrary.simpleMessage("Mês inteiro"),
     "cancel": MessageLookupByLibrary.simpleMessage("Cancelar"),
+    "disciplineColor": MessageLookupByLibrary.simpleMessage("Cor"),
+    "disciplineColorName": m5,
+    "disciplineCreate": MessageLookupByLibrary.simpleMessage(
+      "Criar disciplina",
+    ),
+    "disciplineCreated": MessageLookupByLibrary.simpleMessage(
+      "Disciplina criada.",
+    ),
+    "disciplineDelete": MessageLookupByLibrary.simpleMessage("Excluir"),
+    "disciplineDeleteMessage": m6,
+    "disciplineDeleteTitle": m7,
+    "disciplineDeleted": MessageLookupByLibrary.simpleMessage(
+      "Disciplina excluída.",
+    ),
+    "disciplineEdit": MessageLookupByLibrary.simpleMessage("Editar"),
+    "disciplineName": MessageLookupByLibrary.simpleMessage("Nome"),
+    "disciplineNameHint": MessageLookupByLibrary.simpleMessage(
+      "Ex.: Cálculo Diferencial e Integral I",
+    ),
+    "disciplineNameInUse": MessageLookupByLibrary.simpleMessage(
+      "Você já tem uma disciplina com esse nome.",
+    ),
+    "disciplineNameRequired": MessageLookupByLibrary.simpleMessage(
+      "Informe o nome da disciplina.",
+    ),
+    "disciplineOptions": m8,
+    "disciplineSave": MessageLookupByLibrary.simpleMessage("Salvar"),
+    "disciplineSaved": MessageLookupByLibrary.simpleMessage(
+      "Disciplina salva.",
+    ),
+    "disciplineSheetEditTitle": MessageLookupByLibrary.simpleMessage(
+      "Editar disciplina",
+    ),
+    "disciplinesAdd": MessageLookupByLibrary.simpleMessage("Nova disciplina"),
+    "disciplinesEmptyMessage": MessageLookupByLibrary.simpleMessage(
+      "Crie as disciplinas do semestre aqui, ou adicione um plano de ensino: a disciplina dele é criada junto com as datas.",
+    ),
+    "disciplinesEmptyTitle": MessageLookupByLibrary.simpleMessage(
+      "Nenhuma disciplina ainda",
+    ),
+    "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Disciplinas"),
     "homeAddSyllabus": MessageLookupByLibrary.simpleMessage(
       "Adicionar plano de ensino",
     ),
@@ -134,15 +221,43 @@ class MessageLookup extends MessageLookupByLibrary {
       "Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.",
     ),
     "homeSeeActivities": MessageLookupByLibrary.simpleMessage("Ver atividades"),
+    "homeSeeCalendar": MessageLookupByLibrary.simpleMessage("Ver calendário"),
+    "homeSeeDisciplines": MessageLookupByLibrary.simpleMessage(
+      "Ver disciplinas",
+    ),
     "homeTitle": MessageLookupByLibrary.simpleMessage(
       "Seu semestre em um só lugar",
     ),
+    "reviewDiscipline": MessageLookupByLibrary.simpleMessage("Disciplina"),
+    "reviewDisciplineExisting": MessageLookupByLibrary.simpleMessage(
+      "Você já tem essa disciplina. As atividades vão entrar nela.",
+    ),
+    "reviewDisciplineRequired": MessageLookupByLibrary.simpleMessage(
+      "Informe a disciplina.",
+    ),
+    "reviewEdit": m9,
+    "reviewEditDone": MessageLookupByLibrary.simpleMessage("Pronto"),
+    "reviewEditTitle": MessageLookupByLibrary.simpleMessage(
+      "Corrigir atividade",
+    ),
+    "reviewInclude": m10,
+    "reviewIntro": MessageLookupByLibrary.simpleMessage(
+      "Confira com o plano de ensino. Desmarque o que não quiser salvar e toque em uma atividade para corrigir.",
+    ),
+    "reviewOtherDates": m11,
+    "reviewSave": m12,
+    "reviewSaved": m13,
+    "reviewSelectedCount": m14,
+    "reviewTitle": MessageLookupByLibrary.simpleMessage("Revisar datas"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Algo deu errado. Tente novamente.",
     ),
-    "syllabusDatesFound": m5,
+    "syllabusDatesFound": m15,
     "syllabusFailed": MessageLookupByLibrary.simpleMessage(
       "Não foi possível ler este PDF.",
+    ),
+    "syllabusNoDatesHint": MessageLookupByLibrary.simpleMessage(
+      "Se o PDF for uma foto ou digitalização, cadastre as datas à mão.",
     ),
     "syllabusOfficialNote": MessageLookupByLibrary.simpleMessage(
       "Confira as datas encontradas: o plano oficial e os avisos do professor prevalecem.",
@@ -160,8 +275,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "syllabusPrivacyNote": MessageLookupByLibrary.simpleMessage(
       "Os PDFs ficam só neste aparelho, para seu uso pessoal.",
     ),
-    "syllabusReading": m6,
-    "syllabusRemove": m7,
+    "syllabusReading": m16,
+    "syllabusRemove": m17,
+    "syllabusReview": MessageLookupByLibrary.simpleMessage("Revisar e salvar"),
+    "syllabusSaved": m18,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "Ver atividades",
     ),

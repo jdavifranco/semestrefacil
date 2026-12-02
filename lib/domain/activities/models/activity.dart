@@ -31,3 +31,18 @@ class Activity {
     return to.difference(from).inDays;
   }
 }
+
+/// An activity not saved yet.
+class NewActivity {
+  final Discipline discipline;
+  final ActivityType type;
+  final String title;
+  final DateTime date;
+
+  const NewActivity({
+    required this.discipline,
+    required this.type,
+    required this.title,
+    required this.date,
+  });
+}

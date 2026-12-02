@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:semestrefacil/generated/l10n.dart';
 import 'package:semestrefacil/presentation/theme/app_theme.dart';
 
@@ -18,6 +19,25 @@ Future<void> pumpScreen(WidgetTester tester, Widget child) async {
       ],
       supportedLocales: S.delegate.supportedLocales,
       home: child,
+    ),
+  );
+  await tester.pump();
+}
+
+/// Pumps [router] with the app's theme and strings, in Portuguese.
+Future<void> pumpRouter(WidgetTester tester, GoRouter router) async {
+  await tester.pumpWidget(
+    MaterialApp.router(
+      locale: const Locale('pt'),
+      theme: AppTheme.lightTheme,
+      localizationsDelegates: const [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: S.delegate.supportedLocales,
+      routerConfig: router,
     ),
   );
   await tester.pump();

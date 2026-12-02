@@ -3,11 +3,15 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:semestrefacil/domain/activities/models/activity.dart';
+import 'package:semestrefacil/domain/syllabus/models/syllabus_draft.dart';
 import 'package:semestrefacil/domain/syllabus/models/syllabus_file.dart';
 import 'package:semestrefacil/domain/syllabus/models/syllabus_reading.dart';
 import 'package:semestrefacil/domain/syllabus/repository/syllabus_repository.dart';
 import 'package:semestrefacil/domain/syllabus/use_cases/pick_syllabus_file.dart';
 import 'package:semestrefacil/domain/syllabus/use_cases/read_syllabus_file.dart';
+import 'package:semestrefacil/presentation/screens/syllabus_review/syllabus_review_entry.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_bloc.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_screen.dart';
 
@@ -36,8 +40,30 @@ const _calculus = SyllabusFile(
   id: '1',
   name: 'calculo.pdf',
   sizeInBytes: 1250 * 1024,
+  path: '/cache/calculo.pdf',
 );
-const _database = SyllabusFile(id: '2', name: 'bd.pdf', sizeInBytes: 96 * 1024);
+const _database = SyllabusFile(
+  id: '2',
+  name: 'bd.pdf',
+  sizeInBytes: 96 * 1024,
+  path: '/cache/bd.pdf',
+);
+
+SyllabusReadingDone _done(String disciplineName, int dateCount) {
+  return SyllabusReadingDone(
+    SyllabusDraft(
+      disciplineName: disciplineName,
+      activities: [
+        for (var day = 1; day <= dateCount; day++)
+          SuggestedActivity(
+            type: ActivityType.exam,
+            title: 'Prova $day',
+            date: DateTime(2026, 10, day),
+          ),
+      ],
+    ),
+  );
+}
 
 void main() {
   late _FakeSyllabusRepository repository;
@@ -100,30 +126,94 @@ void main() {
     expect(find.text('Lendo o plano… 45%'), findsOneWidget);
     expect(bottomButton(tester).onPressed, isNull);
 
-    await read(
-      tester,
-      _calculus,
-      const SyllabusReadingDone(disciplineName: 'Cálculo II', dateCount: 3),
-    );
+    await read(tester, _calculus, _done('Cálculo II', 3));
 
     expect(find.text('Cálculo II'), findsOneWidget);
-    expect(find.text('Ver atividades'), findsOneWidget);
+    expect(find.text('3 datas encontradas'), findsOneWidget);
+    expect(find.text('Revisar e salvar'), findsOneWidget);
+    // Nothing is saved before the review.
+    expect(find.text('Ver atividades'), findsNothing);
     expect(bottomButton(tester).onPressed, isNotNull);
   });
 
-  testWidgets('adds up the dates of every file', (tester) async {
+  testWidgets('suggests adding the dates by hand when none is found', (
+    tester,
+  ) async {
     await pumpUpload(tester);
+    await pick(tester, _database);
+
+    await read(tester, _database, _done('Banco de Dados', 0));
+
+    expect(find.text('Nenhuma data encontrada'), findsOneWidget);
+    expect(find.textContaining('cadastre as datas à mão'), findsOneWidget);
+    expect(find.text('Revisar e salvar'), findsNothing);
+  });
+
+  testWidgets('adds up the activities saved from every file', (tester) async {
+    final bloc = await pumpUpload(tester);
 
     for (final (file, count) in [(_calculus, 3), (_database, 4)]) {
       await pick(tester, file);
-      await read(
-        tester,
-        file,
-        SyllabusReadingDone(disciplineName: file.id, dateCount: count),
-      );
+      await read(tester, file, _done(file.name, count));
+      bloc.markSaved(file, count);
     }
+    await tester.pumpAndSettle();
 
-    expect(find.text('7 datas encontradas'), findsOneWidget);
+    expect(find.text('3 atividades salvas'), findsOneWidget);
+    expect(find.text('Revisar e salvar'), findsNothing);
+    expect(find.text('7 atividades salvas'), findsOneWidget);
+    expect(find.text('Ver atividades'), findsOneWidget);
+  });
+
+  testWidgets('reviews the dates found and keeps what was saved', (
+    tester,
+  ) async {
+    repository = _FakeSyllabusRepository();
+    final bloc = SyllabusUploadBloc(
+      PickSyllabusFile(repository),
+      ReadSyllabusFile(repository),
+    );
+    addTearDown(bloc.close);
+    SyllabusDraft? reviewed;
+    final router = GoRouter(
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) => BlocProvider.value(
+            value: bloc,
+            child: const SyllabusUploadScreen(),
+          ),
+        ),
+        GoRoute(
+          path: SyllabusReviewEntry.path,
+          builder: (context, state) {
+            reviewed = state.extra as SyllabusDraft?;
+            return Scaffold(
+              body: TextButton(
+                onPressed: () => context.pop(2),
+                child: const Text('save two'),
+              ),
+            );
+          },
+        ),
+      ],
+    );
+    addTearDown(router.dispose);
+    await pumpRouter(tester, router);
+
+    await pick(tester, _calculus);
+    await read(tester, _calculus, _done('Cálculo II', 3));
+    await tester.tap(find.text('Revisar e salvar'));
+    await tester.pumpAndSettle();
+
+    expect(reviewed?.disciplineName, 'Cálculo II');
+    expect(reviewed?.activities, hasLength(3));
+
+    await tester.tap(find.text('save two'));
+    await tester.pumpAndSettle();
+
+    expect(bloc.state.uploads.single.savedCount, 2);
+    expect(find.text('2 atividades salvas'), findsNWidgets(2));
   });
 
   testWidgets('a failed reading can be retried', (tester) async {
@@ -196,10 +286,7 @@ void main() {
     await read(
       tester,
       _database,
-      const SyllabusReadingDone(
-        disciplineName: 'Fundamentos de Sistemas Distribuídos e Paralelos',
-        dateCount: 12,
-      ),
+      _done('Fundamentos de Sistemas Distribuídos e Paralelos', 12),
     );
 
     expect(tester.takeException(), isNull);

@@ -11,6 +11,8 @@ import '../../widgets/centered_message.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/error_view.dart';
 import '../activities/activities_entry.dart';
+import '../calendar/calendar_entry.dart';
+import '../disciplines/disciplines_entry.dart';
 import '../syllabus_upload/syllabus_upload_entry.dart';
 import 'home_bloc.dart';
 import 'home_effect.dart';
@@ -118,6 +120,22 @@ class _HomeWelcome extends StatelessWidget {
           child: OutlinedButton(
             onPressed: () => context.go(ActivitiesEntry.path),
             child: Text(s.homeSeeActivities),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => context.go(CalendarEntry.path),
+            child: Text(s.homeSeeCalendar),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SizedBox(
+          width: double.infinity,
+          child: OutlinedButton(
+            onPressed: () => context.go(DisciplinesEntry.path),
+            child: Text(s.homeSeeDisciplines),
           ),
         ),
       ],

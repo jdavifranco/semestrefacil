@@ -11,6 +11,8 @@
   "homeMessage": "Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.",
   "homeAddSyllabus": "Adicionar plano de ensino",
   "homeSeeActivities": "Ver atividades",
+  "homeSeeCalendar": "Ver calendário",
+  "homeSeeDisciplines": "Ver disciplinas",
 
   "activitiesTitle": "Atividades",
   "activitiesAdd": "Nova atividade",
@@ -58,6 +60,14 @@
   "activityDeleted": "Atividade excluída.",
   "activitySaved": "Atividade salva.",
 
+  "calendarTitle": "Calendário",
+  "calendarPreviousMonth": "Mês anterior",
+  "calendarNextMonth": "Próximo mês",
+  "calendarBackToToday": "Voltar para hoje",
+  "calendarWholeMonth": "Mês inteiro",
+  "calendarEmptyMonth": "Nada marcado neste mês.",
+  "calendarEmptyDay": "Nada marcado neste dia.",
+
   "activityFormNewTitle": "Nova atividade",
   "activityFormEditTitle": "Editar atividade",
   "activityFormType": "Tipo",
@@ -71,6 +81,7 @@
   "activityFormDateHint": "Escolha a data",
   "activityFormDateRequired": "Escolha a data.",
   "activityFormSave": "Salvar",
+  "activityFormNoDisciplines": "Crie uma disciplina primeiro",
 
   "syllabusTitle": "Planos de ensino",
   "syllabusPickTitle": "Adicione os PDFs do semestre",
@@ -93,5 +104,77 @@
     "placeholders": { "name": { "type": "String" } }
   },
   "syllabusPrivacyNote": "Os PDFs ficam só neste aparelho, para seu uso pessoal.",
-  "syllabusOfficialNote": "Confira as datas encontradas: o plano oficial e os avisos do professor prevalecem."
+  "syllabusOfficialNote": "Confira as datas encontradas: o plano oficial e os avisos do professor prevalecem.",
+
+  "syllabusReview": "Revisar e salvar",
+  "syllabusSaved": "{count, plural, =0{Nenhuma atividade salva} one{{count} atividade salva} other{{count} atividades salvas}}",
+  "@syllabusSaved": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "syllabusNoDatesHint": "Se o PDF for uma foto ou digitalização, cadastre as datas à mão.",
+  "reviewTitle": "Revisar datas",
+  "reviewIntro": "Confira com o plano de ensino. Desmarque o que não quiser salvar e toque em uma atividade para corrigir.",
+  "reviewDiscipline": "Disciplina",
+  "reviewDisciplineRequired": "Informe a disciplina.",
+  "reviewDisciplineExisting": "Você já tem essa disciplina. As atividades vão entrar nela.",
+  "reviewSelectedCount": "Selecionadas: {selected} de {total}",
+  "@reviewSelectedCount": {
+    "placeholders": { "selected": { "type": "int" }, "total": { "type": "int" } }
+  },
+  "reviewOtherDates": "O plano também cita {dates}. Confira qual vale.",
+  "@reviewOtherDates": {
+    "placeholders": { "dates": { "type": "String" } }
+  },
+  "reviewSave": "{count, plural, =0{Selecione uma atividade} one{Salvar {count} atividade} other{Salvar {count} atividades}}",
+  "@reviewSave": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "reviewSaved": "{count, plural, one{{count} atividade salva em {discipline}.} other{{count} atividades salvas em {discipline}.}}",
+  "@reviewSaved": {
+    "placeholders": { "count": { "type": "int" }, "discipline": { "type": "String" } }
+  },
+  "reviewInclude": "Incluir {title}",
+  "@reviewInclude": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "reviewEdit": "Corrigir {title}",
+  "@reviewEdit": {
+    "placeholders": { "title": { "type": "String" } }
+  },
+  "reviewEditTitle": "Corrigir atividade",
+  "reviewEditDone": "Pronto",
+
+  "disciplinesTitle": "Disciplinas",
+  "disciplinesAdd": "Nova disciplina",
+  "disciplinesEmptyTitle": "Nenhuma disciplina ainda",
+  "disciplinesEmptyMessage": "Crie as disciplinas do semestre aqui, ou adicione um plano de ensino: a disciplina dele é criada junto com as datas.",
+  "disciplineOptions": "Opções de {name}",
+  "@disciplineOptions": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "disciplineEdit": "Editar",
+  "disciplineDelete": "Excluir",
+  "disciplineDeleteTitle": "Excluir {name}?",
+  "@disciplineDeleteTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "disciplineDeleteMessage": "{count, plural, =0{A disciplina vai sair da sua lista. Não dá para desfazer.} one{A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.} other{A disciplina e as {count} atividades dela vão sair da sua lista. Não dá para desfazer.}}",
+  "@disciplineDeleteMessage": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "disciplineDeleted": "Disciplina excluída.",
+  "disciplineCreated": "Disciplina criada.",
+  "disciplineSaved": "Disciplina salva.",
+  "disciplineNameInUse": "Você já tem uma disciplina com esse nome.",
+  "disciplineSheetEditTitle": "Editar disciplina",
+  "disciplineName": "Nome",
+  "disciplineNameHint": "Ex.: Cálculo Diferencial e Integral I",
+  "disciplineNameRequired": "Informe o nome da disciplina.",
+  "disciplineColor": "Cor",
+  "disciplineColorName": "{color, select, green{Verde} blue{Azul} red{Vermelho} purple{Roxo} amber{Âmbar} other{Azul-petróleo}}",
+  "@disciplineColorName": {
+    "placeholders": { "color": { "type": "String" } }
+  },
+  "disciplineCreate": "Criar disciplina",
+  "disciplineSave": "Salvar"
 }
