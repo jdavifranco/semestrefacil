@@ -5,38 +5,38 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.12.0
-  flutter: '>=3.44.0'
+  sdk: ^3.13.0
+  flutter: '>=3.47.0'  # pdfrx 3 needs at least this
 
 dependencies:
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  intl: any
+  intl: any  # flutter_localizations pins the exact version
 
-  cupertino_icons: ^1.0.8
-  shared_preferences: ^2.5.4
-  drift: ^2.31.0
-  path_provider: ^2.1.5
+  cupertino_icons: ^2.0.0
+  shared_preferences: ^2.5.6
+  drift: ^2.35.4
+  path_provider: ^2.1.6
   path: ^1.9.1
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.3
   rxdart: ^0.28.0
-  go_router: ^17.5.0  # 18.0.0 pulls material_ui, whose MaterialApp is not the flutter/material.dart one
+  go_router: ^18.2.0  # looks for material_ui's MaterialApp, not ours: build every page with NavigationController.getPage
   get_it: ^9.3.0
   injectable: ^3.0.0
-  pdfrx: ^2.4.8
-  file_picker: ^13.4.1
+  pdfrx: ^3.5.0
+  file_picker: ^13.5.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  drift_dev: ^2.31.0
-  build_runner: ^2.11.1
-  intl_utils: ^2.8.7
-  injectable_generator: ^3.1.3
+  drift_dev: ^2.35.3
+  build_runner: ^2.16.2
+  intl_utils: ^2.8.17
+  injectable_generator: ^3.1.4
 
 flutter_intl:
   enabled: true

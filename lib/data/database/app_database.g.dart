@@ -882,22 +882,20 @@ typedef $$DisciplinesTableProcessedTableManager =
       DisciplineRow,
       PrefetchHooks Function({bool activitiesRefs})
     >;
-typedef $$ActivitiesTableCreateCompanionBuilder =
-    ActivitiesCompanion Function({
-      Value<int> id,
-      required int disciplineId,
-      required ActivityType type,
-      required String title,
-      required DateTime date,
-    });
-typedef $$ActivitiesTableUpdateCompanionBuilder =
-    ActivitiesCompanion Function({
-      Value<int> id,
-      Value<int> disciplineId,
-      Value<ActivityType> type,
-      Value<String> title,
-      Value<DateTime> date,
-    });
+typedef $$ActivitiesTableCreateCompanionBuilder = ActivitiesCompanion Function({
+  Value<int> id,
+  required int disciplineId,
+  required ActivityType type,
+  required String title,
+  required DateTime date,
+});
+typedef $$ActivitiesTableUpdateCompanionBuilder = ActivitiesCompanion Function({
+  Value<int> id,
+  Value<int> disciplineId,
+  Value<ActivityType> type,
+  Value<String> title,
+  Value<DateTime> date,
+});
 
 final class $$ActivitiesTableReferences
     extends BaseReferences<_$AppDatabase, $ActivitiesTable, ActivityRow> {
@@ -1157,17 +1155,15 @@ class $$ActivitiesTableTableManager
                     >
                   >(state) {
                     if (disciplineId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.disciplineId,
-                                referencedTable: $$ActivitiesTableReferences
-                                    ._disciplineIdTable(db),
-                                referencedColumn: $$ActivitiesTableReferences
-                                    ._disciplineIdTable(db)
-                                    .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.disciplineId,
+                        referencedTable: $$ActivitiesTableReferences
+                            ._disciplineIdTable(db),
+                        referencedColumn: $$ActivitiesTableReferences
+                            ._disciplineIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;

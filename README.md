@@ -4,7 +4,7 @@ Aplicativo Android para estudantes universitários acompanharem planos de ensino
 
 ## Como rodar
 
-Requer Flutter 3.44 ou mais recente.
+Requer Flutter 3.47 ou mais recente.
 
 ```
 flutter pub get
