@@ -1,0 +1,2 @@
+# Byte offsets inside a PDF break if Git converts its line endings.
+*.pdf binary

@@ -1,0 +1,135 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 5080 >>
+stream
+BT /F2 15 Tf 1 0 0 1 50 772 Tm (PLANO DE ENSINO FICTÍCIO) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 750 Tm (Documento de exemplo para testar o SemestreFácil. Não é um plano de ensino real:) Tj ET
+BT /F1 9 Tf 1 0 0 1 50 737 Tm (a disciplina, o código, as datas e a turma foram inventados.) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 710 Tm (Nome do Componente Curricular em português:) Tj ET
+BT /F2 10 Tf 1 0 0 1 400 710 Tm (Código:) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 693 Tm (Programação Funcional) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 693 Tm (EXE101) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 670 Tm (Nome do Componente Curricular em inglês:) Tj ET
+BT /F2 10 Tf 1 0 0 1 400 670 Tm (Turma:) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 653 Tm (Functional Programming) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 653 Tm (T01) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 630 Tm (Período letivo:) Tj ET
+BT /F2 10 Tf 1 0 0 1 400 630 Tm (Carga horária:) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 613 Tm (2027/1) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 613 Tm (60 horas) Tj ET
+BT /F2 12 Tf 1 0 0 1 50 578 Tm (Atividades Avaliativas) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 556 Tm (Descrição da avaliação) Tj ET
+BT /F2 10 Tf 1 0 0 1 230 556 Tm (Peso \(%\)) Tj ET
+BT /F2 10 Tf 1 0 0 1 290 556 Tm (Data) Tj ET
+BT /F2 10 Tf 1 0 0 1 400 556 Tm (Conteúdo avaliado) Tj ET
+0.40 G 0.6 w 50 551 m 545 551 l S
+BT /F1 10 Tf 1 0 0 1 50 539 Tm (Lista de exercícios 1) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 539 Tm (10) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 539 Tm (26/03/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 539 Tm (Aulas 1 a 6) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 522 Tm (Prova 1) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 522 Tm (25) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 522 Tm (09/04/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 522 Tm (Aulas 1 a 10) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 505 Tm (Trabalho prático) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 505 Tm (25) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 505 Tm (14/05/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 505 Tm (Aulas 1 a 18) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 488 Tm (Prova 2) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 488 Tm (30) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 488 Tm (18/06/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 488 Tm (Aulas 11 a 28) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 471 Tm (Participação) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 471 Tm (10) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 471 Tm (Ao longo do semestre) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 471 Tm (Todas as aulas) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 454 Tm (Exame Especial) Tj ET
+BT /F1 10 Tf 1 0 0 1 230 454 Tm (100) Tj ET
+BT /F1 10 Tf 1 0 0 1 290 454 Tm (09/07/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 400 454 Tm (Todo o conteúdo) Tj ET
+0.75 G 0.6 w 50 449 m 545 449 l S
+BT /F2 12 Tf 1 0 0 1 50 415 Tm (Cronograma) Tj ET
+BT /F2 10 Tf 1 0 0 1 50 393 Tm (Aula) Tj ET
+BT /F2 10 Tf 1 0 0 1 100 393 Tm (Data) Tj ET
+BT /F2 10 Tf 1 0 0 1 190 393 Tm (Conteúdo previsto) Tj ET
+0.40 G 0.6 w 50 388 m 545 388 l S
+BT /F1 10 Tf 1 0 0 1 50 376 Tm (1) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 376 Tm (08/03/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 376 Tm (Apresentação do plano de ensino) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 359 Tm (2) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 359 Tm (10/03/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 359 Tm (Funções puras e imutabilidade) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 342 Tm (5) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 342 Tm (19/03/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 342 Tm (Funções de ordem superior: map, filter e reduce) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 325 Tm (7) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 325 Tm (26/03/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 325 Tm (Recursão sobre sequências) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 308 Tm (10) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 308 Tm (09/04/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 308 Tm (Prova 1) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 291 Tm (12) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 291 Tm (16/04/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 291 Tm (Tipos algébricos e casamento de padrões) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 274 Tm (15) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 274 Tm (28/04/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 274 Tm (Avaliação preguiçosa) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 257 Tm (17) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 257 Tm (07/05/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 257 Tm (Lista de exercícios 2) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 240 Tm (19) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 240 Tm (14/05/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 240 Tm (Trabalho prático) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 223 Tm (22) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 223 Tm (26/05/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 223 Tm (Mônadas e efeitos) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 206 Tm (25) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 206 Tm (07/06/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 206 Tm (Concorrência funcional) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 189 Tm (28) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 189 Tm (16/06/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 189 Tm (Prova 2) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 172 Tm (29) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 172 Tm (23/06/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 172 Tm (Revisão para o exame especial) Tj ET
+BT /F1 10 Tf 1 0 0 1 50 155 Tm (30) Tj ET
+BT /F1 10 Tf 1 0 0 1 100 155 Tm (09/07/2027) Tj ET
+BT /F1 10 Tf 1 0 0 1 190 155 Tm (Exame especial) Tj ET
+0.75 G 0.6 w 50 150 m 545 150 l S
+BT /F1 9 Tf 1 0 0 1 50 126 Tm (Observação: datas sujeitas a mudança no decorrer do semestre.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+7 0 obj
+<< /Title (Plano de ensino fictício) /Producer (SemestreFacil exemplos/gerar_plano_exemplo.py) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000005389 00000 n 
+0000005486 00000 n 
+0000005588 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+5701
+%%EOF

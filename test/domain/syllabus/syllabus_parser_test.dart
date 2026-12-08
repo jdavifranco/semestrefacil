@@ -27,6 +27,73 @@ List<String> summary(SyllabusDraft draft) => [
 ];
 
 void main() {
+  // exemplos/plano-de-ensino-exemplo.pdf, the made-up syllabus for trying the
+  // app. Its generator, exemplos/gerar_plano_exemplo.py, has the same rows.
+  group('the sample syllabus', () {
+    final lines = [
+      'PLANO DE ENSINO FICTÍCIO',
+      'Documento de exemplo para testar o SemestreFácil. Não é um plano de '
+          'ensino real:',
+      'a disciplina, o código, as datas e a turma foram inventados.',
+      row(['Nome do Componente Curricular em português:', 'Código:']),
+      row(['Programação Funcional', 'EXE101']),
+      row(['Nome do Componente Curricular em inglês:', 'Turma:']),
+      row(['Functional Programming', 'T01']),
+      row(['Período letivo:', 'Carga horária:']),
+      row(['2027/1', '60 horas']),
+      'Atividades Avaliativas',
+      row(['Descrição da avaliação', 'Peso (%)', 'Data', 'Conteúdo avaliado']),
+      row(['Lista de exercícios 1', '10', '26/03/2027', 'Aulas 1 a 6']),
+      row(['Prova 1', '25', '09/04/2027', 'Aulas 1 a 10']),
+      row(['Trabalho prático', '25', '14/05/2027', 'Aulas 1 a 18']),
+      row(['Prova 2', '30', '18/06/2027', 'Aulas 11 a 28']),
+      row(['Participação', '10', 'Ao longo do semestre', 'Todas as aulas']),
+      row(['Exame Especial', '100', '09/07/2027', 'Todo o conteúdo']),
+      'Cronograma',
+      row(['Aula', 'Data', 'Conteúdo previsto']),
+      row(['1', '08/03/2027', 'Apresentação do plano de ensino']),
+      row(['2', '10/03/2027', 'Funções puras e imutabilidade']),
+      row([
+        '5',
+        '19/03/2027',
+        'Funções de ordem superior: map, filter e reduce',
+      ]),
+      row(['7', '26/03/2027', 'Recursão sobre sequências']),
+      row(['10', '09/04/2027', 'Prova 1']),
+      row(['12', '16/04/2027', 'Tipos algébricos e casamento de padrões']),
+      row(['15', '28/04/2027', 'Avaliação preguiçosa']),
+      row(['17', '07/05/2027', 'Lista de exercícios 2']),
+      row(['19', '14/05/2027', 'Trabalho prático']),
+      row(['22', '26/05/2027', 'Mônadas e efeitos']),
+      row(['25', '07/06/2027', 'Concorrência funcional']),
+      row(['28', '16/06/2027', 'Prova 2']),
+      row(['29', '23/06/2027', 'Revisão para o exame especial']),
+      row(['30', '09/07/2027', 'Exame especial']),
+      'Observação: datas sujeitas a mudança no decorrer do semestre.',
+    ];
+
+    test('finds the discipline', () {
+      expect(parse(lines).disciplineName, 'Programação Funcional');
+    });
+
+    test('finds every dated activity, one only in the schedule', () {
+      expect(summary(parse(lines)), [
+        '26/3/2027 exerciseList Lista de exercícios 1',
+        '9/4/2027 exam Prova 1',
+        '7/5/2027 exerciseList Lista de exercícios 2',
+        '14/5/2027 assignment Trabalho prático',
+        '16/6/2027 exam Prova 2',
+        '9/7/2027 exam Exame especial',
+      ]);
+    });
+
+    test('keeps the date of the table that the schedule contradicts', () {
+      final prova2 = parse(lines).activities
+          .singleWhere((activity) => activity.title == 'Prova 2');
+      expect(prova2.otherDates, [DateTime(2027, 6, 18)]);
+    });
+  });
+
   group('a schedule that marks the assessments in a column', () {
     final lines = [
       'UNIVERSIDADE FEDERAL DE OURO PRETO',
