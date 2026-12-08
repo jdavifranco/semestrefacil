@@ -11,6 +11,8 @@
   "homeMessage": "Add your syllabi and keep track of the exams and assignments of each course.",
   "homeAddSyllabus": "Add a syllabus",
   "homeSeeActivities": "See activities",
+  "homeSeeCalendar": "See calendar",
+  "homeSeeDisciplines": "See courses",
 
   "activitiesTitle": "Activities",
   "activitiesAdd": "New activity",
@@ -43,6 +45,14 @@
   "activityDeleted": "Activity deleted.",
   "activitySaved": "Activity saved.",
 
+  "calendarTitle": "Calendar",
+  "calendarPreviousMonth": "Previous month",
+  "calendarNextMonth": "Next month",
+  "calendarBackToToday": "Back to today",
+  "calendarWholeMonth": "Whole month",
+  "calendarEmptyMonth": "Nothing due in this month.",
+  "calendarEmptyDay": "Nothing due on this day.",
+
   "activityFormNewTitle": "New activity",
   "activityFormEditTitle": "Edit activity",
   "activityFormType": "Type",
@@ -56,6 +66,7 @@
   "activityFormDateHint": "Choose the date",
   "activityFormDateRequired": "Choose the date.",
   "activityFormSave": "Save",
+  "activityFormNoDisciplines": "Create a course first",
 
   "syllabusTitle": "Syllabi",
   "syllabusPickTitle": "Add this semester's PDFs",
@@ -69,5 +80,56 @@
   "syllabusFailed": "This PDF couldn't be read.",
   "syllabusRemove": "Remove {name}",
   "syllabusPrivacyNote": "The PDFs stay on this device only, for your personal use.",
-  "syllabusOfficialNote": "Check the dates found: the official syllabus and your professor's notices prevail."
+  "syllabusOfficialNote": "Check the dates found: the official syllabus and your professor's notices prevail.",
+
+  "syllabusReview": "Review and save",
+  "syllabusSaved": "{count, plural, =0{No activities saved} one{{count} activity saved} other{{count} activities saved}}",
+  "syllabusNoDatesHint": "If the PDF is a photo or a scan, add the dates by hand.",
+  "reviewTitle": "Review dates",
+  "reviewIntro": "Check them against the syllabus. Untick what you don't want to save and tap an activity to fix it.",
+  "reviewDiscipline": "Course",
+  "reviewDisciplineRequired": "Enter the course.",
+  "reviewDisciplineExisting": "You already have this course. The activities will go into it.",
+  "reviewSelectedCount": "Selected: {selected} of {total}",
+  "reviewOtherDates": "The syllabus also mentions {dates}. Check which one holds.",
+  "reviewSave": "{count, plural, =0{Select an activity} one{Save {count} activity} other{Save {count} activities}}",
+  "reviewSaved": "{count, plural, one{{count} activity saved to {discipline}.} other{{count} activities saved to {discipline}.}}",
+  "reviewInclude": "Include {title}",
+  "reviewEdit": "Fix {title}",
+  "reviewEditTitle": "Fix activity",
+  "reviewEditDone": "Done",
+
+  "disciplinesTitle": "Courses",
+  "disciplinesAdd": "New course",
+  "disciplinesEmptyTitle": "No courses yet",
+  "disciplinesEmptyMessage": "Create this semester's courses here, or add a syllabus: its course is created along with the dates.",
+  "disciplineOptions": "Options for {name}",
+  "@disciplineOptions": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "disciplineEdit": "Edit",
+  "disciplineDelete": "Delete",
+  "disciplineDeleteTitle": "Delete {name}?",
+  "@disciplineDeleteTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "disciplineDeleteMessage": "{count, plural, =0{The course will leave your list. This can't be undone.} one{The course and its activity will leave your list. This can't be undone.} other{The course and its {count} activities will leave your list. This can't be undone.}}",
+  "@disciplineDeleteMessage": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "disciplineDeleted": "Course deleted.",
+  "disciplineCreated": "Course created.",
+  "disciplineSaved": "Course saved.",
+  "disciplineNameInUse": "You already have a course with this name.",
+  "disciplineSheetEditTitle": "Edit course",
+  "disciplineName": "Name",
+  "disciplineNameHint": "E.g. Calculus I",
+  "disciplineNameRequired": "Enter the course name.",
+  "disciplineColor": "Color",
+  "disciplineColorName": "{color, select, green{Green} blue{Blue} red{Red} purple{Purple} amber{Amber} other{Teal}}",
+  "@disciplineColorName": {
+    "placeholders": { "color": { "type": "String" } }
+  },
+  "disciplineCreate": "Create course",
+  "disciplineSave": "Save"
 }

@@ -1,3 +1,5 @@
+import 'syllabus_draft.dart';
+
 sealed class SyllabusReading {
   const SyllabusReading();
 }
@@ -10,13 +12,13 @@ class SyllabusReadingInProgress extends SyllabusReading {
 }
 
 class SyllabusReadingDone extends SyllabusReading {
-  final String disciplineName;
-  final int dateCount;
+  final SyllabusDraft draft;
 
-  const SyllabusReadingDone({
-    required this.disciplineName,
-    required this.dateCount,
-  });
+  const SyllabusReadingDone(this.draft);
+
+  String get disciplineName => draft.disciplineName;
+
+  int get dateCount => draft.activities.length;
 }
 
 class SyllabusReadingFailed extends SyllabusReading {

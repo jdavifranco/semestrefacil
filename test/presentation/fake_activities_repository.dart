@@ -45,6 +45,22 @@ class FakeActivitiesRepository implements ActivitiesRepository {
   }
 
   @override
+  Future<void> addActivities(List<NewActivity> activities) async {
+    _failIfNeeded();
+    _subject.add([
+      ...this.activities,
+      for (final (index, activity) in activities.indexed)
+        Activity(
+          id: 'new-$index',
+          discipline: activity.discipline,
+          type: activity.type,
+          title: activity.title,
+          date: activity.date,
+        ),
+    ]);
+  }
+
+  @override
   Future<void> updateActivity(Activity activity) async {
     _failIfNeeded();
     _subject.add([

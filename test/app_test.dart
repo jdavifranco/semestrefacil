@@ -1,12 +1,40 @@
+import 'package:drift/drift.dart' show DatabaseConnection;
+import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:semestrefacil/app.dart';
+import 'package:semestrefacil/data/database/app_database.dart';
+import 'package:semestrefacil/data/syllabus/datasource/file_picker_datasource.dart';
+import 'package:semestrefacil/data/syllabus/datasource/pdf_text_datasource.dart';
 import 'package:semestrefacil/di/di_setup.dart';
+import 'package:semestrefacil/domain/activities/models/activity.dart';
+import 'package:semestrefacil/domain/activities/repository/activities_repository.dart';
+import 'package:semestrefacil/domain/disciplines/repository/disciplines_repository.dart';
 import 'package:semestrefacil/presentation/navigation/navigation_controller.dart';
 import 'package:semestrefacil/presentation/screens/activities/activities_screen.dart';
+import 'package:semestrefacil/presentation/screens/calendar/calendar_screen.dart';
+import 'package:semestrefacil/presentation/screens/disciplines/disciplines_screen.dart';
 import 'package:semestrefacil/presentation/screens/home/home_screen.dart';
+import 'package:semestrefacil/presentation/screens/syllabus_review/syllabus_review_screen.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+class _FakeFilePicker implements FilePickerDataSource {
+  @override
+  Future<PickedFile?> pickPdf() async =>
+      (name: 'calculo.pdf', path: '/cache/calculo.pdf', sizeInBytes: 2048);
+}
+
+class _FakePdfText implements PdfTextDataSource {
+  final List<String> lines;
+
+  _FakePdfText(this.lines);
+
+  @override
+  Stream<PdfPageLines> readPages(String path) async* {
+    yield (pageNumber: 1, pageCount: 1, lines: lines);
+  }
+}
 
 void main() {
   Future<void> pumpApp(
@@ -20,11 +48,36 @@ void main() {
     SharedPreferences.setMockInitialValues(savedPrefs);
     await configureDependencies();
     addTearDown(getIt.reset);
+    await getIt.unregister<AppDatabase>();
+    getIt.registerSingleton<AppDatabase>(
+      AppDatabase(
+        // Otherwise a timer outlives each closed stream and fails the test.
+        DatabaseConnection(
+          NativeDatabase.memory(),
+          closeStreamsSynchronously: true,
+        ),
+      ),
+      dispose: (database) => database.close(),
+    );
 
     await tester.pumpWidget(
       SemestreFacilApp(navigationController: NavigationController()),
     );
     await tester.pumpAndSettle();
+  }
+
+  /// Saves a discipline with one exam, as the student would.
+  Future<void> seed({required String title, required DateTime date}) async {
+    final discipline = await getIt<DisciplinesRepository>().addDiscipline(
+      name: 'Banco de Dados',
+      colorIndex: 0,
+    );
+    await getIt<ActivitiesRepository>().addActivity(
+      discipline: discipline,
+      type: ActivityType.exam,
+      title: title,
+      date: date,
+    );
   }
 
   testWidgets('opens on home in Portuguese', (tester) async {
@@ -60,25 +113,54 @@ void main() {
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 
-  testWidgets('goes from the syllabus upload to the activities and back home', (
+  testWidgets('saves the dates of a syllabus and shows them with the rest', (
     tester,
   ) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    final year = DateTime.now().year + 1;
+    await getIt.unregister<FilePickerDataSource>();
+    getIt.registerFactory<FilePickerDataSource>(_FakeFilePicker.new);
+    await getIt.unregister<PdfTextDataSource>();
+    getIt.registerFactory<PdfTextDataSource>(
+      () => _FakePdfText([
+        'Disciplina: Cálculo Numérico',
+        'Cronograma:',
+        '1   15/10/$year   Prova 1',
+        '2   20/10/$year   Correção da Prova 1',
+        '3   22/10/$year   Lista 3',
+      ]),
+    );
 
     await tester.tap(find.text('Adicionar plano de ensino'));
     await tester.pumpAndSettle();
     expect(find.byType(SyllabusUploadScreen), findsOneWidget);
 
     await tester.tap(find.widgetWithText(ElevatedButton, 'Escolher PDF'));
-    // The mocked picker and reading take a few seconds.
-    await tester.pump(const Duration(seconds: 1));
-    for (var i = 0; i < 40; i++) {
-      await tester.pump(const Duration(milliseconds: 120));
-    }
+    await tester.pumpAndSettle();
+    expect(find.text('2 datas encontradas'), findsOneWidget);
+
+    await tester.tap(find.text('Revisar e salvar'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SyllabusReviewScreen), findsOneWidget);
+
+    await tester.tap(find.text('Salvar 2 atividades'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SyllabusUploadScreen), findsOneWidget);
+    expect(find.text('2 atividades salvas'), findsNWidgets(2));
+
     await tester.tap(find.text('Ver atividades'));
     await tester.pumpAndSettle();
     expect(find.byType(ActivitiesScreen), findsOneWidget);
     expect(find.byType(SyllabusUploadScreen), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Lista 3'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    // In the list, and on the board as the next one up.
+    expect(find.text('Prova 1'), findsNWidgets(2));
+    expect(find.text('Cálculo Numérico'), findsOneWidget);
+    expect(find.text('Correção da Prova 1'), findsNothing);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
@@ -120,9 +202,16 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Resumo do capítulo 4');
-    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.tap(find.widgetWithText(TextButton, 'Nova disciplina'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Banco de Dados').last);
+    await tester.enterText(
+      find.descendant(
+        of: find.byType(BottomSheet),
+        matching: find.byType(TextField),
+      ),
+      'Banco de Dados',
+    );
+    await tester.tap(find.text('Criar disciplina'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Escolha a data'));
     await tester.pumpAndSettle();
@@ -151,15 +240,73 @@ void main() {
     expect(find.text('Resumo do capítulo 5'), findsNothing);
   });
 
+  testWidgets('an activity edited from the calendar shows the change', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
+    await tester.tap(find.text('Ver calendário'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CalendarScreen), findsOneWidget);
+
+    final today = DateTime.now();
+    final todayCell = find.byKey(
+      ValueKey(DateTime(today.year, today.month, today.day)),
+    );
+    await tester.tap(todayCell);
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Prova 1: modelo relacional e SQL'),
+      200,
+    );
+    await tester.tap(find.text('Prova 1: modelo relacional e SQL'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Prova remarcada');
+    await tester.tap(find.text('Salvar'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CalendarScreen), findsOneWidget);
+    expect(find.text('Prova remarcada'), findsOneWidget);
+    expect(find.text('Prova 1: modelo relacional e SQL'), findsNothing);
+  });
+
   testWidgets('tapping an activity opens it for editing', (tester) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await seed(title: 'Lista 2: álgebra relacional', date: DateTime.now());
     await tester.tap(find.text('Ver atividades'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Lista 2: álgebra relacional'));
+    // The last one: the first is on the board, as the next one up.
+    await tester.tap(find.text('Lista 2: álgebra relacional').last);
     await tester.pumpAndSettle();
 
     expect(find.text('Editar atividade'), findsOneWidget);
     expect(find.text('Lista 2: álgebra relacional'), findsOneWidget);
+  });
+
+  testWidgets('a deleted discipline takes its activities along', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
+
+    await tester.tap(find.text('Ver disciplinas'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DisciplinesScreen), findsOneWidget);
+    expect(find.text('1 atividade'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Opções de Banco de Dados'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Excluir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Excluir'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nenhuma disciplina ainda'), findsOneWidget);
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ver atividades'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nenhuma atividade ainda'), findsOneWidget);
   });
 }

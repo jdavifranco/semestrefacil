@@ -124,6 +124,26 @@ class S {
     );
   }
 
+  /// `Ver calendário`
+  String get homeSeeCalendar {
+    return Intl.message(
+      'Ver calendário',
+      name: 'homeSeeCalendar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ver disciplinas`
+  String get homeSeeDisciplines {
+    return Intl.message(
+      'Ver disciplinas',
+      name: 'homeSeeDisciplines',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Atividades`
   String get activitiesTitle {
     return Intl.message(
@@ -400,6 +420,76 @@ class S {
     );
   }
 
+  /// `Calendário`
+  String get calendarTitle {
+    return Intl.message(
+      'Calendário',
+      name: 'calendarTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mês anterior`
+  String get calendarPreviousMonth {
+    return Intl.message(
+      'Mês anterior',
+      name: 'calendarPreviousMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Próximo mês`
+  String get calendarNextMonth {
+    return Intl.message(
+      'Próximo mês',
+      name: 'calendarNextMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Voltar para hoje`
+  String get calendarBackToToday {
+    return Intl.message(
+      'Voltar para hoje',
+      name: 'calendarBackToToday',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mês inteiro`
+  String get calendarWholeMonth {
+    return Intl.message(
+      'Mês inteiro',
+      name: 'calendarWholeMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nada marcado neste mês.`
+  String get calendarEmptyMonth {
+    return Intl.message(
+      'Nada marcado neste mês.',
+      name: 'calendarEmptyMonth',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nada marcado neste dia.`
+  String get calendarEmptyDay {
+    return Intl.message(
+      'Nada marcado neste dia.',
+      name: 'calendarEmptyDay',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Nova atividade`
   String get activityFormNewTitle {
     return Intl.message(
@@ -508,6 +598,16 @@ class S {
   /// `Salvar`
   String get activityFormSave {
     return Intl.message('Salvar', name: 'activityFormSave', desc: '', args: []);
+  }
+
+  /// `Crie uma disciplina primeiro`
+  String get activityFormNoDisciplines {
+    return Intl.message(
+      'Crie uma disciplina primeiro',
+      name: 'activityFormNoDisciplines',
+      desc: '',
+      args: [],
+    );
   }
 
   /// `Planos de ensino`
@@ -641,6 +741,372 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Revisar e salvar`
+  String get syllabusReview {
+    return Intl.message(
+      'Revisar e salvar',
+      name: 'syllabusReview',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, =0{Nenhuma atividade salva} one{{count} atividade salva} other{{count} atividades salvas}}`
+  String syllabusSaved(int count) {
+    return Intl.plural(
+      count,
+      zero: 'Nenhuma atividade salva',
+      one: '$count atividade salva',
+      other: '$count atividades salvas',
+      name: 'syllabusSaved',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Se o PDF for uma foto ou digitalização, cadastre as datas à mão.`
+  String get syllabusNoDatesHint {
+    return Intl.message(
+      'Se o PDF for uma foto ou digitalização, cadastre as datas à mão.',
+      name: 'syllabusNoDatesHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Revisar datas`
+  String get reviewTitle {
+    return Intl.message(
+      'Revisar datas',
+      name: 'reviewTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Confira com o plano de ensino. Desmarque o que não quiser salvar e toque em uma atividade para corrigir.`
+  String get reviewIntro {
+    return Intl.message(
+      'Confira com o plano de ensino. Desmarque o que não quiser salvar e toque em uma atividade para corrigir.',
+      name: 'reviewIntro',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disciplina`
+  String get reviewDiscipline {
+    return Intl.message(
+      'Disciplina',
+      name: 'reviewDiscipline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Informe a disciplina.`
+  String get reviewDisciplineRequired {
+    return Intl.message(
+      'Informe a disciplina.',
+      name: 'reviewDisciplineRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Você já tem essa disciplina. As atividades vão entrar nela.`
+  String get reviewDisciplineExisting {
+    return Intl.message(
+      'Você já tem essa disciplina. As atividades vão entrar nela.',
+      name: 'reviewDisciplineExisting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Selecionadas: {selected} de {total}`
+  String reviewSelectedCount(int selected, int total) {
+    return Intl.message(
+      'Selecionadas: $selected de $total',
+      name: 'reviewSelectedCount',
+      desc: '',
+      args: [selected, total],
+    );
+  }
+
+  /// `O plano também cita {dates}. Confira qual vale.`
+  String reviewOtherDates(String dates) {
+    return Intl.message(
+      'O plano também cita $dates. Confira qual vale.',
+      name: 'reviewOtherDates',
+      desc: '',
+      args: [dates],
+    );
+  }
+
+  /// `{count, plural, =0{Selecione uma atividade} one{Salvar {count} atividade} other{Salvar {count} atividades}}`
+  String reviewSave(int count) {
+    return Intl.plural(
+      count,
+      zero: 'Selecione uma atividade',
+      one: 'Salvar $count atividade',
+      other: 'Salvar $count atividades',
+      name: 'reviewSave',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{{count} atividade salva em {discipline}.} other{{count} atividades salvas em {discipline}.}}`
+  String reviewSaved(int count, String discipline) {
+    return Intl.plural(
+      count,
+      one: '$count atividade salva em $discipline.',
+      other: '$count atividades salvas em $discipline.',
+      name: 'reviewSaved',
+      desc: '',
+      args: [count, discipline],
+    );
+  }
+
+  /// `Incluir {title}`
+  String reviewInclude(String title) {
+    return Intl.message(
+      'Incluir $title',
+      name: 'reviewInclude',
+      desc: '',
+      args: [title],
+    );
+  }
+
+  /// `Corrigir {title}`
+  String reviewEdit(String title) {
+    return Intl.message(
+      'Corrigir $title',
+      name: 'reviewEdit',
+      desc: '',
+      args: [title],
+    );
+  }
+
+  /// `Corrigir atividade`
+  String get reviewEditTitle {
+    return Intl.message(
+      'Corrigir atividade',
+      name: 'reviewEditTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Pronto`
+  String get reviewEditDone {
+    return Intl.message('Pronto', name: 'reviewEditDone', desc: '', args: []);
+  }
+
+  /// `Disciplinas`
+  String get disciplinesTitle {
+    return Intl.message(
+      'Disciplinas',
+      name: 'disciplinesTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nova disciplina`
+  String get disciplinesAdd {
+    return Intl.message(
+      'Nova disciplina',
+      name: 'disciplinesAdd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nenhuma disciplina ainda`
+  String get disciplinesEmptyTitle {
+    return Intl.message(
+      'Nenhuma disciplina ainda',
+      name: 'disciplinesEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Crie as disciplinas do semestre aqui, ou adicione um plano de ensino: a disciplina dele é criada junto com as datas.`
+  String get disciplinesEmptyMessage {
+    return Intl.message(
+      'Crie as disciplinas do semestre aqui, ou adicione um plano de ensino: a disciplina dele é criada junto com as datas.',
+      name: 'disciplinesEmptyMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Opções de {name}`
+  String disciplineOptions(String name) {
+    return Intl.message(
+      'Opções de $name',
+      name: 'disciplineOptions',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Editar`
+  String get disciplineEdit {
+    return Intl.message('Editar', name: 'disciplineEdit', desc: '', args: []);
+  }
+
+  /// `Excluir`
+  String get disciplineDelete {
+    return Intl.message(
+      'Excluir',
+      name: 'disciplineDelete',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excluir {name}?`
+  String disciplineDeleteTitle(String name) {
+    return Intl.message(
+      'Excluir $name?',
+      name: 'disciplineDeleteTitle',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `{count, plural, =0{A disciplina vai sair da sua lista. Não dá para desfazer.} one{A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.} other{A disciplina e as {count} atividades dela vão sair da sua lista. Não dá para desfazer.}}`
+  String disciplineDeleteMessage(int count) {
+    return Intl.plural(
+      count,
+      zero: 'A disciplina vai sair da sua lista. Não dá para desfazer.',
+      one:
+          'A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.',
+      other:
+          'A disciplina e as $count atividades dela vão sair da sua lista. Não dá para desfazer.',
+      name: 'disciplineDeleteMessage',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Disciplina excluída.`
+  String get disciplineDeleted {
+    return Intl.message(
+      'Disciplina excluída.',
+      name: 'disciplineDeleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disciplina criada.`
+  String get disciplineCreated {
+    return Intl.message(
+      'Disciplina criada.',
+      name: 'disciplineCreated',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disciplina salva.`
+  String get disciplineSaved {
+    return Intl.message(
+      'Disciplina salva.',
+      name: 'disciplineSaved',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Você já tem uma disciplina com esse nome.`
+  String get disciplineNameInUse {
+    return Intl.message(
+      'Você já tem uma disciplina com esse nome.',
+      name: 'disciplineNameInUse',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Editar disciplina`
+  String get disciplineSheetEditTitle {
+    return Intl.message(
+      'Editar disciplina',
+      name: 'disciplineSheetEditTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Nome`
+  String get disciplineName {
+    return Intl.message('Nome', name: 'disciplineName', desc: '', args: []);
+  }
+
+  /// `Ex.: Cálculo Diferencial e Integral I`
+  String get disciplineNameHint {
+    return Intl.message(
+      'Ex.: Cálculo Diferencial e Integral I',
+      name: 'disciplineNameHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Informe o nome da disciplina.`
+  String get disciplineNameRequired {
+    return Intl.message(
+      'Informe o nome da disciplina.',
+      name: 'disciplineNameRequired',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cor`
+  String get disciplineColor {
+    return Intl.message('Cor', name: 'disciplineColor', desc: '', args: []);
+  }
+
+  /// `{color, select, green{Verde} blue{Azul} red{Vermelho} purple{Roxo} amber{Âmbar} other{Azul-petróleo}}`
+  String disciplineColorName(String color) {
+    return Intl.select(
+      color,
+      {
+        'green': 'Verde',
+        'blue': 'Azul',
+        'red': 'Vermelho',
+        'purple': 'Roxo',
+        'amber': 'Âmbar',
+        'other': 'Azul-petróleo',
+      },
+      name: 'disciplineColorName',
+      desc: '',
+      args: [color],
+    );
+  }
+
+  /// `Criar disciplina`
+  String get disciplineCreate {
+    return Intl.message(
+      'Criar disciplina',
+      name: 'disciplineCreate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Salvar`
+  String get disciplineSave {
+    return Intl.message('Salvar', name: 'disciplineSave', desc: '', args: []);
   }
 }
 

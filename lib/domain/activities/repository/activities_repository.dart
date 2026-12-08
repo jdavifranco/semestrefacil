@@ -15,6 +15,9 @@ abstract class ActivitiesRepository {
     required DateTime date,
   });
 
+  /// Saves all of [activities] or, when something fails, none of them.
+  Future<void> addActivities(List<NewActivity> activities);
+
   Future<void> updateActivity(Activity activity);
 
   Future<void> deleteActivity(String id);

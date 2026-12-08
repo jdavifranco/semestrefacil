@@ -5,19 +5,37 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../domain/activities/models/activity.dart';
+import 'tables/activities_table.dart';
+import 'tables/disciplines_table.dart';
+
 part 'app_database.g.dart';
 
 // ---------------------------------------------------------------------------
 // Database
 // ---------------------------------------------------------------------------
 
-@DriftDatabase(tables: [])
+@DriftDatabase(tables: [Disciplines, Activities])
 class AppDatabase extends _$AppDatabase {
   /// Pass [executor] only in tests (e.g. `NativeDatabase.memory()`).
   AppDatabase([QueryExecutor? executor]) : super(executor ?? _openConnection());
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+    // Starts empty: the student creates the disciplines, by hand or from a
+    // syllabus.
+    onCreate: (m) => m.createAll(),
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(disciplines);
+        await m.createTable(activities);
+      }
+    },
+    beforeOpen: (_) => customStatement('PRAGMA foreign_keys = ON'),
+  );
 }
 
 LazyDatabase _openConnection() {

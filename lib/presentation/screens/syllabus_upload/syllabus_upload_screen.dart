@@ -6,11 +6,14 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:semestrefacil/presentation/theme/extensions.dart';
 
+import '../../../domain/syllabus/models/syllabus_draft.dart';
+import '../../../domain/syllabus/models/syllabus_file.dart';
 import '../../../domain/syllabus/models/syllabus_reading.dart';
 import '../../../generated/l10n.dart';
 import '../../widgets/bottom_action_bar.dart';
 import '../../widgets/default_snackbar.dart';
 import '../activities/activities_entry.dart';
+import '../syllabus_review/syllabus_review_entry.dart';
 import 'syllabus_upload_bloc.dart';
 import 'syllabus_upload_effect.dart';
 import 'syllabus_upload_state.dart';
@@ -51,6 +54,15 @@ class _SyllabusUploadScreenState extends State<SyllabusUploadScreen> {
     }
   }
 
+  Future<void> _review(SyllabusFile file, SyllabusDraft draft) async {
+    final saved = await context.push<int>(
+      SyllabusReviewEntry.path,
+      extra: draft,
+    );
+    if (!mounted || saved == null) return;
+    _bloc.markSaved(file, saved);
+  }
+
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SyllabusUploadBloc, SyllabusUploadState>(
@@ -75,6 +87,7 @@ class _SyllabusUploadScreenState extends State<SyllabusUploadScreen> {
                     upload: upload,
                     onRemove: () => _bloc.remove(upload.file),
                     onRetry: () => _bloc.retry(upload.file),
+                    onReview: (draft) => _review(upload.file, draft),
                   ),
                 ),
               const SizedBox(height: 4),
@@ -210,11 +223,13 @@ class _UploadTile extends StatelessWidget {
   final SyllabusUpload upload;
   final VoidCallback onRemove;
   final VoidCallback onRetry;
+  final ValueChanged<SyllabusDraft> onReview;
 
   const _UploadTile({
     required this.upload,
     required this.onRemove,
     required this.onRetry,
+    required this.onReview,
   });
 
   @override
@@ -278,13 +293,24 @@ class _UploadTile extends StatelessWidget {
                       s.syllabusReading((progress * 100).round()),
                       style: typography.caption,
                     ),
-                    SyllabusReadingDone(:final dateCount) => _Outcome(
-                      icon: dateCount == 0
-                          ? Icons.event_busy_rounded
-                          : Icons.check_circle_rounded,
-                      color: dateCount == 0 ? colors.warning : colors.success,
-                      label: s.syllabusDatesFound(dateCount),
-                    ),
+                    SyllabusReadingDone(:final dateCount) =>
+                      switch (upload.savedCount) {
+                        final savedCount? => _Outcome(
+                          icon: Icons.check_circle_rounded,
+                          color: colors.success,
+                          label: s.syllabusSaved(savedCount),
+                        ),
+                        _ when dateCount == 0 => _Outcome(
+                          icon: Icons.event_busy_rounded,
+                          color: colors.warning,
+                          label: s.syllabusDatesFound(0),
+                        ),
+                        _ => _Outcome(
+                          icon: Icons.event_available_rounded,
+                          color: colors.primary,
+                          label: s.syllabusDatesFound(dateCount),
+                        ),
+                      },
                     SyllabusReadingFailed() => _Outcome(
                       icon: Icons.error_rounded,
                       color: colors.error,
@@ -292,14 +318,18 @@ class _UploadTile extends StatelessWidget {
                     ),
                   },
                   if (reading is SyllabusReadingFailed)
-                    TextButton(
-                      onPressed: onRetry,
-                      style: TextButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        alignment: Alignment.centerLeft,
+                    _TileAction(label: s.tryAgain, onPressed: onRetry),
+                  if (reading is SyllabusReadingDone &&
+                      upload.savedCount == null) ...[
+                    if (reading.dateCount == 0) ...[
+                      const SizedBox(height: 4),
+                      Text(s.syllabusNoDatesHint, style: typography.caption),
+                    ] else
+                      _TileAction(
+                        label: s.syllabusReview,
+                        onPressed: () => onReview(reading.draft),
                       ),
-                      child: Text(s.tryAgain),
-                    ),
+                  ],
                 ],
               ),
             ),
@@ -323,6 +353,28 @@ class _UploadTile extends StatelessWidget {
     if (kilobytes < 1024) return '${kilobytes.round()} KB';
     final locale = Localizations.localeOf(context).toString();
     return '${NumberFormat('0.0', locale).format(kilobytes / 1024)} MB';
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+/// A text button lined up with the tile's text.
+class _TileAction extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+
+  const _TileAction({required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    return TextButton(
+      onPressed: onPressed,
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        alignment: Alignment.centerLeft,
+      ),
+      child: Text(label),
+    );
   }
 }
 
@@ -427,17 +479,17 @@ class _BottomBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final isFinished = state.hasDone && !state.isReading;
+    final hasSaved = state.savedCount > 0 && !state.isReading;
     final (label, onPressed) = switch (state) {
       _ when state.isReading => (s.syllabusWaiting, null),
-      _ when isFinished => (s.syllabusSeeActivities, onSeeActivities),
+      _ when hasSaved => (s.syllabusSeeActivities, onSeeActivities),
       _ => (s.syllabusPick, onPick),
     };
 
     return BottomActionBar(
       label: label,
       onPressed: onPressed,
-      message: isFinished ? s.syllabusDatesFound(state.dateCount) : null,
+      message: hasSaved ? s.syllabusSaved(state.savedCount) : null,
     );
   }
 }

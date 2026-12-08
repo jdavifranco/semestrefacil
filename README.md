@@ -56,9 +56,25 @@ O `get_it` guarda as dependências e o `injectable` gera o registro a partir das
 
 Só os `*_entry.dart` e o `app.dart` chamam `getIt()`. As outras classes recebem tudo pelo construtor.
 
-### Dados de exemplo
+### Dados locais
 
-Disciplinas, atividades e leitura de PDF ainda são simuladas pelas classes `Mock*Repository`, em `lib/data/`. As alterações ficam só na memória e somem ao fechar o aplicativo. Para trocar por uma implementação real, crie a classe com `@Injectable(as: ...)` ou `@LazySingleton(as: ...)` da mesma interface, apague o mock e rode `make build-runner`.
+Disciplinas e atividades ficam no banco local (drift), que começa vazio. O estudante cria as disciplinas na tela Disciplinas, no formulário de atividade ou ao salvar um plano de ensino. Excluir uma disciplina exclui as atividades dela na mesma transação. Para recomeçar do zero, limpe os dados do aplicativo no Android.
+
+Quem instalou uma versão anterior ainda tem o semestre fictício que ela criava. As disciplinas dele podem ser excluídas pela tela Disciplinas.
+
+### Leitura dos planos de ensino
+
+O PDF é escolhido pelo seletor do sistema (`file_picker`) e lido no próprio aparelho com o `pdfrx` (PDFium). Nada sai do celular. A leitura tem três partes, cada uma em sua camada:
+
+1. `PdfTextDataSource` (data) remonta as linhas de cada página pela posição das palavras, porque o PDF costuma guardar as tabelas coluna por coluna. As células de uma linha da tabela ficam separadas por três espaços.
+2. `SyllabusParser` (domain, Dart puro) acha a disciplina e as datas nessas linhas. Segue o modelo de plano de ensino da UFOP: a tabela de atividades avaliativas e o cronograma. Quando as duas discordam, vale o cronograma e a outra data aparece como aviso na revisão. Para aceitar outro formato de plano, só essa classe muda.
+3. A tela de revisão (`SyllabusReviewEntry`) mostra o que foi achado. O estudante desmarca, corrige e só então salva, pelo caso de uso `SaveSyllabusActivities`, que reaproveita a disciplina de mesmo nome ou cria uma nova.
+
+Os testes do parser usam linhas no formato dos planos reais de 2026/2, sem nomes nem e-mails de professores. PDFs digitalizados (só imagem) não têm texto: a tela avisa que as datas desses precisam ser cadastradas à mão.
+
+### Nova tabela
+
+Crie o arquivo em `lib/data/database/tables/`, registre a tabela em `AppDatabase`, aumente `schemaVersion`, adicione um bloco `if (from < N)` em `onUpgrade` e rode `make build-runner`. Só os datasources consultam o banco.
 
 ### Nova tela
 
