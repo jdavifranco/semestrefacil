@@ -10,6 +10,7 @@ import '../../../domain/activities/models/activity.dart';
 import '../../../generated/l10n.dart';
 import '../../widgets/activity_type_display.dart';
 import '../../widgets/centered_message.dart';
+import '../../widgets/countdown.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/error_view.dart';
 import '../activity_form/activity_form_entry.dart';
@@ -316,8 +317,8 @@ class _NextDaysBoard extends StatelessWidget {
               style: typography.subtitle.copyWith(color: Colors.white),
             ),
             const SizedBox(height: 8),
-            _Tag(
-              label: _countdownLabel(s, state.daysUntil(nextUp)),
+            TagLabel(
+              label: countdownLabel(s, state.daysUntil(nextUp)),
               background: colors.secondary,
               foreground: colors.onSecondary,
             ),
@@ -463,7 +464,6 @@ class _DisciplineSection extends StatelessWidget {
                           activity: activity,
                           color: color,
                           daysUntil: state.daysUntil(activity),
-                          isNear: state.isNear(activity),
                           onEdit: () => onEdit(activity),
                           onDelete: () => onDelete(activity),
                         ),
@@ -491,7 +491,6 @@ class _ActivityTile extends StatelessWidget {
   final Activity activity;
   final Color color;
   final int daysUntil;
-  final bool isNear;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
@@ -499,7 +498,6 @@ class _ActivityTile extends StatelessWidget {
     required this.activity,
     required this.color,
     required this.daysUntil,
-    required this.isNear,
     required this.onEdit,
     required this.onDelete,
   });
@@ -559,7 +557,7 @@ class _ActivityTile extends StatelessWidget {
                           ),
                         ],
                       ),
-                      _Countdown(daysUntil: daysUntil, isNear: isNear),
+                      CountdownTag(daysUntil: daysUntil),
                     ],
                   ),
                 ],
@@ -675,76 +673,6 @@ class _DateBlock extends StatelessWidget {
 }
 
 // ---------------------------------------------------------------------------
-
-class _Countdown extends StatelessWidget {
-  final int daysUntil;
-  final bool isNear;
-
-  const _Countdown({required this.daysUntil, required this.isNear});
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.colors;
-    final label = _countdownLabel(S.of(context), daysUntil);
-
-    if (daysUntil == 0) {
-      return _Tag(
-        label: label,
-        background: colors.secondary,
-        foreground: colors.onSecondary,
-      );
-    }
-    if (isNear) {
-      return _Tag(
-        label: label,
-        background: colors.secondary.withValues(alpha: 0.2),
-        foreground: colors.textPrimary,
-      );
-    }
-    return Text(label, style: context.typography.caption);
-  }
-}
-
-// ---------------------------------------------------------------------------
-
-class _Tag extends StatelessWidget {
-  final String label;
-  final Color background;
-  final Color foreground;
-
-  const _Tag({
-    required this.label,
-    required this.background,
-    required this.foreground,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        label,
-        style: context.typography.caption.copyWith(
-          color: foreground,
-          fontWeight: FontWeight.w500,
-        ),
-      ),
-    );
-  }
-}
-
-// ---------------------------------------------------------------------------
-
-String _countdownLabel(S s, int daysUntil) => switch (daysUntil) {
-  < 0 => s.activityPast,
-  0 => s.activityToday,
-  1 => s.activityTomorrow,
-  _ => s.activityInDays(daysUntil),
-};
 
 /// Some locales abbreviate with a trailing dot ("dez."), which is noise here.
 String _dateText(

@@ -1,5 +1,6 @@
 import '../../../domain/activities/models/activity.dart';
 import '../../../domain/disciplines/models/discipline.dart';
+import '../../widgets/countdown.dart';
 
 enum ActivityFilter {
   all,
@@ -27,9 +28,6 @@ class DisciplineActivities {
 }
 
 class ActivitiesState {
-  /// How close a date has to be to count as near.
-  static const nearDays = 7;
-
   final bool isLoading;
   final bool hasError;
   final DateTime today;
@@ -50,10 +48,7 @@ class ActivitiesState {
 
   bool isPast(Activity activity) => daysUntil(activity) < 0;
 
-  bool isNear(Activity activity) {
-    final days = daysUntil(activity);
-    return days >= 0 && days <= nearDays;
-  }
+  bool isNear(Activity activity) => isNearDay(daysUntil(activity));
 
   int get nearCount => activities.where(isNear).length;
 

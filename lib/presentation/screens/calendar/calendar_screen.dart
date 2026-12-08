@@ -6,6 +6,8 @@ import 'package:semestrefacil/presentation/theme/extensions.dart';
 
 import '../../../domain/activities/models/activity.dart';
 import '../../../generated/l10n.dart';
+import '../../widgets/activity_type_display.dart';
+import '../../widgets/countdown.dart';
 import '../../widgets/error_view.dart';
 import '../activity_form/activity_form_entry.dart';
 import 'calendar_bloc.dart';
@@ -350,7 +352,7 @@ class _ActivitiesOfPeriod extends StatelessWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: _ActivityCard(
               activity: activity,
-              isPast: activity.daysFrom(state.today) < 0,
+              daysUntil: activity.daysFrom(state.today),
               onTap: () => onEdit(activity),
             ),
           ),
@@ -363,12 +365,12 @@ class _ActivitiesOfPeriod extends StatelessWidget {
 
 class _ActivityCard extends StatelessWidget {
   final Activity activity;
-  final bool isPast;
+  final int daysUntil;
   final VoidCallback onTap;
 
   const _ActivityCard({
     required this.activity,
-    required this.isPast,
+    required this.daysUntil,
     required this.onTap,
   });
 
@@ -378,11 +380,7 @@ class _ActivityCard extends StatelessWidget {
     final colors = context.colors;
     final typography = context.typography;
     final locale = Localizations.localeOf(context).toString();
-    final typeLabel = switch (activity.type) {
-      ActivityType.exam => s.activityTypeExam,
-      ActivityType.assignment => s.activityTypeAssignment,
-      ActivityType.exerciseList => s.activityTypeExerciseList,
-    };
+    final isPast = daysUntil < 0;
 
     return Material(
       color: colors.surfaceColor,
@@ -423,16 +421,23 @@ class _ActivityCard extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '$typeLabel · ${activity.discipline.name}',
+                      '${activity.type.label(s)} · ${activity.discipline.name}',
                       style: typography.caption,
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: 12),
-              Text(
-                DateFormat.Md(locale).format(activity.date),
-                style: typography.caption,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    DateFormat.Md(locale).format(activity.date),
+                    style: typography.caption,
+                  ),
+                  const SizedBox(height: 4),
+                  CountdownTag(daysUntil: daysUntil),
+                ],
               ),
             ],
           ),
