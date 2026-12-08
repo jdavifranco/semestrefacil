@@ -79,6 +79,16 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> chooseDiscipline(WidgetTester tester, String name) async {
+    final chip = find.byTooltip('Filtrar por disciplina', skipOffstage: false);
+    await tester.ensureVisible(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(chip);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(MenuItemButton, name));
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('groups by discipline, the most urgent first', (tester) async {
     final bloc = await pumpActivities(tester);
 
@@ -134,6 +144,97 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+  });
+
+  testWidgets('narrows the list to one discipline, along with the type', (
+    tester,
+  ) async {
+    final bloc = await pumpActivities(tester);
+
+    await chooseDiscipline(tester, 'Cálculo II');
+    expect(bloc.state.groups.map((group) => group.discipline.id), ['math']);
+    expect(find.text('Lista 3'), findsOneWidget);
+    expect(find.text('Modelagem', skipOffstage: false), findsNothing);
+    // The chip shows which discipline the list is narrowed to.
+    expect(find.widgetWithText(ChoiceChip, 'Cálculo II'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Provas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Prova 2'), findsOneWidget);
+    expect(find.text('Lista 3', skipOffstage: false), findsNothing);
+
+    // Back to every discipline, still only exams.
+    await chooseDiscipline(tester, 'Todas as disciplinas');
+    expect(bloc.state.groups.map((group) => group.discipline.id), [
+      'db',
+      'math',
+      'history',
+    ]);
+    expect(find.text('Lista 3', skipOffstage: false), findsNothing);
+  });
+
+  testWidgets('offers the disciplines that have activities, by name', (
+    tester,
+  ) async {
+    const algebra = Discipline(
+      id: 'algebra',
+      name: 'Álgebra Linear',
+      colorIndex: 3,
+    );
+    final bloc = await pumpActivities(
+      tester,
+      activities: [
+        ..._activities,
+        _activity(
+          algebra,
+          ActivityType.exam,
+          'Matrizes',
+          DateTime(2026, 12, 4),
+        ),
+      ],
+    );
+
+    // Accents don't push a name to the end.
+    expect(bloc.state.disciplines.map((discipline) => discipline.name), [
+      'Álgebra Linear',
+      'Banco de Dados',
+      'Cálculo II',
+      'História',
+    ]);
+  });
+
+  testWidgets('shows every discipline again once the chosen one is emptied', (
+    tester,
+  ) async {
+    final bloc = await pumpActivities(tester);
+    await chooseDiscipline(tester, 'História');
+    expect(bloc.state.groups.single.discipline.id, 'history');
+
+    await repository.deleteActivity('Prova antiga');
+    await tester.pumpAndSettle();
+
+    expect(bloc.state.selectedDiscipline, isNull);
+    expect(find.text('Todas as disciplinas'), findsOneWidget);
+    expect(find.text('Modelagem', skipOffstage: false), findsOneWidget);
+  });
+
+  testWidgets('offers no discipline filter with a single discipline', (
+    tester,
+  ) async {
+    await pumpActivities(
+      tester,
+      activities: [
+        _activity(_math, ActivityType.exam, 'Prova', DateTime(2026, 12, 20)),
+        _activity(
+          _math,
+          ActivityType.exerciseList,
+          'Lista',
+          DateTime(2026, 12, 10),
+        ),
+      ],
+    );
+
+    expect(find.byTooltip('Filtrar por disciplina'), findsNothing);
   });
 
   testWidgets('tapping a discipline hides and shows its activities', (
@@ -222,6 +323,26 @@ void main() {
       scrollable: find.byType(Scrollable).first,
     );
 
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a long discipline name fits the chip on a small screen', (
+    tester,
+  ) async {
+    useSmallScreenWithLargeText(tester);
+    const longName = 'Cálculo Diferencial e Integral I com Geometria Analítica';
+    const calculus = Discipline(id: 'long', name: longName, colorIndex: 4);
+    await pumpActivities(
+      tester,
+      activities: [
+        ..._activities,
+        _activity(calculus, ActivityType.exam, 'P1', DateTime(2026, 12, 3)),
+      ],
+    );
+
+    await chooseDiscipline(tester, longName);
+
+    expect(find.widgetWithText(ChoiceChip, longName), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

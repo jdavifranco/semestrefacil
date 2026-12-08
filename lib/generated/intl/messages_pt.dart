@@ -74,6 +74,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "activitiesAddSyllabus": MessageLookupByLibrary.simpleMessage(
       "Adicionar plano de ensino",
     ),
+    "activitiesAllDisciplines": MessageLookupByLibrary.simpleMessage(
+      "Todas as disciplinas",
+    ),
     "activitiesCollapse": MessageLookupByLibrary.simpleMessage(
       "Ocultar atividades",
     ),
@@ -88,6 +91,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Mostrar atividades",
     ),
     "activitiesFilterAll": MessageLookupByLibrary.simpleMessage("Todas"),
+    "activitiesFilterDiscipline": MessageLookupByLibrary.simpleMessage(
+      "Filtrar por disciplina",
+    ),
     "activitiesFilterExams": MessageLookupByLibrary.simpleMessage("Provas"),
     "activitiesFilterTasks": MessageLookupByLibrary.simpleMessage(
       "Trabalhos e listas",

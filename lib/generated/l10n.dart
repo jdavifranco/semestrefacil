@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -232,6 +233,26 @@ class S {
     return Intl.message(
       'Trabalhos e listas',
       name: 'activitiesFilterTasks',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Filtrar por disciplina`
+  String get activitiesFilterDiscipline {
+    return Intl.message(
+      'Filtrar por disciplina',
+      name: 'activitiesFilterDiscipline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Todas as disciplinas`
+  String get activitiesAllDisciplines {
+    return Intl.message(
+      'Todas as disciplinas',
+      name: 'activitiesAllDisciplines',
       desc: '',
       args: [],
     );
@@ -986,8 +1007,7 @@ class S {
     return Intl.plural(
       count,
       zero: 'A disciplina vai sair da sua lista. Não dá para desfazer.',
-      one:
-          'A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.',
+      one: 'A disciplina e a atividade dela vão sair da sua lista. Não dá para desfazer.',
       other:
           'A disciplina e as $count atividades dela vão sair da sua lista. Não dá para desfazer.',
       name: 'disciplineDeleteMessage',

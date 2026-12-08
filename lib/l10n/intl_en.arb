@@ -23,6 +23,8 @@
   "activitiesFilterAll": "All",
   "activitiesFilterExams": "Exams",
   "activitiesFilterTasks": "Assignments and lists",
+  "activitiesFilterDiscipline": "Filter by course",
+  "activitiesAllDisciplines": "All courses",
   "activitiesEmptyTitle": "No activities yet",
   "activitiesEmptyMessage": "Add a course's syllabus to see its exams and assignments here.",
   "activitiesNoExams": "No exams yet.",

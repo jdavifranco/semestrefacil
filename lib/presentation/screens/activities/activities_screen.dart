@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import 'package:semestrefacil/presentation/theme/extensions.dart';
 
 import '../../../domain/activities/models/activity.dart';
+import '../../../domain/disciplines/models/discipline.dart';
 import '../../../generated/l10n.dart';
 import '../../widgets/activity_type_display.dart';
 import '../../widgets/centered_message.dart';
@@ -238,6 +239,18 @@ class _ActivitiesList extends StatelessWidget {
       children: [
         _NextDaysBoard(state: state),
         const SizedBox(height: 16),
+        if (state.disciplines.length > 1) ...[
+          // In line with the type chips below, which start at the edge.
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _DisciplineFilter(
+              disciplines: state.disciplines,
+              selected: state.selectedDiscipline,
+              onSelected: bloc.changeDiscipline,
+            ),
+          ),
+          const SizedBox(height: 8),
+        ],
         _FilterChips(selected: state.filter, onSelected: bloc.changeFilter),
         const SizedBox(height: 16),
         if (groups.isEmpty)
@@ -355,6 +368,124 @@ class _FilterChips extends StatelessWidget {
             }),
           ),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+/// A chip that opens the list of disciplines. It shows the chosen one, in its
+/// color, so the narrowed list is never mistaken for the whole semester.
+class _DisciplineFilter extends StatelessWidget {
+  final List<Discipline> disciplines;
+  final Discipline? selected;
+  final ValueChanged<String?> onSelected;
+
+  const _DisciplineFilter({
+    required this.disciplines,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final colors = context.colors;
+    final selected = this.selected;
+
+    return MenuAnchor(
+      menuChildren: [
+        _DisciplineOption(
+          label: s.activitiesAllDisciplines,
+          isSelected: selected == null,
+          onPressed: () => onSelected(null),
+        ),
+        for (final discipline in disciplines)
+          _DisciplineOption(
+            label: discipline.name,
+            color: colors.disciplineColor(discipline.colorIndex),
+            isSelected: discipline.id == selected?.id,
+            onPressed: () => onSelected(discipline.id),
+          ),
+      ],
+      builder: (context, controller, _) => ChoiceChip(
+        selected: selected != null,
+        showCheckmark: false,
+        tooltip: s.activitiesFilterDiscipline,
+        avatar: selected == null
+            ? Icon(Icons.filter_list_rounded, color: colors.textSecondary)
+            : _ColorDot(colors.disciplineColor(selected.colorIndex)),
+        label: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Flexible(
+              child: Text(
+                selected?.name ?? s.activitiesAllDisciplines,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const Icon(Icons.arrow_drop_down_rounded, size: 20),
+          ],
+        ),
+        onSelected: (_) =>
+            controller.isOpen ? controller.close() : controller.open(),
+      ),
+    );
+  }
+}
+
+class _DisciplineOption extends StatelessWidget {
+  final String label;
+  final Color? color;
+  final bool isSelected;
+  final VoidCallback onPressed;
+
+  const _DisciplineOption({
+    required this.label,
+    this.color,
+    required this.isSelected,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final color = this.color;
+
+    return MenuItemButton(
+      onPressed: onPressed,
+      // As wide as the icon of the first option, so all names line up.
+      leadingIcon: color == null
+          ? const Icon(Icons.filter_list_off_rounded)
+          : SizedBox.square(
+              dimension: 24,
+              child: Center(child: _ColorDot(color)),
+            ),
+      trailingIcon: isSelected ? const Icon(Icons.check_rounded) : null,
+      child: ConstrainedBox(
+        // Long names wrap instead of stretching the menu past the screen.
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width * 0.6,
+        ),
+        child: Text(label, style: context.typography.body),
+      ),
+    );
+  }
+}
+
+class _ColorDot extends StatelessWidget {
+  final Color color;
+
+  const _ColorDot(this.color);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 12,
+      height: 12,
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(4),
+      ),
     );
   }
 }
