@@ -1,0 +1,15 @@
+# The app icon, made from the logo. To make it again after changing the logo:
+#   dart pub global activate flutter_launcher_icons
+#   dart pub global run flutter_launcher_icons
+# A global tool rather than a dev dependency, which would hold other packages
+# back to older versions.
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/images/logo.png
+  min_sdk_android: 24
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: assets/images/logo.png
+  # Keeps the calendar's corners inside the 66dp circle that every launcher
+  # mask shows, round ones included.
+  adaptive_icon_foreground_inset: 20

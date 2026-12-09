@@ -17,6 +17,7 @@ flutter run
 | --- | --- |
 | `lib/l10n/*.arb` | `make intl` ou `dart run intl_utils:generate` |
 | tabelas do drift ou anotações do injectable | `make build-runner` ou `dart run build_runner build` |
+| `assets/images/logo.png` (ícone do app) | `dart pub global activate flutter_launcher_icons` e `dart pub global run flutter_launcher_icons` |
 
 Não edite à mão `lib/generated/` nem arquivos `*.g.dart` e `*.config.dart`.
 
