@@ -26,6 +26,8 @@
   "activitiesFilterAll": "Todas",
   "activitiesFilterExams": "Provas",
   "activitiesFilterTasks": "Trabalhos e listas",
+  "activitiesFilterDiscipline": "Filtrar por disciplina",
+  "activitiesAllDisciplines": "Todas as disciplinas",
   "activitiesEmptyTitle": "Nenhuma atividade ainda",
   "activitiesEmptyMessage": "Adicione o plano de ensino de uma disciplina para ver as provas e os trabalhos dela aqui.",
   "activitiesNoExams": "Nenhuma prova por enquanto.",

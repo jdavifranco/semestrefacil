@@ -40,6 +40,15 @@ class ActivitiesBloc extends Cubit<ActivitiesState> {
     emit(state.copyWith(filter: filter));
   }
 
+  /// Null shows every discipline again.
+  void changeDiscipline(String? disciplineId) {
+    emit(
+      disciplineId == null
+          ? state.copyWith(clearDiscipline: true)
+          : state.copyWith(disciplineId: disciplineId),
+    );
+  }
+
   void toggleDiscipline(String disciplineId) {
     final collapsed = {...state.collapsedDisciplineIds};
     if (!collapsed.remove(disciplineId)) collapsed.add(disciplineId);

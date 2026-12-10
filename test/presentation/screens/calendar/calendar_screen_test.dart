@@ -80,6 +80,26 @@ void main() {
     expect(find.text('Prova 2'), findsOneWidget);
   });
 
+  testWidgets('says how far each activity is from today', (tester) async {
+    await pumpCalendar(
+      tester,
+      activities: [
+        _activity(_math, 'Prova de hoje', DateTime(2026, 12, 1)),
+        _activity(_math, 'Prova de amanhã', DateTime(2026, 12, 2)),
+        _activity(_database, 'Prova SQL', DateTime(2026, 12, 9)),
+        _activity(_database, 'Prova de novembro', DateTime(2026, 11, 20)),
+      ],
+    );
+
+    expect(find.text('Hoje'), findsOneWidget);
+    expect(find.text('Amanhã'), findsOneWidget);
+    expect(find.text('Em 8 dias'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Mês anterior'));
+    await tester.pumpAndSettle();
+    expect(find.text('Já passou'), findsOneWidget);
+  });
+
   testWidgets('says when a day has nothing', (tester) async {
     await pumpCalendar(tester);
 

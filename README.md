@@ -4,7 +4,7 @@ Aplicativo Android para estudantes universitários acompanharem planos de ensino
 
 ## Como rodar
 
-Requer Flutter 3.44 ou mais recente.
+Requer Flutter 3.47 ou mais recente.
 
 ```
 flutter pub get
@@ -71,6 +71,16 @@ O PDF é escolhido pelo seletor do sistema (`file_picker`) e lido no próprio ap
 3. A tela de revisão (`SyllabusReviewEntry`) mostra o que foi achado. O estudante desmarca, corrige e só então salva, pelo caso de uso `SaveSyllabusActivities`, que reaproveita a disciplina de mesmo nome ou cria uma nova.
 
 Os testes do parser usam linhas no formato dos planos reais de 2026/2, sem nomes nem e-mails de professores. PDFs digitalizados (só imagem) não têm texto: a tela avisa que as datas desses precisam ser cadastradas à mão.
+
+### Plano de ensino de exemplo
+
+`exemplos/plano-de-ensino-exemplo.pdf` é um plano fictício (Programação Funcional, 2027/1) para testar a importação sem usar um plano real. O app acha nele 6 datas, uma delas só no cronograma, e mostra o aviso de data divergente na Prova 2. Para colocá-lo no emulador:
+
+```
+adb push exemplos/plano-de-ensino-exemplo.pdf /sdcard/Download/
+```
+
+O PDF é gerado por `exemplos/gerar_plano_exemplo.py`, que só usa a biblioteca padrão do Python. Para mudar as datas, edite o script, rode `python exemplos/gerar_plano_exemplo.py` e atualize as mesmas linhas no grupo `the sample syllabus` de `test/domain/syllabus/syllabus_parser_test.dart`.
 
 ### Nova tabela
 
