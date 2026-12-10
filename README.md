@@ -17,6 +17,7 @@ flutter run
 | --- | --- |
 | `lib/l10n/*.arb` | `make intl` ou `dart run intl_utils:generate` |
 | tabelas do drift ou anotações do injectable | `make build-runner` ou `dart run build_runner build` |
+| `assets/images/logo.png` (ícone do app) | `dart pub global activate flutter_launcher_icons` e `dart pub global run flutter_launcher_icons` |
 
 Não edite à mão `lib/generated/` nem arquivos `*.g.dart` e `*.config.dart`.
 
@@ -71,6 +72,20 @@ O PDF é escolhido pelo seletor do sistema (`file_picker`) e lido no próprio ap
 3. A tela de revisão (`SyllabusReviewEntry`) mostra o que foi achado. O estudante desmarca, corrige e só então salva, pelo caso de uso `SaveSyllabusActivities`, que reaproveita a disciplina de mesmo nome ou cria uma nova.
 
 Os testes do parser usam linhas no formato dos planos reais de 2026/2, sem nomes nem e-mails de professores. PDFs digitalizados (só imagem) não têm texto: a tela avisa que as datas desses precisam ser cadastradas à mão.
+
+#### Acertos nos planos reais
+
+Medido em 09/12/2026 com o APK de release (1.1.0) no emulador. Cada plano foi importado até a tela de revisão, sem salvar, e o resultado foi comparado com as avaliações datadas do PDF (tabela de atividades avaliativas e cronograma). Os PDFs não estão no repositório.
+
+| Plano | Avaliações com data no PDF | Achadas na data certa | A mais | Observação |
+| --- | --- | --- | --- | --- |
+| CSI485 Engenharia de Software I | 13 | 13 | 0 | Correções de prova e feriados ficaram de fora, como devem. |
+| CSI990 Projeto Integrador I | 5 | 5 | 1 | A mais: aula "Seminário" do cronograma. "Relatório final e apresentação" (04/12) veio com o nome do cronograma, "Apresentação de trabalhos". |
+| CSI012 Análise Numérica | 7 | 7 | 0 | Avisou que a Prova 3 é 11/12 no cronograma e 18/12 na tabela. |
+| ELT551 Modelagem e Análise de Sistemas Lineares | 4 | 4 | 0 | Avisou que a Prova 1 é 02/10 no cronograma e 12/10 na tabela. |
+| CEA076 Introdução a Libras | 7 | 0 | 0 | As duas tabelas são imagens. A tela mostra "Nenhuma data encontrada". |
+
+Nos quatro planos com texto, foram 29 de 29. Contando o de Libras, 29 de 36. Avaliações sem data no plano ("Várias", "Ao longo do semestre", "N/A") não entram na conta.
 
 ### Plano de ensino de exemplo
 
