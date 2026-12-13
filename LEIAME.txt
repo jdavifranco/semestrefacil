@@ -47,8 +47,8 @@ UC05 — Importar plano de ensino
 Dados fictícios disponíveis:
 - exemplos/plano-de-ensino-exemplo.pdf: plano de ensino fictício da
   disciplina Programação Funcional (2027/1), com 6 avaliações. Uma delas só
-  aparece no cronograma, e a Prova 2 tem datas diferentes na tabela (16/06)
-  e no cronograma (18/06), para mostrar o aviso de data divergente.
+  aparece no cronograma, e a Prova 2 tem datas diferentes na tabela (18/06)
+  e no cronograma (16/06), para mostrar o aviso de data divergente.
 - O app não traz usuários nem dados prontos: tudo é criado nos passos
   abaixo e fica só no aparelho.
 
