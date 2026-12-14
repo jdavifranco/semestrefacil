@@ -27,16 +27,21 @@ class DisciplinesLocalDataSource {
     await statement.write(discipline);
   }
 
-  /// Deletes the discipline's activities first, as their foreign key requires,
-  /// in one transaction: both go, or neither.
-  Future<void> deleteDiscipline(int id) {
+  /// Deletes the discipline's activities and photos first, as their foreign
+  /// keys require, in one transaction: all go, or none. Returns the names of
+  /// the photos' files, which are still to be deleted.
+  Future<List<String>> deleteDiscipline(int id) {
     return _database.transaction(() async {
       await (_database.delete(
         _database.activities,
       )..where((table) => table.disciplineId.equals(id))).go();
+      final photos = await (_database.delete(
+        _database.photos,
+      )..where((table) => table.disciplineId.equals(id))).goAndReturn();
       await (_database.delete(
         _database.disciplines,
       )..where((table) => table.id.equals(id))).go();
+      return [for (final photo in photos) photo.fileName];
     });
   }
 }

@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:semestrefacil/app.dart';
 import 'package:semestrefacil/data/database/app_database.dart';
+import 'package:semestrefacil/data/photos/datasource/image_picker_datasource.dart';
+import 'package:semestrefacil/data/photos/datasource/photo_files_datasource.dart';
 import 'package:semestrefacil/data/reminders/datasource/notifications_datasource.dart';
 import 'package:semestrefacil/data/syllabus/datasource/file_picker_datasource.dart';
 import 'package:semestrefacil/data/syllabus/datasource/pdf_text_datasource.dart';
@@ -14,6 +16,7 @@ import 'package:semestrefacil/domain/disciplines/repository/disciplines_reposito
 import 'package:semestrefacil/presentation/navigation/navigation_controller.dart';
 import 'package:semestrefacil/presentation/screens/activities/activities_screen.dart';
 import 'package:semestrefacil/presentation/screens/calendar/calendar_screen.dart';
+import 'package:semestrefacil/presentation/screens/discipline_photos/discipline_photos_screen.dart';
 import 'package:semestrefacil/presentation/screens/disciplines/disciplines_screen.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_review/syllabus_review_screen.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_screen.dart';
@@ -39,14 +42,46 @@ class _FakePdfText implements PdfTextDataSource {
   }
 }
 
+class _FakeImagePicker implements ImagePickerDataSource {
+  @override
+  Future<String?> takePhoto() async => '/cache/board.jpg';
+
+  @override
+  Future<List<String>> pickPhotos() async => const [];
+
+  @override
+  Future<List<String>> retrieveLostPhotos() async => const ['/cache/lost.jpg'];
+}
+
+/// Widget tests can't wait for real files.
+class _FakePhotoFiles implements PhotoFilesDataSource {
+  final fileNames = <String>{};
+
+  @override
+  Future<String> getFolder() async => '/photos';
+
+  @override
+  Future<void> save(String path, String fileName) async =>
+      fileNames.add(fileName);
+
+  @override
+  Future<void> delete(Iterable<String> fileNames) async =>
+      this.fileNames.removeAll(fileNames);
+
+  @override
+  Future<DateTime?> readDate(String path) async => null;
+}
+
 void main() {
   late FakeNotificationsDataSource notifications;
+  late _FakePhotoFiles photoFiles;
 
   Future<void> pumpApp(
     WidgetTester tester, {
     required Locale locale,
     // Already decided, so the offer doesn't push the list down.
     Map<String, Object> savedPrefs = const {'reminders_status': 'off'},
+    Future<void> Function()? prepare,
   }) async {
     tester.platformDispatcher.localesTestValue = [locale];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -68,6 +103,12 @@ void main() {
     notifications = FakeNotificationsDataSource();
     await getIt.unregister<NotificationsDataSource>();
     getIt.registerSingleton<NotificationsDataSource>(notifications);
+    photoFiles = _FakePhotoFiles();
+    await getIt.unregister<PhotoFilesDataSource>();
+    getIt.registerSingleton<PhotoFilesDataSource>(photoFiles);
+    await getIt.unregister<ImagePickerDataSource>();
+    getIt.registerSingleton<ImagePickerDataSource>(_FakeImagePicker());
+    await prepare?.call();
 
     await tester.pumpWidget(
       SemestreFacilApp(navigationController: NavigationController()),
@@ -405,6 +446,54 @@ void main() {
     await tester.tap(find.widgetWithText(TextButton, 'Excluir'));
     await tester.pumpAndSettle();
     expect(notifications.scheduled, isEmpty);
+  });
+
+  testWidgets('keeps photos in a discipline until it is deleted', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await seed(title: 'Prova 1', date: DateTime.now());
+    await openTab(tester, 'Disciplinas');
+
+    await tester.tap(find.text('Fotos'));
+    await tester.pumpAndSettle();
+    expect(find.text('Fotos de Banco de Dados'), findsOneWidget);
+    await tester.tap(find.text('Tirar foto'));
+    await tester.pumpAndSettle();
+    expect(photoFiles.fileNames, hasLength(1));
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('1 foto'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Opções de Banco de Dados'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Excluir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Excluir'));
+    await tester.pumpAndSettle();
+    expect(photoFiles.fileNames, isEmpty);
+  });
+
+  testWidgets('returns to the photos when Android closed the app meanwhile', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      locale: const Locale('pt', 'BR'),
+      savedPrefs: const {
+        'reminders_status': 'off',
+        'photos_interrupted_discipline_id': '1',
+      },
+      prepare: () => seed(title: 'Prova 1', date: DateTime.now()),
+    );
+
+    expect(find.byType(DisciplinePhotosScreen), findsOneWidget);
+    expect(photoFiles.fileNames, hasLength(1));
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(ActivitiesScreen), findsOneWidget);
   });
 
   testWidgets('a deleted discipline takes its activities along', (

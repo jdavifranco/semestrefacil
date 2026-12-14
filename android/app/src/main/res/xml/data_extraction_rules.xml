@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12 and newer. The backup takes at most 25 MB per app, and past that
+     it saves nothing: the photos would cost the student the disciplines and
+     activities. They still go along when moving straight to a new phone. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="app_flutter/photos"/>
+    </cloud-backup>
+</data-extraction-rules>

@@ -39,44 +39,62 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m6(count) =>
       "${Intl.plural(count, zero: 'The course will leave your list. This can\'t be undone.', one: 'The course and its activity will leave your list. This can\'t be undone.', other: 'The course and its ${count} activities will leave your list. This can\'t be undone.')}";
 
-  static String m7(name) => "Delete ${name}?";
+  static String m7(count) =>
+      "${Intl.plural(count, one: 'Its photo will be deleted too.', other: 'Its ${count} photos will be deleted too.')}";
 
-  static String m8(name) => "Options for ${name}";
+  static String m8(name) => "Delete ${name}?";
 
-  static String m9(count) => "${count} days before";
+  static String m9(name) => "Options for ${name}";
 
-  static String m10(title, date, time) =>
+  static String m10(index, count, day) => "Photo ${index} of ${count}, ${day}";
+
+  static String m11(count) =>
+      "${Intl.plural(count, one: 'Photo saved.', other: '${count} photos saved.')}";
+
+  static String m12(count) =>
+      "${Intl.plural(count, one: 'One photo has no date of its own, so it was filed under today. Open it to change that.', other: '${count} photos have no date of their own, so they were filed under today. Open each one to change that.')}";
+
+  static String m13(count) =>
+      "${Intl.plural(count, zero: 'Photos', one: '${count} photo', other: '${count} photos')}";
+
+  static String m14(name) => "${name} photos";
+
+  static String m15(first, last) => "${first} to ${last}";
+
+  static String m16(count) => "${count} days before";
+
+  static String m17(title, date, time) =>
       "Next reminder: ${title}, ${date}, at ${time}. Android may delay it by up to an hour.";
 
-  static String m11(time) =>
+  static String m18(time) =>
       "The app reminds you a week before and the day before, at ${time}. You can change this later.";
 
-  static String m12(title) => "Fix ${title}";
+  static String m19(title) => "Fix ${title}";
 
-  static String m13(title) => "Include ${title}";
+  static String m20(title) => "Include ${title}";
 
-  static String m14(dates) =>
+  static String m21(dates) =>
       "The syllabus also mentions ${dates}. Check which one holds.";
 
-  static String m15(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, zero: 'Select an activity', one: 'Save ${count} activity', other: 'Save ${count} activities')}";
 
-  static String m16(count, discipline) =>
+  static String m23(count, discipline) =>
       "${Intl.plural(count, one: '${count} activity saved to ${discipline}.', other: '${count} activities saved to ${discipline}.')}";
 
-  static String m17(selected, total) => "Selected: ${selected} of ${total}";
+  static String m24(selected, total) => "Selected: ${selected} of ${total}";
 
-  static String m18(count) =>
+  static String m25(count) =>
       "${Intl.plural(count, zero: 'No dates found', one: '${count} date found', other: '${count} dates found')}";
 
-  static String m19(percent) => "Reading the syllabus… ${percent}%";
+  static String m26(percent) => "Reading the syllabus… ${percent}%";
 
-  static String m20(count, name) =>
+  static String m27(count, name) =>
       "${Intl.plural(count, one: '${count} date to check', other: '${count} dates to check')} in ${name}";
 
-  static String m21(name) => "Remove ${name}";
+  static String m28(name) => "Remove ${name}";
 
-  static String m22(count) =>
+  static String m29(count) =>
       "${Intl.plural(count, zero: 'No activities saved', one: '${count} activity saved', other: '${count} activities saved')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -193,7 +211,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "disciplineDelete": MessageLookupByLibrary.simpleMessage("Delete"),
     "disciplineDeleteMessage": m6,
-    "disciplineDeleteTitle": m7,
+    "disciplineDeletePhotos": m7,
+    "disciplineDeleteTitle": m8,
     "disciplineDeleted": MessageLookupByLibrary.simpleMessage(
       "Course deleted.",
     ),
@@ -208,7 +227,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "disciplineNameRequired": MessageLookupByLibrary.simpleMessage(
       "Enter the course name.",
     ),
-    "disciplineOptions": m8,
+    "disciplineOptions": m9,
     "disciplineSave": MessageLookupByLibrary.simpleMessage("Save"),
     "disciplineSaved": MessageLookupByLibrary.simpleMessage("Course saved."),
     "disciplineSheetEditTitle": MessageLookupByLibrary.simpleMessage(
@@ -234,6 +253,44 @@ class MessageLookup extends MessageLookupByLibrary {
       "No courses yet",
     ),
     "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Courses"),
+    "photoChangeDate": MessageLookupByLibrary.simpleMessage("Change date"),
+    "photoDateChanged": MessageLookupByLibrary.simpleMessage("Date changed."),
+    "photoDelete": MessageLookupByLibrary.simpleMessage("Delete"),
+    "photoDeleteMessage": MessageLookupByLibrary.simpleMessage(
+      "It will leave the app. This cannot be undone.",
+    ),
+    "photoDeleteTitle": MessageLookupByLibrary.simpleMessage(
+      "Delete this photo?",
+    ),
+    "photoDeleted": MessageLookupByLibrary.simpleMessage("Photo deleted."),
+    "photoLabel": m10,
+    "photoMissing": MessageLookupByLibrary.simpleMessage(
+      "The file of this photo is no longer on the phone.",
+    ),
+    "photosAdded": m11,
+    "photosAddedUndated": m12,
+    "photosCount": m13,
+    "photosEmptyMessage": MessageLookupByLibrary.simpleMessage(
+      "Keep the photos of the board and the handouts here. They are sorted by date.",
+    ),
+    "photosEmptyTitle": MessageLookupByLibrary.simpleMessage("No photos yet"),
+    "photosFilterAll": MessageLookupByLibrary.simpleMessage("All"),
+    "photosFilterDay": MessageLookupByLibrary.simpleMessage("One day"),
+    "photosFilterDayHint": MessageLookupByLibrary.simpleMessage(
+      "Show the photos of one day",
+    ),
+    "photosFilterPeriod": MessageLookupByLibrary.simpleMessage("A period"),
+    "photosFilterPeriodHint": MessageLookupByLibrary.simpleMessage(
+      "Show the photos of a period",
+    ),
+    "photosNoneInPeriod": MessageLookupByLibrary.simpleMessage(
+      "No photos in this period.",
+    ),
+    "photosOfDiscipline": m14,
+    "photosPeriod": m15,
+    "photosPick": MessageLookupByLibrary.simpleMessage("Gallery"),
+    "photosTake": MessageLookupByLibrary.simpleMessage("Take photo"),
+    "photosTitle": MessageLookupByLibrary.simpleMessage("Photos"),
     "remindersBlockedMessage": MessageLookupByLibrary.simpleMessage(
       "SemestreFácil\'s notifications are turned off on your phone. Without them, no reminder arrives.",
     ),
@@ -246,15 +303,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "remindersLeadDayBefore": MessageLookupByLibrary.simpleMessage(
       "The day before",
     ),
-    "remindersLeadDays": m9,
+    "remindersLeadDays": m16,
     "remindersLeadSameDay": MessageLookupByLibrary.simpleMessage("On the day"),
     "remindersLeadWeek": MessageLookupByLibrary.simpleMessage("A week before"),
-    "remindersNext": m10,
+    "remindersNext": m17,
     "remindersNone": MessageLookupByLibrary.simpleMessage(
       "No reminders ahead. They are created on their own when you add activities.",
     ),
     "remindersNotNow": MessageLookupByLibrary.simpleMessage("Not now"),
-    "remindersOfferMessage": m11,
+    "remindersOfferMessage": m18,
     "remindersOfferTitle": MessageLookupByLibrary.simpleMessage(
       "Want reminders for exams and due dates?",
     ),
@@ -278,22 +335,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviewDisciplineRequired": MessageLookupByLibrary.simpleMessage(
       "Enter the course.",
     ),
-    "reviewEdit": m12,
+    "reviewEdit": m19,
     "reviewEditDone": MessageLookupByLibrary.simpleMessage("Done"),
     "reviewEditTitle": MessageLookupByLibrary.simpleMessage("Fix activity"),
-    "reviewInclude": m13,
+    "reviewInclude": m20,
     "reviewIntro": MessageLookupByLibrary.simpleMessage(
       "Check them against the syllabus. Untick what you don\'t want to save and tap an activity to fix it.",
     ),
-    "reviewOtherDates": m14,
-    "reviewSave": m15,
-    "reviewSaved": m16,
-    "reviewSelectedCount": m17,
+    "reviewOtherDates": m21,
+    "reviewSave": m22,
+    "reviewSaved": m23,
+    "reviewSelectedCount": m24,
     "reviewTitle": MessageLookupByLibrary.simpleMessage("Review dates"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Something went wrong. Try again.",
     ),
-    "syllabusDatesFound": m18,
+    "syllabusDatesFound": m25,
     "syllabusFailed": MessageLookupByLibrary.simpleMessage(
       "This PDF couldn\'t be read.",
     ),
@@ -316,11 +373,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "syllabusPrivacyNote": MessageLookupByLibrary.simpleMessage(
       "The PDFs stay on this device only, for your personal use.",
     ),
-    "syllabusReading": m19,
-    "syllabusReadyToReview": m20,
-    "syllabusRemove": m21,
+    "syllabusReading": m26,
+    "syllabusReadyToReview": m27,
+    "syllabusRemove": m28,
     "syllabusReview": MessageLookupByLibrary.simpleMessage("Review and save"),
-    "syllabusSaved": m22,
+    "syllabusSaved": m29,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "See activities",
     ),

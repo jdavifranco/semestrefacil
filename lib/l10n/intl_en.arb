@@ -141,6 +141,52 @@
   "@disciplineDeleteMessage": {
     "placeholders": { "count": { "type": "int" } }
   },
+  "disciplineDeletePhotos": "{count, plural, one{Its photo will be deleted too.} other{Its {count} photos will be deleted too.}}",
+  "@disciplineDeletePhotos": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosTitle": "Photos",
+  "photosCount": "{count, plural, =0{Photos} one{{count} photo} other{{count} photos}}",
+  "@photosCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosOfDiscipline": "{name} photos",
+  "@photosOfDiscipline": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "photosTake": "Take photo",
+  "photosPick": "Gallery",
+  "photosEmptyTitle": "No photos yet",
+  "photosEmptyMessage": "Keep the photos of the board and the handouts here. They are sorted by date.",
+  "photosFilterAll": "All",
+  "photosFilterDay": "One day",
+  "photosFilterDayHint": "Show the photos of one day",
+  "photosFilterPeriod": "A period",
+  "photosFilterPeriodHint": "Show the photos of a period",
+  "photosPeriod": "{first} to {last}",
+  "@photosPeriod": {
+    "placeholders": { "first": { "type": "String" }, "last": { "type": "String" } }
+  },
+  "photosNoneInPeriod": "No photos in this period.",
+  "photosAdded": "{count, plural, one{Photo saved.} other{{count} photos saved.}}",
+  "@photosAdded": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosAddedUndated": "{count, plural, one{One photo has no date of its own, so it was filed under today. Open it to change that.} other{{count} photos have no date of their own, so they were filed under today. Open each one to change that.}}",
+  "@photosAddedUndated": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photoLabel": "Photo {index} of {count}, {day}",
+  "@photoLabel": {
+    "placeholders": { "index": { "type": "int" }, "count": { "type": "int" }, "day": { "type": "String" } }
+  },
+  "photoChangeDate": "Change date",
+  "photoDateChanged": "Date changed.",
+  "photoDelete": "Delete",
+  "photoDeleteTitle": "Delete this photo?",
+  "photoDeleteMessage": "It will leave the app. This cannot be undone.",
+  "photoDeleted": "Photo deleted.",
+  "photoMissing": "The file of this photo is no longer on the phone.",
   "disciplineDeleted": "Course deleted.",
   "disciplineCreated": "Course created.",
   "disciplineSaved": "Course saved.",

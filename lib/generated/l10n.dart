@@ -1216,6 +1216,236 @@ class S {
     );
   }
 
+  /// `{count, plural, one{A foto dela também vai ser excluída.} other{As {count} fotos dela também vão ser excluídas.}}`
+  String disciplineDeletePhotos(int count) {
+    return Intl.plural(
+      count,
+      one: 'A foto dela também vai ser excluída.',
+      other: 'As $count fotos dela também vão ser excluídas.',
+      name: 'disciplineDeletePhotos',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Fotos`
+  String get photosTitle {
+    return Intl.message('Fotos', name: 'photosTitle', desc: '', args: []);
+  }
+
+  /// `{count, plural, =0{Fotos} one{{count} foto} other{{count} fotos}}`
+  String photosCount(int count) {
+    return Intl.plural(
+      count,
+      zero: 'Fotos',
+      one: '$count foto',
+      other: '$count fotos',
+      name: 'photosCount',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Fotos de {name}`
+  String photosOfDiscipline(String name) {
+    return Intl.message(
+      'Fotos de $name',
+      name: 'photosOfDiscipline',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Tirar foto`
+  String get photosTake {
+    return Intl.message('Tirar foto', name: 'photosTake', desc: '', args: []);
+  }
+
+  /// `Galeria`
+  String get photosPick {
+    return Intl.message('Galeria', name: 'photosPick', desc: '', args: []);
+  }
+
+  /// `Nenhuma foto ainda`
+  String get photosEmptyTitle {
+    return Intl.message(
+      'Nenhuma foto ainda',
+      name: 'photosEmptyTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Guarde aqui as fotos do quadro e dos materiais desta disciplina. Elas ficam separadas por data.`
+  String get photosEmptyMessage {
+    return Intl.message(
+      'Guarde aqui as fotos do quadro e dos materiais desta disciplina. Elas ficam separadas por data.',
+      name: 'photosEmptyMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Todas`
+  String get photosFilterAll {
+    return Intl.message('Todas', name: 'photosFilterAll', desc: '', args: []);
+  }
+
+  /// `Um dia`
+  String get photosFilterDay {
+    return Intl.message('Um dia', name: 'photosFilterDay', desc: '', args: []);
+  }
+
+  /// `Mostrar as fotos de um dia`
+  String get photosFilterDayHint {
+    return Intl.message(
+      'Mostrar as fotos de um dia',
+      name: 'photosFilterDayHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Um período`
+  String get photosFilterPeriod {
+    return Intl.message(
+      'Um período',
+      name: 'photosFilterPeriod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mostrar as fotos de um período`
+  String get photosFilterPeriodHint {
+    return Intl.message(
+      'Mostrar as fotos de um período',
+      name: 'photosFilterPeriodHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{first} a {last}`
+  String photosPeriod(String first, String last) {
+    return Intl.message(
+      '$first a $last',
+      name: 'photosPeriod',
+      desc: '',
+      args: [first, last],
+    );
+  }
+
+  /// `Nenhuma foto neste período.`
+  String get photosNoneInPeriod {
+    return Intl.message(
+      'Nenhuma foto neste período.',
+      name: 'photosNoneInPeriod',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count, plural, one{Foto salva.} other{{count} fotos salvas.}}`
+  String photosAdded(int count) {
+    return Intl.plural(
+      count,
+      one: 'Foto salva.',
+      other: '$count fotos salvas.',
+      name: 'photosAdded',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `{count, plural, one{Uma foto não informa quando foi tirada e ficou com a data de hoje. Abra a foto para mudar.} other{{count} fotos não informam quando foram tiradas e ficaram com a data de hoje. Abra cada uma para mudar.}}`
+  String photosAddedUndated(int count) {
+    return Intl.plural(
+      count,
+      one: 'Uma foto não informa quando foi tirada e ficou com a data de hoje. Abra a foto para mudar.',
+      other:
+          '$count fotos não informam quando foram tiradas e ficaram com a data de hoje. Abra cada uma para mudar.',
+      name: 'photosAddedUndated',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Foto {index} de {count}, {day}`
+  String photoLabel(int index, int count, String day) {
+    return Intl.message(
+      'Foto $index de $count, $day',
+      name: 'photoLabel',
+      desc: '',
+      args: [index, count, day],
+    );
+  }
+
+  /// `Mudar data`
+  String get photoChangeDate {
+    return Intl.message(
+      'Mudar data',
+      name: 'photoChangeDate',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Data alterada.`
+  String get photoDateChanged {
+    return Intl.message(
+      'Data alterada.',
+      name: 'photoDateChanged',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Excluir`
+  String get photoDelete {
+    return Intl.message('Excluir', name: 'photoDelete', desc: '', args: []);
+  }
+
+  /// `Excluir esta foto?`
+  String get photoDeleteTitle {
+    return Intl.message(
+      'Excluir esta foto?',
+      name: 'photoDeleteTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Ela vai sair do app. Não dá para desfazer.`
+  String get photoDeleteMessage {
+    return Intl.message(
+      'Ela vai sair do app. Não dá para desfazer.',
+      name: 'photoDeleteMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Foto excluída.`
+  String get photoDeleted {
+    return Intl.message(
+      'Foto excluída.',
+      name: 'photoDeleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `O arquivo desta foto não está mais no aparelho.`
+  String get photoMissing {
+    return Intl.message(
+      'O arquivo desta foto não está mais no aparelho.',
+      name: 'photoMissing',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Disciplina excluída.`
   String get disciplineDeleted {
     return Intl.message(

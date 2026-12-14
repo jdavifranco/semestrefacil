@@ -11,6 +11,7 @@ import '../../widgets/centered_message.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/discipline_sheet.dart';
 import '../../widgets/error_view.dart';
+import '../discipline_photos/discipline_photos_entry.dart';
 import '../syllabus_upload/syllabus_upload_entry.dart';
 import 'disciplines_bloc.dart';
 import 'disciplines_effect.dart';
@@ -116,6 +117,7 @@ class _DisciplinesScreenState extends State<DisciplinesScreen> {
       builder: (_) => _DeleteDialog(
         discipline: discipline,
         activityCount: _bloc.state.activityCountOf(discipline),
+        photoCount: _bloc.state.photoCountOf(discipline),
       ),
     );
     if (!mounted || isConfirmed != true) return;
@@ -123,6 +125,9 @@ class _DisciplinesScreenState extends State<DisciplinesScreen> {
   }
 
   void _addSyllabus() => context.push(SyllabusUploadEntry.path);
+
+  void _openPhotos(Discipline discipline) =>
+      context.push(DisciplinePhotosEntry.location(discipline.id));
 
   @override
   Widget build(BuildContext context) {
@@ -162,6 +167,8 @@ class _DisciplinesScreenState extends State<DisciplinesScreen> {
                   child: _DisciplineTile(
                     discipline: discipline,
                     activityCount: state.activityCountOf(discipline),
+                    photoCount: state.photoCountOf(discipline),
+                    onOpenPhotos: () => _openPhotos(discipline),
                     onEdit: () => _edit(discipline),
                     onDelete: () => _delete(discipline),
                   ),
@@ -221,12 +228,16 @@ class _DisciplinesEmpty extends StatelessWidget {
 class _DisciplineTile extends StatelessWidget {
   final Discipline discipline;
   final int activityCount;
+  final int photoCount;
+  final VoidCallback onOpenPhotos;
   final VoidCallback onEdit;
   final VoidCallback onDelete;
 
   const _DisciplineTile({
     required this.discipline,
     required this.activityCount,
+    required this.photoCount,
+    required this.onOpenPhotos,
     required this.onEdit,
     required this.onDelete,
   });
@@ -274,6 +285,17 @@ class _DisciplineTile extends StatelessWidget {
                       s.activitiesCount(activityCount),
                       style: typography.caption,
                     ),
+                    const SizedBox(height: 8),
+                    // On sight and with its name, not behind the menu.
+                    OutlinedButton.icon(
+                      onPressed: onOpenPhotos,
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(0, 40),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                      ),
+                      icon: const Icon(Icons.photo_library_outlined, size: 18),
+                      label: Text(s.photosCount(photoCount)),
+                    ),
                   ],
                 ),
               ),
@@ -314,14 +336,20 @@ class _DisciplineTile extends StatelessWidget {
 class _DeleteDialog extends StatelessWidget {
   final Discipline discipline;
   final int activityCount;
+  final int photoCount;
 
-  const _DeleteDialog({required this.discipline, required this.activityCount});
+  const _DeleteDialog({
+    required this.discipline,
+    required this.activityCount,
+    required this.photoCount,
+  });
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final colors = context.colors;
     final typography = context.typography;
+    final messageStyle = typography.body.copyWith(color: colors.textSecondary);
 
     return AlertDialog(
       scrollable: true,
@@ -329,9 +357,16 @@ class _DeleteDialog extends StatelessWidget {
         s.disciplineDeleteTitle(discipline.name),
         style: typography.title,
       ),
-      content: Text(
-        s.disciplineDeleteMessage(activityCount),
-        style: typography.body.copyWith(color: colors.textSecondary),
+      content: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(s.disciplineDeleteMessage(activityCount), style: messageStyle),
+          if (photoCount > 0) ...[
+            const SizedBox(height: 12),
+            Text(s.disciplineDeletePhotos(photoCount), style: messageStyle),
+          ],
+        ],
       ),
       actions: [
         TextButton(

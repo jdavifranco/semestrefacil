@@ -198,6 +198,52 @@
   "@disciplineDeleteMessage": {
     "placeholders": { "count": { "type": "int" } }
   },
+  "disciplineDeletePhotos": "{count, plural, one{A foto dela também vai ser excluída.} other{As {count} fotos dela também vão ser excluídas.}}",
+  "@disciplineDeletePhotos": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosTitle": "Fotos",
+  "photosCount": "{count, plural, =0{Fotos} one{{count} foto} other{{count} fotos}}",
+  "@photosCount": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosOfDiscipline": "Fotos de {name}",
+  "@photosOfDiscipline": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "photosTake": "Tirar foto",
+  "photosPick": "Galeria",
+  "photosEmptyTitle": "Nenhuma foto ainda",
+  "photosEmptyMessage": "Guarde aqui as fotos do quadro e dos materiais desta disciplina. Elas ficam separadas por data.",
+  "photosFilterAll": "Todas",
+  "photosFilterDay": "Um dia",
+  "photosFilterDayHint": "Mostrar as fotos de um dia",
+  "photosFilterPeriod": "Um período",
+  "photosFilterPeriodHint": "Mostrar as fotos de um período",
+  "photosPeriod": "{first} a {last}",
+  "@photosPeriod": {
+    "placeholders": { "first": { "type": "String" }, "last": { "type": "String" } }
+  },
+  "photosNoneInPeriod": "Nenhuma foto neste período.",
+  "photosAdded": "{count, plural, one{Foto salva.} other{{count} fotos salvas.}}",
+  "@photosAdded": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photosAddedUndated": "{count, plural, one{Uma foto não informa quando foi tirada e ficou com a data de hoje. Abra a foto para mudar.} other{{count} fotos não informam quando foram tiradas e ficaram com a data de hoje. Abra cada uma para mudar.}}",
+  "@photosAddedUndated": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "photoLabel": "Foto {index} de {count}, {day}",
+  "@photoLabel": {
+    "placeholders": { "index": { "type": "int" }, "count": { "type": "int" }, "day": { "type": "String" } }
+  },
+  "photoChangeDate": "Mudar data",
+  "photoDateChanged": "Data alterada.",
+  "photoDelete": "Excluir",
+  "photoDeleteTitle": "Excluir esta foto?",
+  "photoDeleteMessage": "Ela vai sair do app. Não dá para desfazer.",
+  "photoDeleted": "Foto excluída.",
+  "photoMissing": "O arquivo desta foto não está mais no aparelho.",
   "disciplineDeleted": "Disciplina excluída.",
   "disciplineCreated": "Disciplina criada.",
   "disciplineSaved": "Disciplina salva.",

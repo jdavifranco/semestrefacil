@@ -1,23 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:semestrefacil/presentation/theme/extensions.dart';
 
+typedef BottomSecondaryAction = ({
+  IconData icon,
+  String label,
+  VoidCallback? onPressed,
+});
+
 /// Keeps a screen's main action within reach of the thumb, and above the
 /// keyboard. Goes in [Scaffold.bottomNavigationBar], so snackbars show above it
-/// instead of covering the button.
+/// instead of covering the buttons.
 class BottomActionBar extends StatelessWidget {
   final String label;
 
   /// The action is disabled when null.
   final VoidCallback? onPressed;
 
+  /// Beside the label.
+  final IconData? icon;
+
   /// Shown above the button.
   final String? message;
+
+  /// An outlined button before the main one.
+  final BottomSecondaryAction? secondary;
 
   const BottomActionBar({
     super.key,
     required this.label,
     required this.onPressed,
+    this.icon,
     this.message,
+    this.secondary,
   });
 
   @override
@@ -33,9 +47,8 @@ class BottomActionBar extends StatelessWidget {
       child: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.all(
-            16,
-          ).copyWith(bottom: 16 + MediaQuery.viewInsetsOf(context).bottom),
+          padding: const EdgeInsets.all(16)
+              .copyWith(bottom: 16 + MediaQuery.viewInsetsOf(context).bottom),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -50,17 +63,56 @@ class BottomActionBar extends StatelessWidget {
                 ),
                 const SizedBox(height: 12),
               ],
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
+              _Buttons(
+                main: ElevatedButton.icon(
                   onPressed: onPressed,
-                  child: Text(label, textAlign: TextAlign.center),
+                  icon: icon == null ? null : Icon(icon),
+                  label: Text(label, textAlign: TextAlign.center),
                 ),
+                secondary: switch (secondary) {
+                  null => null,
+                  final secondary => OutlinedButton.icon(
+                    onPressed: secondary.onPressed,
+                    icon: Icon(secondary.icon),
+                    label: Text(secondary.label, textAlign: TextAlign.center),
+                  ),
+                },
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+class _Buttons extends StatelessWidget {
+  final Widget main;
+  final Widget? secondary;
+
+  const _Buttons({required this.main, required this.secondary});
+
+  @override
+  Widget build(BuildContext context) {
+    final secondary = this.secondary;
+    if (secondary == null) {
+      return SizedBox(width: double.infinity, child: main);
+    }
+    // With a large font, side by side they would break the words.
+    if (MediaQuery.textScalerOf(context).scale(10) > 13) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [main, const SizedBox(height: 8), secondary],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: secondary),
+        const SizedBox(width: 12),
+        Expanded(child: main),
+      ],
     );
   }
 }
