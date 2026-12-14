@@ -1,9 +1,13 @@
 import '../../disciplines/models/discipline.dart';
 
+/// Saved by name, so renaming one needs a migration. Adding one doesn't.
 enum ActivityType {
   exam,
   assignment,
-  exerciseList;
+  exerciseList,
+  seminar,
+  presentation,
+  other;
 
   bool get isExam => this == ActivityType.exam;
 }

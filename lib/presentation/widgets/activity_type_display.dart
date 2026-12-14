@@ -8,12 +8,18 @@ extension ActivityTypeDisplay on ActivityType {
     ActivityType.exam => Icons.edit_note_rounded,
     ActivityType.assignment => Icons.assignment_outlined,
     ActivityType.exerciseList => Icons.format_list_numbered_rounded,
+    ActivityType.seminar => Icons.forum_outlined,
+    ActivityType.presentation => Icons.co_present_outlined,
+    ActivityType.other => Icons.event_note_outlined,
   };
 
   String label(S s) => switch (this) {
     ActivityType.exam => s.activityTypeExam,
     ActivityType.assignment => s.activityTypeAssignment,
     ActivityType.exerciseList => s.activityTypeExerciseList,
+    ActivityType.seminar => s.activityTypeSeminar,
+    ActivityType.presentation => s.activityTypePresentation,
+    ActivityType.other => s.activityTypeOther,
   };
 }
 

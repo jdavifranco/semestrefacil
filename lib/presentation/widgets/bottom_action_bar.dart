@@ -43,6 +43,9 @@ class BottomActionBar extends StatelessWidget {
                 Text(
                   message,
                   textAlign: TextAlign.center,
+                  // A long name must not take the room of the screen above.
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
                   style: context.typography.subtitle,
                 ),
                 const SizedBox(height: 12),

@@ -63,9 +63,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(percent) => "Lendo o plano… ${percent}%";
 
-  static String m17(name) => "Remover ${name}";
+  static String m17(count, name) =>
+      "${Intl.plural(count, one: '${count} data para conferir', other: '${count} datas para conferir')} em ${name}";
 
-  static String m18(count) =>
+  static String m18(name) => "Remover ${name}";
+
+  static String m19(count) =>
       "${Intl.plural(count, zero: 'Nenhuma atividade salva', one: '${count} atividade salva', other: '${count} atividades salvas')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -90,7 +93,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "activitiesFilterExams": MessageLookupByLibrary.simpleMessage("Provas"),
     "activitiesFilterTasks": MessageLookupByLibrary.simpleMessage(
-      "Trabalhos e listas",
+      "Trabalhos e outros",
     ),
     "activitiesNextDays": MessageLookupByLibrary.simpleMessage(
       "Próximos 7 dias",
@@ -100,7 +103,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nenhuma prova por enquanto.",
     ),
     "activitiesNoTasks": MessageLookupByLibrary.simpleMessage(
-      "Nenhum trabalho ou lista por enquanto.",
+      "Nada além de provas por enquanto.",
     ),
     "activitiesSectionUpcoming": m1,
     "activitiesTitle": MessageLookupByLibrary.simpleMessage("Atividades"),
@@ -156,6 +159,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "activityTypeAssignment": MessageLookupByLibrary.simpleMessage("Trabalho"),
     "activityTypeExam": MessageLookupByLibrary.simpleMessage("Prova"),
     "activityTypeExerciseList": MessageLookupByLibrary.simpleMessage("Lista"),
+    "activityTypeOther": MessageLookupByLibrary.simpleMessage("Outro"),
+    "activityTypePresentation": MessageLookupByLibrary.simpleMessage(
+      "Apresentação",
+    ),
+    "activityTypeSeminar": MessageLookupByLibrary.simpleMessage("Seminário"),
     "appTitle": MessageLookupByLibrary.simpleMessage("SemestreFácil"),
     "calendarBackToToday": MessageLookupByLibrary.simpleMessage(
       "Voltar para hoje",
@@ -274,9 +282,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Os PDFs ficam só neste aparelho, para seu uso pessoal.",
     ),
     "syllabusReading": m16,
-    "syllabusRemove": m17,
+    "syllabusReadyToReview": m17,
+    "syllabusRemove": m18,
     "syllabusReview": MessageLookupByLibrary.simpleMessage("Revisar e salvar"),
-    "syllabusSaved": m18,
+    "syllabusSaved": m19,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "Ver atividades",
     ),

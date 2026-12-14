@@ -87,7 +87,13 @@ class _SyllabusUploadScreenState extends State<SyllabusUploadScreen> {
                     upload: upload,
                     onRemove: () => _bloc.remove(upload.file),
                     onRetry: () => _bloc.retry(upload.file),
-                    onReview: (draft) => _review(upload.file, draft),
+                    onReview: switch (upload.draftToReview) {
+                      final draft? when state.reviewsFromTiles => () => _review(
+                        upload.file,
+                        draft,
+                      ),
+                      _ => null,
+                    },
                   ),
                 ),
               const SizedBox(height: 4),
@@ -97,6 +103,7 @@ class _SyllabusUploadScreenState extends State<SyllabusUploadScreen> {
           bottomNavigationBar: _BottomBar(
             state: state,
             onPick: onPick,
+            onReview: _review,
             onSeeActivities: () => context.go(ActivitiesEntry.path),
           ),
         );
@@ -223,7 +230,9 @@ class _UploadTile extends StatelessWidget {
   final SyllabusUpload upload;
   final VoidCallback onRemove;
   final VoidCallback onRetry;
-  final ValueChanged<SyllabusDraft> onReview;
+
+  /// Null when there is nothing to review, or when the bottom button does it.
+  final VoidCallback? onReview;
 
   const _UploadTile({
     required this.upload,
@@ -239,6 +248,7 @@ class _UploadTile extends StatelessWidget {
     final typography = context.typography;
     final file = upload.file;
     final reading = upload.reading;
+    final onReview = this.onReview;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 12, 4, 12),
@@ -320,16 +330,12 @@ class _UploadTile extends StatelessWidget {
                   if (reading is SyllabusReadingFailed)
                     _TileAction(label: s.tryAgain, onPressed: onRetry),
                   if (reading is SyllabusReadingDone &&
-                      upload.savedCount == null) ...[
-                    if (reading.dateCount == 0) ...[
-                      const SizedBox(height: 4),
-                      Text(s.syllabusNoDatesHint, style: typography.caption),
-                    ] else
-                      _TileAction(
-                        label: s.syllabusReview,
-                        onPressed: () => onReview(reading.draft),
-                      ),
+                      reading.dateCount == 0) ...[
+                    const SizedBox(height: 4),
+                    Text(s.syllabusNoDatesHint, style: typography.caption),
                   ],
+                  if (onReview != null)
+                    _TileAction(label: s.syllabusReview, onPressed: onReview),
                 ],
               ),
             ),
@@ -358,7 +364,7 @@ class _UploadTile extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 
-/// A text button lined up with the tile's text.
+/// Outlined, so it looks like a button: as plain text it went unnoticed.
 class _TileAction extends StatelessWidget {
   final String label;
   final VoidCallback onPressed;
@@ -367,13 +373,9 @@ class _TileAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: onPressed,
-      style: TextButton.styleFrom(
-        padding: EdgeInsets.zero,
-        alignment: Alignment.centerLeft,
-      ),
-      child: Text(label),
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: OutlinedButton(onPressed: onPressed, child: Text(label)),
     );
   }
 }
@@ -465,32 +467,49 @@ class _Note extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 
+/// The next step, whatever it is: pick a PDF, review its dates or see what was
+/// saved. The review comes before the rest, since nothing is saved without it.
 class _BottomBar extends StatelessWidget {
   final SyllabusUploadState state;
   final VoidCallback? onPick;
+  final void Function(SyllabusFile file, SyllabusDraft draft) onReview;
   final VoidCallback onSeeActivities;
 
   const _BottomBar({
     required this.state,
     required this.onPick,
+    required this.onReview,
     required this.onSeeActivities,
   });
 
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    final hasSaved = state.savedCount > 0 && !state.isReading;
-    final (label, onPressed) = switch (state) {
-      _ when state.isReading => (s.syllabusWaiting, null),
-      _ when hasSaved => (s.syllabusSeeActivities, onSeeActivities),
-      _ => (s.syllabusPick, onPick),
-    };
+    if (state.isReading) {
+      return BottomActionBar(label: s.syllabusWaiting, onPressed: null);
+    }
 
-    return BottomActionBar(
-      label: label,
-      onPressed: onPressed,
-      message: hasSaved ? s.syllabusSaved(state.savedCount) : null,
-    );
+    final next = state.nextToReview;
+    final draft = next?.draftToReview;
+    if (next != null && draft != null) {
+      return BottomActionBar(
+        label: s.syllabusReview,
+        onPressed: () => onReview(next.file, draft),
+        message: s.syllabusReadyToReview(
+          draft.activities.length,
+          draft.disciplineName,
+        ),
+      );
+    }
+
+    if (state.savedCount > 0) {
+      return BottomActionBar(
+        label: s.syllabusSeeActivities,
+        onPressed: onSeeActivities,
+        message: s.syllabusSaved(state.savedCount),
+      );
+    }
+    return BottomActionBar(label: s.syllabusPick, onPressed: onPick);
   }
 }
 

@@ -69,7 +69,8 @@ Roteiro sugerido para o avaliador:
    b. No seletor do Android, abra Downloads e escolha
       plano-de-ensino-exemplo.pdf. O cartão mostra "Programação Funcional"
       e "6 datas encontradas".
-   c. Toque em "Revisar e salvar". Confira as 6 atividades e o aviso da
+   c. Toque em "Revisar e salvar", o botão que aparece no rodapé quando a
+      leitura termina. Confira as 6 atividades e o aviso da
       Prova 2: "O plano também cita 18/06. Confira qual vale."
    d. Toque em uma atividade para corrigir o título, o tipo ou a data, ou
       desmarque a caixa dela para não salvar.
@@ -87,8 +88,9 @@ Roteiro sugerido para o avaliador:
 
 3. UC01 — Gerenciar atividades
    a. Na aba Atividades, toque em "Nova atividade".
-   b. Preencha o título, o tipo (prova, trabalho ou lista), a disciplina
-      Cálculo I e a data de amanhã. Salve.
+   b. Preencha o título, o tipo (prova, trabalho, lista, seminário,
+      apresentação ou outro), a disciplina Cálculo I e a data de amanhã.
+      Salve.
    c. A atividade aparece no quadro "Próximos 7 dias" e na lista, marcada
       como "Amanhã".
    d. Nos três pontos ao lado da atividade, use "Editar" para mudar a data
@@ -98,7 +100,7 @@ Roteiro sugerido para o avaliador:
    a. Na lista, as atividades ficam agrupadas por disciplina e em ordem de
       data, cada uma com o tempo que falta ("Hoje", "Amanhã", "Em 8 dias",
       "Já passou").
-   b. Use os filtros "Todas", "Provas" e "Trabalhos e listas".
+   b. Use os filtros "Todas", "Provas" e "Trabalhos e outros".
    c. Com duas ou mais disciplinas, aparece acima deles o botão "Todas as
       disciplinas": toque nele e escolha Programação Funcional para ver só
       as atividades dela. Os dois filtros se combinam: com "Provas", ficam

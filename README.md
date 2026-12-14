@@ -112,7 +112,7 @@ Os testes do parser usam linhas no formato dos planos reais de 2026/2, sem nomes
 
 #### Acertos nos planos reais
 
-Medido em 09/12/2026 com o APK de release (1.1.0) no emulador. A versão 1.2.0 não mudou a leitura. Cada plano foi importado até a tela de revisão, sem salvar, e o resultado foi comparado com as avaliações datadas do PDF (tabela de atividades avaliativas e cronograma). Os PDFs não estão no repositório.
+Medido em 09/12/2026 com o APK de release (1.1.0) no emulador. As versões seguintes não mudaram as datas encontradas, só o tipo: seminários e apresentações, que vinham como trabalho, têm tipo próprio desde a 1.3.0. Cada plano foi importado até a tela de revisão, sem salvar, e o resultado foi comparado com as avaliações datadas do PDF (tabela de atividades avaliativas e cronograma). Os PDFs não estão no repositório.
 
 | Plano | Avaliações com data no PDF | Achadas na data certa | A mais | Observação |
 | --- | --- | --- | --- | --- |

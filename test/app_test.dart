@@ -103,9 +103,9 @@ void main() {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
     await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Trabalhos e listas'));
+    await tester.tap(find.text('Trabalhos e outros'));
     await tester.pumpAndSettle();
-    expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+    expect(find.text('Nada além de provas por enquanto.'), findsOneWidget);
 
     await openTab(tester, 'Calendário');
     expect(find.byType(CalendarScreen), findsOneWidget);
@@ -116,7 +116,7 @@ void main() {
     expect(find.text('Banco de Dados'), findsOneWidget);
 
     await openTab(tester, 'Atividades');
-    expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+    expect(find.text('Nada além de provas por enquanto.'), findsOneWidget);
   });
 
   testWidgets('the bottom bar fits a small screen with large text', (
@@ -285,6 +285,8 @@ void main() {
       'Banco de Dados',
     );
     await tester.tap(find.text('Criar disciplina'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Escolha a data'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Escolha a data'));
     await tester.pumpAndSettle();

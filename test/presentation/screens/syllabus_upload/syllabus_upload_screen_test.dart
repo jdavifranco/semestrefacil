@@ -130,10 +130,57 @@ void main() {
 
     expect(find.text('Cálculo II'), findsOneWidget);
     expect(find.text('3 datas encontradas'), findsOneWidget);
-    expect(find.text('Revisar e salvar'), findsOneWidget);
     // Nothing is saved before the review.
     expect(find.text('Ver atividades'), findsNothing);
+  });
+
+  testWidgets('the bottom button leads to the review, not to another PDF', (
+    tester,
+  ) async {
+    await pumpUpload(tester);
+    await pick(tester, _calculus);
+
+    await read(tester, _calculus, _done('Cálculo II', 3));
+
+    expect(
+      find.widgetWithText(ElevatedButton, 'Revisar e salvar'),
+      findsOneWidget,
+    );
     expect(bottomButton(tester).onPressed, isNotNull);
+    expect(find.text('3 datas para conferir em Cálculo II'), findsOneWidget);
+    expect(find.text('Escolher PDF'), findsNothing);
+    // Only there: a second button on the file would do the same.
+    expect(find.text('Revisar e salvar'), findsOneWidget);
+  });
+
+  testWidgets('with files left to review, each one has its button', (
+    tester,
+  ) async {
+    final bloc = await pumpUpload(tester);
+    await pick(tester, _calculus);
+    await read(tester, _calculus, _done('Cálculo II', 3));
+    await pick(tester, _database);
+
+    // The bottom button waits for the second file, but the first is ready.
+    expect(bottomButton(tester).onPressed, isNull);
+    expect(
+      find.widgetWithText(OutlinedButton, 'Revisar e salvar'),
+      findsOneWidget,
+    );
+
+    await read(tester, _database, _done('Banco de Dados', 4));
+    expect(
+      find.widgetWithText(OutlinedButton, 'Revisar e salvar'),
+      findsNWidgets(2),
+    );
+    expect(find.text('4 datas para conferir em Banco de Dados'), findsOneWidget);
+
+    // One saved: the bottom button moves on to the other.
+    bloc.markSaved(_database, 4);
+    await tester.pumpAndSettle();
+    expect(find.text('3 datas para conferir em Cálculo II'), findsOneWidget);
+    expect(find.byType(OutlinedButton), findsNothing);
+    expect(find.text('Ver atividades'), findsNothing);
   });
 
   testWidgets('suggests adding the dates by hand when none is found', (
