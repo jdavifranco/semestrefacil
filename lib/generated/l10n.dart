@@ -86,60 +86,20 @@ class S {
   }
 
   /// `Seu semestre em um só lugar`
-  String get homeTitle {
+  String get welcomeTitle {
     return Intl.message(
       'Seu semestre em um só lugar',
-      name: 'homeTitle',
+      name: 'welcomeTitle',
       desc: '',
       args: [],
     );
   }
 
   /// `Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.`
-  String get homeMessage {
+  String get welcomeMessage {
     return Intl.message(
       'Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.',
-      name: 'homeMessage',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Adicionar plano de ensino`
-  String get homeAddSyllabus {
-    return Intl.message(
-      'Adicionar plano de ensino',
-      name: 'homeAddSyllabus',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Ver atividades`
-  String get homeSeeActivities {
-    return Intl.message(
-      'Ver atividades',
-      name: 'homeSeeActivities',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Ver calendário`
-  String get homeSeeCalendar {
-    return Intl.message(
-      'Ver calendário',
-      name: 'homeSeeCalendar',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Ver disciplinas`
-  String get homeSeeDisciplines {
-    return Intl.message(
-      'Ver disciplinas',
-      name: 'homeSeeDisciplines',
+      name: 'welcomeMessage',
       desc: '',
       args: [],
     );
@@ -253,26 +213,6 @@ class S {
     return Intl.message(
       'Todas as disciplinas',
       name: 'activitiesAllDisciplines',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Nenhuma atividade ainda`
-  String get activitiesEmptyTitle {
-    return Intl.message(
-      'Nenhuma atividade ainda',
-      name: 'activitiesEmptyTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Adicione o plano de ensino de uma disciplina para ver as provas e os trabalhos dela aqui.`
-  String get activitiesEmptyMessage {
-    return Intl.message(
-      'Adicione o plano de ensino de uma disciplina para ver as provas e os trabalhos dela aqui.',
-      name: 'activitiesEmptyMessage',
       desc: '',
       args: [],
     );
@@ -942,6 +882,46 @@ class S {
     return Intl.message(
       'Nova disciplina',
       name: 'disciplinesAdd',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Importar o plano de ensino (PDF)`
+  String get disciplinesAddFromSyllabus {
+    return Intl.message(
+      'Importar o plano de ensino (PDF)',
+      name: 'disciplinesAddFromSyllabus',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `A disciplina é criada junto com as datas das provas e dos trabalhos.`
+  String get disciplinesAddFromSyllabusHint {
+    return Intl.message(
+      'A disciplina é criada junto com as datas das provas e dos trabalhos.',
+      name: 'disciplinesAddFromSyllabusHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Criar sem plano de ensino`
+  String get disciplinesAddManually {
+    return Intl.message(
+      'Criar sem plano de ensino',
+      name: 'disciplinesAddManually',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Só o nome e a cor. As atividades você adiciona depois.`
+  String get disciplinesAddManuallyHint {
+    return Intl.message(
+      'Só o nome e a cor. As atividades você adiciona depois.',
+      name: 'disciplinesAddManuallyHint',
       desc: '',
       args: [],
     );

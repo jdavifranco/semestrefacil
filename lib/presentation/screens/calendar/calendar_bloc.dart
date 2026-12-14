@@ -27,6 +27,10 @@ class CalendarBloc extends Cubit<CalendarState> {
     );
   }
 
+  /// Brings "today" up to date, for when the app comes back after midnight.
+  /// The month shown stays as it is.
+  void refreshToday() => emit(state.copyWith(today: _now()));
+
   void showPreviousMonth() => _showMonth(state.month.month - 1);
 
   void showNextMonth() => _showMonth(state.month.month + 1);

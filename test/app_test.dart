@@ -14,10 +14,11 @@ import 'package:semestrefacil/presentation/navigation/navigation_controller.dart
 import 'package:semestrefacil/presentation/screens/activities/activities_screen.dart';
 import 'package:semestrefacil/presentation/screens/calendar/calendar_screen.dart';
 import 'package:semestrefacil/presentation/screens/disciplines/disciplines_screen.dart';
-import 'package:semestrefacil/presentation/screens/home/home_screen.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_review/syllabus_review_screen.dart';
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'presentation/pump_screen.dart';
 
 class _FakeFilePicker implements FilePickerDataSource {
   @override
@@ -66,6 +67,11 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Future<void> openTab(WidgetTester tester, String label) async {
+    await tester.tap(find.widgetWithText(NavigationDestination, label));
+    await tester.pumpAndSettle();
+  }
+
   /// Saves a discipline with one exam, as the student would.
   Future<void> seed({required String title, required DateTime date}) async {
     final discipline = await getIt<DisciplinesRepository>().addDiscipline(
@@ -80,12 +86,80 @@ void main() {
     );
   }
 
-  testWidgets('opens on home in Portuguese', (tester) async {
+  testWidgets('opens on the activities in Portuguese, with a welcome', (
+    tester,
+  ) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
 
-    expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.text('SemestreFácil'), findsOneWidget);
+    expect(find.byType(ActivitiesScreen), findsOneWidget);
     expect(find.text('Seu semestre em um só lugar'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(3));
+    expect(find.byType(BackButton), findsNothing);
+  });
+
+  testWidgets('the bottom bar switches tabs, each kept as it was', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Trabalhos e listas'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+
+    await openTab(tester, 'Calendário');
+    expect(find.byType(CalendarScreen), findsOneWidget);
+    expect(find.byType(ActivitiesScreen), findsNothing);
+
+    await openTab(tester, 'Disciplinas');
+    expect(find.byType(DisciplinesScreen), findsOneWidget);
+    expect(find.text('Banco de Dados'), findsOneWidget);
+
+    await openTab(tester, 'Atividades');
+    expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+  });
+
+  testWidgets('the bottom bar fits a small screen with large text', (
+    tester,
+  ) async {
+    useSmallScreenWithLargeText(tester);
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+
+    await openTab(tester, 'Disciplinas');
+
+    expect(find.byType(DisciplinesScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'the bottom bar keeps clear of the system bar, not the status bar',
+    (tester) async {
+      // A phone's status bar and gesture bar, in physical pixels.
+      tester.view.padding = const FakeViewPadding(top: 156, bottom: 72);
+      addTearDown(tester.view.reset);
+      await pumpApp(tester, locale: const Locale('pt', 'BR'));
+
+      final bottomInset = 72 / tester.view.devicePixelRatio;
+      final bar = tester.getRect(find.byType(NavigationBar));
+      expect(bar.height, 80 + bottomInset);
+      expect(
+        bar.bottom,
+        tester.view.physicalSize.height / tester.view.devicePixelRatio,
+      );
+    },
+  );
+
+  testWidgets('back from another tab returns to the activities', (
+    tester,
+  ) async {
+    await pumpApp(tester, locale: const Locale('pt', 'BR'));
+    await openTab(tester, 'Disciplinas');
+
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ActivitiesScreen), findsOneWidget);
+    expect(find.byType(DisciplinesScreen), findsNothing);
   });
 
   testWidgets('follows an English device', (tester) async {
@@ -109,7 +183,7 @@ void main() {
       savedPrefs: {'app_theme_mode': 'dark'},
     );
 
-    final context = tester.element(find.byType(HomeScreen));
+    final context = tester.element(find.byType(ActivitiesScreen));
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 
@@ -161,27 +235,28 @@ void main() {
     expect(find.text('Prova 1'), findsNWidgets(2));
     expect(find.text('Cálculo Numérico'), findsOneWidget);
     expect(find.text('Correção da Prova 1'), findsNothing);
-
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.byType(ActivitiesScreen), findsNothing);
+    // Back on the tab, not over another copy of it.
+    expect(find.byType(BackButton), findsNothing);
   });
 
-  testWidgets('adding a syllabus from the activities returns to them', (
+  testWidgets('adding a syllabus from the disciplines returns to them', (
     tester,
   ) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
-    await tester.tap(find.text('Ver atividades'));
-    await tester.pumpAndSettle();
+    await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
+    await openTab(tester, 'Disciplinas');
 
-    await tester.tap(find.byTooltip('Adicionar plano de ensino'));
+    await tester.tap(
+      find.widgetWithText(FloatingActionButton, 'Nova disciplina'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Importar o plano de ensino (PDF)'));
     await tester.pumpAndSettle();
     expect(find.byType(SyllabusUploadScreen), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.byType(ActivitiesScreen), findsOneWidget);
+    expect(find.byType(DisciplinesScreen), findsOneWidget);
   });
 
   testWidgets('adds, edits and deletes an activity', (tester) async {
@@ -195,8 +270,6 @@ void main() {
     }
 
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
-    await tester.tap(find.text('Ver atividades'));
-    await tester.pumpAndSettle();
 
     // Add, due today so it lands on an already visible section.
     await tester.tap(find.byType(FloatingActionButton));
@@ -245,8 +318,7 @@ void main() {
   ) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
     await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
-    await tester.tap(find.text('Ver calendário'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'Calendário');
     expect(find.byType(CalendarScreen), findsOneWidget);
 
     final today = DateTime.now();
@@ -273,7 +345,6 @@ void main() {
   testWidgets('tapping an activity opens it for editing', (tester) async {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
     await seed(title: 'Lista 2: álgebra relacional', date: DateTime.now());
-    await tester.tap(find.text('Ver atividades'));
     await tester.pumpAndSettle();
 
     // The last one: the first is on the board, as the next one up.
@@ -290,8 +361,7 @@ void main() {
     await pumpApp(tester, locale: const Locale('pt', 'BR'));
     await seed(title: 'Prova 1: modelo relacional e SQL', date: DateTime.now());
 
-    await tester.tap(find.text('Ver disciplinas'));
-    await tester.pumpAndSettle();
+    await openTab(tester, 'Disciplinas');
     expect(find.byType(DisciplinesScreen), findsOneWidget);
     expect(find.text('1 atividade'), findsOneWidget);
 
@@ -303,10 +373,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Nenhuma disciplina ainda'), findsOneWidget);
 
-    await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Ver atividades'));
-    await tester.pumpAndSettle();
-    expect(find.text('Nenhuma atividade ainda'), findsOneWidget);
+    await openTab(tester, 'Atividades');
+    expect(find.text('Seu semestre em um só lugar'), findsOneWidget);
   });
 }

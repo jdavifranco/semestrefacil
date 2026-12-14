@@ -22,11 +22,20 @@ class CalendarScreen extends StatefulWidget {
 
 class _CalendarScreenState extends State<CalendarScreen> {
   late final CalendarBloc _bloc;
+  late final AppLifecycleListener _lifecycleListener;
 
   @override
   void initState() {
     super.initState();
     _bloc = BlocProvider.of<CalendarBloc>(context);
+    // A tab is kept while the app runs, so it may come back on another day.
+    _lifecycleListener = AppLifecycleListener(onResume: _bloc.refreshToday);
+  }
+
+  @override
+  void dispose() {
+    _lifecycleListener.dispose();
+    super.dispose();
   }
 
   void _editActivity(Activity activity) =>

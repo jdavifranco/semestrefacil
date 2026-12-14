@@ -81,12 +81,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Ocultar atividades",
     ),
     "activitiesCount": m0,
-    "activitiesEmptyMessage": MessageLookupByLibrary.simpleMessage(
-      "Adicione o plano de ensino de uma disciplina para ver as provas e os trabalhos dela aqui.",
-    ),
-    "activitiesEmptyTitle": MessageLookupByLibrary.simpleMessage(
-      "Nenhuma atividade ainda",
-    ),
     "activitiesExpand": MessageLookupByLibrary.simpleMessage(
       "Mostrar atividades",
     ),
@@ -213,6 +207,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Editar disciplina",
     ),
     "disciplinesAdd": MessageLookupByLibrary.simpleMessage("Nova disciplina"),
+    "disciplinesAddFromSyllabus": MessageLookupByLibrary.simpleMessage(
+      "Importar o plano de ensino (PDF)",
+    ),
+    "disciplinesAddFromSyllabusHint": MessageLookupByLibrary.simpleMessage(
+      "A disciplina é criada junto com as datas das provas e dos trabalhos.",
+    ),
+    "disciplinesAddManually": MessageLookupByLibrary.simpleMessage(
+      "Criar sem plano de ensino",
+    ),
+    "disciplinesAddManuallyHint": MessageLookupByLibrary.simpleMessage(
+      "Só o nome e a cor. As atividades você adiciona depois.",
+    ),
     "disciplinesEmptyMessage": MessageLookupByLibrary.simpleMessage(
       "Crie as disciplinas do semestre aqui, ou adicione um plano de ensino: a disciplina dele é criada junto com as datas.",
     ),
@@ -220,20 +226,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nenhuma disciplina ainda",
     ),
     "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Disciplinas"),
-    "homeAddSyllabus": MessageLookupByLibrary.simpleMessage(
-      "Adicionar plano de ensino",
-    ),
-    "homeMessage": MessageLookupByLibrary.simpleMessage(
-      "Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.",
-    ),
-    "homeSeeActivities": MessageLookupByLibrary.simpleMessage("Ver atividades"),
-    "homeSeeCalendar": MessageLookupByLibrary.simpleMessage("Ver calendário"),
-    "homeSeeDisciplines": MessageLookupByLibrary.simpleMessage(
-      "Ver disciplinas",
-    ),
-    "homeTitle": MessageLookupByLibrary.simpleMessage(
-      "Seu semestre em um só lugar",
-    ),
     "reviewDiscipline": MessageLookupByLibrary.simpleMessage("Disciplina"),
     "reviewDisciplineExisting": MessageLookupByLibrary.simpleMessage(
       "Você já tem essa disciplina. As atividades vão entrar nela.",
@@ -293,5 +285,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Aguarde a leitura…",
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Tentar novamente"),
+    "welcomeMessage": MessageLookupByLibrary.simpleMessage(
+      "Adicione os planos de ensino e acompanhe as provas e os trabalhos de cada disciplina.",
+    ),
+    "welcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Seu semestre em um só lugar",
+    ),
   };
 }

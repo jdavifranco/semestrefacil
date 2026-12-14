@@ -36,6 +36,10 @@ class ActivitiesBloc extends Cubit<ActivitiesState> {
     );
   }
 
+  /// Brings "today" up to date, for when the app comes back after midnight:
+  /// the countdowns would otherwise stay a day behind.
+  void refreshToday() => emit(state.copyWith(today: _now()));
+
   void changeFilter(ActivityFilter filter) {
     emit(state.copyWith(filter: filter));
   }

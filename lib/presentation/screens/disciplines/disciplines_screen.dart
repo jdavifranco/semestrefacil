@@ -68,7 +68,26 @@ class _DisciplinesScreenState extends State<DisciplinesScreen> {
     AppSnackBar.show(context, message, variant: variant);
   }
 
+  /// Asks how: from the syllabus, which brings the dates along, or with only
+  /// a name and a color.
   Future<void> _add() async {
+    final way = await showModalBottomSheet<_NewDisciplineWay>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (_) => const _NewDisciplineSheet(),
+    );
+    if (!mounted || way == null) return;
+    switch (way) {
+      case _NewDisciplineWay.fromSyllabus:
+        _addSyllabus();
+      case _NewDisciplineWay.manually:
+        await _create();
+    }
+  }
+
+  Future<void> _create() async {
     final input = await showDisciplineSheet(
       context,
       disciplines: _bloc.state.disciplines,
@@ -259,6 +278,9 @@ class _DisciplineTile extends StatelessWidget {
                 ),
               ),
               PopupMenuButton<VoidCallback>(
+                // Closes on a tap on the bottom bar too, instead of staying
+                // open on a hidden tab.
+                useRootNavigator: true,
                 tooltip: s.disciplineOptions(discipline.name),
                 onSelected: (action) => action(),
                 icon: Icon(
@@ -322,6 +344,119 @@ class _DeleteDialog extends StatelessWidget {
           child: Text(s.disciplineDelete),
         ),
       ],
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+enum _NewDisciplineWay { fromSyllabus, manually }
+
+/// The ways to add a discipline. The syllabus comes first: it also brings the
+/// dates of the exams and assignments.
+class _NewDisciplineSheet extends StatelessWidget {
+  const _NewDisciplineSheet();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    void choose(_NewDisciplineWay way) => Navigator.of(context).pop(way);
+
+    return SingleChildScrollView(
+      // Clear of the system's gesture bar, which the sheet runs under.
+      padding: EdgeInsets.fromLTRB(
+        16,
+        0,
+        16,
+        24 + MediaQuery.paddingOf(context).bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(s.disciplinesAdd, style: context.typography.title),
+          const SizedBox(height: 16),
+          _WayOption(
+            icon: Icons.upload_file_rounded,
+            title: s.disciplinesAddFromSyllabus,
+            hint: s.disciplinesAddFromSyllabusHint,
+            onTap: () => choose(_NewDisciplineWay.fromSyllabus),
+          ),
+          const SizedBox(height: 12),
+          _WayOption(
+            icon: Icons.edit_outlined,
+            title: s.disciplinesAddManually,
+            hint: s.disciplinesAddManuallyHint,
+            onTap: () => choose(_NewDisciplineWay.manually),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _WayOption extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String hint;
+  final VoidCallback onTap;
+
+  const _WayOption({
+    required this.icon,
+    required this.title,
+    required this.hint,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    final typography = context.typography;
+
+    return Material(
+      color: colors.surfaceColor,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.borderColor),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Container(
+                width: 44,
+                height: 44,
+                decoration: BoxDecoration(
+                  color: colors.primary.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(icon, color: colors.primary),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: typography.body.copyWith(
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(hint, style: typography.caption),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 8),
+              Icon(Icons.chevron_right_rounded, color: colors.textSecondary),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

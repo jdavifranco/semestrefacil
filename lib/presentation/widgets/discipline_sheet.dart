@@ -19,6 +19,8 @@ Future<DisciplineInput?> showDisciplineSheet(
 }) {
   return showModalBottomSheet<DisciplineInput>(
     context: context,
+    // Over the bottom bar too, which would otherwise stay usable beside it.
+    useRootNavigator: true,
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
