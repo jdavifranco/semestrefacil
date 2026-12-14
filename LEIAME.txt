@@ -186,4 +186,5 @@ O código do MVP e este LEIAME foram escritos com ajuda do Claude Code
 
 -- CONTATO --
 
-[preencher: e-mails dos integrantes]
+- João Davi: joao.davi@aluno.ufop.edu.br
+- Vinicius: vinicius.deus@aluno.ufop.edu.br
