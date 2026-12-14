@@ -76,6 +76,12 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  /// Opens the sheet for a discipline with only a name and a color.
+  Future<void> createManually(WidgetTester tester) async {
+    await tapAndSettle(tester, find.byType(FloatingActionButton));
+    await tapAndSettle(tester, find.text('Criar sem plano de ensino'));
+  }
+
   testWidgets('lists each discipline with how many activities it has', (
     tester,
   ) async {
@@ -95,10 +101,21 @@ void main() {
     expect(find.byType(FloatingActionButton), findsOneWidget);
   });
 
-  testWidgets('creates a discipline in the color picked', (tester) async {
+  testWidgets('a new discipline comes from its syllabus or by hand', (
+    tester,
+  ) async {
     await pumpDisciplines(tester);
 
     await tapAndSettle(tester, find.byType(FloatingActionButton));
+
+    expect(find.text('Importar o plano de ensino (PDF)'), findsOneWidget);
+    expect(find.text('Criar sem plano de ensino'), findsOneWidget);
+  });
+
+  testWidgets('creates a discipline in the color picked', (tester) async {
+    await pumpDisciplines(tester);
+
+    await createManually(tester);
     expect(find.text('Nova disciplina'), findsNWidgets(2));
     await tester.enterText(sheetField(), ' Redes de Computadores ');
     await tapAndSettle(tester, find.bySemanticsLabel('Roxo'));
@@ -115,7 +132,7 @@ void main() {
   testWidgets('suggests a color no discipline has yet', (tester) async {
     await pumpDisciplines(tester);
 
-    await tapAndSettle(tester, find.byType(FloatingActionButton));
+    await createManually(tester);
 
     // Green and blue are taken.
     expect(
@@ -133,7 +150,7 @@ void main() {
 
   testWidgets('needs a name that is not taken', (tester) async {
     await pumpDisciplines(tester);
-    await tapAndSettle(tester, find.byType(FloatingActionButton));
+    await createManually(tester);
 
     await tapAndSettle(tester, find.text('Criar disciplina'));
     expect(find.text('Informe o nome da disciplina.'), findsOneWidget);
@@ -218,7 +235,7 @@ void main() {
     await pumpDisciplines(tester);
     disciplines.fails = true;
 
-    await tapAndSettle(tester, find.byType(FloatingActionButton));
+    await createManually(tester);
     await tester.enterText(sheetField(), 'Redes de Computadores');
     await tapAndSettle(tester, find.text('Criar disciplina'));
 
@@ -236,7 +253,7 @@ void main() {
     await pumpDisciplines(tester);
     expect(tester.takeException(), isNull);
 
-    await tapAndSettle(tester, find.byType(FloatingActionButton));
+    await createManually(tester);
     expect(tester.takeException(), isNull);
   });
 }

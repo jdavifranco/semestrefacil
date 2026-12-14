@@ -9,13 +9,13 @@ import 'package:semestrefacil/presentation/theme/extensions.dart';
 import '../../../domain/activities/models/activity.dart';
 import '../../../domain/disciplines/models/discipline.dart';
 import '../../../generated/l10n.dart';
+import '../../constants/app_images.dart';
 import '../../widgets/activity_type_display.dart';
 import '../../widgets/centered_message.dart';
 import '../../widgets/countdown.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/error_view.dart';
 import '../activity_form/activity_form_entry.dart';
-import '../calendar/calendar_entry.dart';
 import '../syllabus_upload/syllabus_upload_entry.dart';
 import 'activities_bloc.dart';
 import 'activities_effect.dart';
@@ -30,6 +30,7 @@ class ActivitiesScreen extends StatefulWidget {
 
 class _ActivitiesScreenState extends State<ActivitiesScreen> {
   late final ActivitiesBloc _bloc;
+  late final AppLifecycleListener _lifecycleListener;
   StreamSubscription<ActivitiesEffect>? _effectSubscription;
 
   @override
@@ -37,10 +38,14 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     super.initState();
     _bloc = BlocProvider.of<ActivitiesBloc>(context);
     _effectSubscription = _bloc.effectStream.listen(_handleEffect);
+    // The app opens on this tab and keeps it, so it may come back on another
+    // day.
+    _lifecycleListener = AppLifecycleListener(onResume: _bloc.refreshToday);
   }
 
   @override
   void dispose() {
+    _lifecycleListener.dispose();
     _effectSubscription?.cancel();
     super.dispose();
   }
@@ -64,8 +69,6 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     }
   }
 
-  void _seeCalendar() => context.push(CalendarEntry.path);
-
   void _addSyllabus() => context.push(SyllabusUploadEntry.path);
 
   void _addActivity() => context.push(ActivityFormEntry.path);
@@ -87,22 +90,9 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     final s = S.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(s.activitiesTitle),
-        actions: [
-          IconButton(
-            onPressed: _seeCalendar,
-            tooltip: s.calendarTitle,
-            icon: const Icon(Icons.calendar_month_outlined),
-          ),
-          IconButton(
-            onPressed: _addSyllabus,
-            tooltip: s.activitiesAddSyllabus,
-            icon: const Icon(Icons.note_add_outlined),
-          ),
-          const SizedBox(width: 4),
-        ],
-      ),
+      // Adding a syllabus adds a discipline, so it lives on that tab. Only the
+      // welcome, before there is anything, offers it here.
+      appBar: AppBar(title: Text(s.activitiesTitle)),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addActivity,
         icon: const Icon(Icons.add_rounded),
@@ -117,7 +107,7 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
             return ErrorView(onRetry: _bloc.init);
           }
           if (state.activities.isEmpty) {
-            return _ActivitiesEmpty(onAddSyllabus: _addSyllabus);
+            return _Welcome(onAddSyllabus: _addSyllabus);
           }
           return _ActivitiesList(
             state: state,
@@ -168,10 +158,12 @@ class _DeleteDialog extends StatelessWidget {
 
 // ---------------------------------------------------------------------------
 
-class _ActivitiesEmpty extends StatelessWidget {
+/// What the app shows before there is any activity, as on its first launch:
+/// what it is for, and how to start.
+class _Welcome extends StatelessWidget {
   final VoidCallback onAddSyllabus;
 
-  const _ActivitiesEmpty({required this.onAddSyllabus});
+  const _Welcome({required this.onAddSyllabus});
 
   @override
   Widget build(BuildContext context) {
@@ -179,29 +171,33 @@ class _ActivitiesEmpty extends StatelessWidget {
 
     return CenteredMessage(
       children: [
-        Icon(
-          Icons.event_note_outlined,
-          size: 48,
-          color: context.colors.textSecondary,
+        Image.asset(
+          AppImages.logo,
+          width: 120,
+          height: 120,
+          excludeFromSemantics: true,
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 24),
         Text(
-          s.activitiesEmptyTitle,
+          s.welcomeTitle,
           textAlign: TextAlign.center,
           style: context.typography.title,
         ),
         const SizedBox(height: 8),
         Text(
-          s.activitiesEmptyMessage,
+          s.welcomeMessage,
           textAlign: TextAlign.center,
           style: context.typography.body.copyWith(
             color: context.colors.textSecondary,
           ),
         ),
-        const SizedBox(height: 24),
-        ElevatedButton(
-          onPressed: onAddSyllabus,
-          child: Text(s.activitiesAddSyllabus),
+        const SizedBox(height: 32),
+        SizedBox(
+          width: double.infinity,
+          child: ElevatedButton(
+            onPressed: onAddSyllabus,
+            child: Text(s.activitiesAddSyllabus),
+          ),
         ),
       ],
     );
@@ -726,6 +722,9 @@ class _ActivityMenu extends StatelessWidget {
     final typography = context.typography;
 
     return PopupMenuButton<VoidCallback>(
+      // Closes on a tap on the bottom bar too, instead of staying open on a
+      // hidden tab.
+      useRootNavigator: true,
       tooltip: s.activityOptions(title),
       onSelected: (action) => action(),
       icon: Icon(Icons.more_vert_rounded, color: colors.textSecondary),

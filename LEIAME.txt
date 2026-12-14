@@ -11,7 +11,7 @@ DISCIPLINA: CSI485 — Engenharia de Software I — 2026/2
 
 Repositório: https://github.com/jdavifranco/semestrefacil
 Acesso ao MVP: aplicativo Android. O APK está na página Releases do
-repositório (SemestreFacil-1.1.0.apk). Também dá para gerar o APK a partir
+repositório (SemestreFacil-1.2.0.apk). Também dá para gerar o APK a partir
 do código, como descrito abaixo.
 
 Requisitos de software e hardware:
@@ -23,8 +23,11 @@ Requisitos de software e hardware:
 Passo a passo (APK pronto):
 1. Copie o APK para o celular e abra o arquivo. Se o Android pedir, permita
    instalar apps desta fonte. No emulador, basta arrastar o APK para a
-   janela ou rodar: adb install SemestreFacil-1.1.0.apk
-2. Abra o SemestreFácil. Ele começa vazio.
+   janela ou rodar: adb install SemestreFacil-1.2.0.apk
+2. Abra o SemestreFácil. Ele começa vazio, na aba Atividades. A barra
+   inferior tem três abas: Atividades, Calendário e Disciplinas. Nas
+   abas Calendário e Disciplinas, o botão voltar do Android leva para
+   Atividades.
 
 Passo a passo (a partir do código):
 1. git clone https://github.com/jdavifranco/semestrefacil.git
@@ -59,8 +62,10 @@ Antes de começar, copie o PDF de exemplo para a pasta Download do aparelho
 Roteiro sugerido para o avaliador:
 
 1. UC05 — Importar plano de ensino
-   a. Na tela inicial, toque em "Adicionar plano de ensino" e depois em
-      "Escolher PDF".
+   a. Na aba Disciplinas, toque em "Nova disciplina", em "Importar o
+      plano de ensino (PDF)" e depois em "Escolher PDF". (Enquanto o app
+      está vazio, o botão "Adicionar plano de ensino" da aba Atividades
+      leva à mesma tela.)
    b. No seletor do Android, abra Downloads e escolha
       plano-de-ensino-exemplo.pdf. O cartão mostra "Programação Funcional"
       e "6 datas encontradas".
@@ -72,15 +77,16 @@ Roteiro sugerido para o avaliador:
    Fluxo alternativo: voltar da revisão sem salvar não grava nada.
 
 2. UC02 — Gerenciar disciplinas
-   a. Volte à tela inicial e toque em "Ver disciplinas". A disciplina
-      Programação Funcional foi criada pela importação.
-   b. Toque em "Nova disciplina", digite um nome (por exemplo, Cálculo I),
-      escolha uma cor e toque em "Criar disciplina".
+   a. Toque na aba Disciplinas. A disciplina Programação Funcional foi
+      criada pela importação.
+   b. Toque em "Nova disciplina" e em "Criar sem plano de ensino", digite
+      um nome (por exemplo, Cálculo I), escolha uma cor e toque em "Criar
+      disciplina".
    c. Nos três pontos ao lado de Cálculo I, use "Editar" para trocar o nome
       ou a cor. Um nome que outra disciplina já usa é recusado.
 
 3. UC01 — Gerenciar atividades
-   a. Na tela inicial, toque em "Ver atividades" e em "Nova atividade".
+   a. Na aba Atividades, toque em "Nova atividade".
    b. Preencha o título, o tipo (prova, trabalho ou lista), a disciplina
       Cálculo I e a data de amanhã. Salve.
    c. A atividade aparece no quadro "Próximos 7 dias" e na lista, marcada
@@ -99,15 +105,15 @@ Roteiro sugerido para o avaliador:
       as 3 provas.
 
 5. UC04 — Consultar calendário
-   a. Na tela inicial, toque em "Ver calendário". Os dias com atividade têm
-      um ponto na cor da disciplina, e abaixo do mês ficam todas as
-      atividades dele ("Mês inteiro").
+   a. Toque na aba Calendário. Os dias com atividade têm um ponto na cor
+      da disciplina, e abaixo do mês ficam todas as atividades dele ("Mês
+      inteiro").
    b. Toque na seta de próximo mês até março de 2027 e toque no dia 26: a
       lista mostra só a "Lista de exercícios 1", com quantos dias faltam.
       Tocar no dia de novo volta para o mês inteiro.
    c. "Voltar para hoje" volta ao mês atual.
 
-6. Para terminar, em "Ver disciplinas", exclua Programação Funcional. O app
+6. Para terminar, na aba Disciplinas, exclua Programação Funcional. O app
    avisa que as 6 atividades dela também serão excluídas.
 
 Para recomeçar do zero, limpe os dados do app nas configurações do

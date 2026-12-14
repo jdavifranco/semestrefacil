@@ -6,7 +6,8 @@ import 'activities_bloc.dart';
 import 'activities_screen.dart';
 
 class ActivitiesEntry extends StatelessWidget {
-  static const path = '/activities';
+  /// The first tab, where the app opens.
+  static const path = '/';
 
   const ActivitiesEntry({super.key});
 

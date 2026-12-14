@@ -50,6 +50,7 @@ void main() {
     WidgetTester tester, {
     List<Activity>? activities,
     bool fails = false,
+    DateTime Function()? now,
   }) async {
     repository = FakeActivitiesRepository(
       activities ?? _activities,
@@ -59,7 +60,7 @@ void main() {
       WatchActivities(repository),
       DeleteActivity(repository),
       // Late at night, so a count in hours instead of days would be off by one.
-      now: () => DateTime(2026, 11, 30, 23, 30),
+      now: now ?? () => DateTime(2026, 11, 30, 23, 30),
     )..init();
     addTearDown(bloc.close);
     await pumpScreen(
@@ -91,6 +92,8 @@ void main() {
 
   testWidgets('groups by discipline, the most urgent first', (tester) async {
     final bloc = await pumpActivities(tester);
+    // Adding a syllabus is on the disciplines tab.
+    expect(find.byTooltip('Adicionar plano de ensino'), findsNothing);
 
     final groups = bloc.state.groups;
     expect(groups.map((group) => group.discipline.id), [
@@ -252,16 +255,31 @@ void main() {
     expect(find.text('Modelagem'), findsOneWidget);
   });
 
-  testWidgets('invites to add a syllabus when there is nothing', (
+  testWidgets('welcomes and invites to add a syllabus when there is nothing', (
     tester,
   ) async {
     await pumpActivities(tester, activities: []);
 
-    expect(find.text('Nenhuma atividade ainda'), findsOneWidget);
+    expect(find.text('Seu semestre em um só lugar'), findsOneWidget);
     expect(
       find.widgetWithText(ElevatedButton, 'Adicionar plano de ensino'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('counts from the new day when the app comes back', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 11, 30, 23, 30);
+    await pumpActivities(tester, now: () => now);
+    // On the board and on its tile.
+    expect(find.text('Amanhã'), findsNWidgets(2));
+
+    now = DateTime(2026, 12, 1, 0, 10);
+    await leaveAndReturn(tester);
+
+    expect(find.text('Amanhã'), findsNothing);
+    expect(find.text('Hoje'), findsNWidgets(2));
   });
 
   testWidgets('recovers from an error', (tester) async {

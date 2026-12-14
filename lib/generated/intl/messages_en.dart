@@ -81,12 +81,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Hide activities",
     ),
     "activitiesCount": m0,
-    "activitiesEmptyMessage": MessageLookupByLibrary.simpleMessage(
-      "Add a course\'s syllabus to see its exams and assignments here.",
-    ),
-    "activitiesEmptyTitle": MessageLookupByLibrary.simpleMessage(
-      "No activities yet",
-    ),
     "activitiesExpand": MessageLookupByLibrary.simpleMessage("Show activities"),
     "activitiesFilterAll": MessageLookupByLibrary.simpleMessage("All"),
     "activitiesFilterDiscipline": MessageLookupByLibrary.simpleMessage(
@@ -205,6 +199,18 @@ class MessageLookup extends MessageLookupByLibrary {
       "Edit course",
     ),
     "disciplinesAdd": MessageLookupByLibrary.simpleMessage("New course"),
+    "disciplinesAddFromSyllabus": MessageLookupByLibrary.simpleMessage(
+      "Import the syllabus (PDF)",
+    ),
+    "disciplinesAddFromSyllabusHint": MessageLookupByLibrary.simpleMessage(
+      "The course is created along with the dates of its exams and assignments.",
+    ),
+    "disciplinesAddManually": MessageLookupByLibrary.simpleMessage(
+      "Create without a syllabus",
+    ),
+    "disciplinesAddManuallyHint": MessageLookupByLibrary.simpleMessage(
+      "Just a name and a color. You add the activities later.",
+    ),
     "disciplinesEmptyMessage": MessageLookupByLibrary.simpleMessage(
       "Create this semester\'s courses here, or add a syllabus: its course is created along with the dates.",
     ),
@@ -212,16 +218,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "No courses yet",
     ),
     "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Courses"),
-    "homeAddSyllabus": MessageLookupByLibrary.simpleMessage("Add a syllabus"),
-    "homeMessage": MessageLookupByLibrary.simpleMessage(
-      "Add your syllabi and keep track of the exams and assignments of each course.",
-    ),
-    "homeSeeActivities": MessageLookupByLibrary.simpleMessage("See activities"),
-    "homeSeeCalendar": MessageLookupByLibrary.simpleMessage("See calendar"),
-    "homeSeeDisciplines": MessageLookupByLibrary.simpleMessage("See courses"),
-    "homeTitle": MessageLookupByLibrary.simpleMessage(
-      "Your semester in one place",
-    ),
     "reviewDiscipline": MessageLookupByLibrary.simpleMessage("Course"),
     "reviewDisciplineExisting": MessageLookupByLibrary.simpleMessage(
       "You already have this course. The activities will go into it.",
@@ -279,5 +275,11 @@ class MessageLookup extends MessageLookupByLibrary {
       "Reading, please wait…",
     ),
     "tryAgain": MessageLookupByLibrary.simpleMessage("Try again"),
+    "welcomeMessage": MessageLookupByLibrary.simpleMessage(
+      "Add your syllabi and keep track of the exams and assignments of each course.",
+    ),
+    "welcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Your semester in one place",
+    ),
   };
 }

@@ -172,6 +172,27 @@ class AppTheme {
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: colors.surfaceColor,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        indicatorColor: colors.primary.withValues(alpha: 0.16),
+        iconTheme: WidgetStateProperty.resolveWith(
+          (states) => IconThemeData(
+            color: states.contains(WidgetState.selected)
+                ? colors.primary
+                : colors.textSecondary,
+          ),
+        ),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? typography.caption.copyWith(
+                  color: colors.textPrimary,
+                  fontWeight: FontWeight.w700,
+                )
+              : typography.caption.copyWith(fontWeight: FontWeight.w500),
+        ),
+      ),
       listTileTheme: const ListTileThemeData(
         contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 4),
       ),

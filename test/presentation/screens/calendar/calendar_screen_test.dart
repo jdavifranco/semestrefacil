@@ -34,6 +34,7 @@ void main() {
     WidgetTester tester, {
     List<Activity>? activities,
     bool fails = false,
+    DateTime Function()? now,
   }) async {
     final repository = FakeActivitiesRepository(
       activities ?? _activities,
@@ -41,7 +42,7 @@ void main() {
     );
     final bloc = CalendarBloc(
       WatchActivities(repository),
-      now: () => DateTime(2026, 12, 1, 23, 30),
+      now: now ?? () => DateTime(2026, 12, 1, 23, 30),
     )..init();
     addTearDown(bloc.close);
     await pumpScreen(
@@ -98,6 +99,28 @@ void main() {
     await tester.tap(find.byTooltip('Mês anterior'));
     await tester.pumpAndSettle();
     expect(find.text('Já passou'), findsOneWidget);
+  });
+
+  testWidgets('counts from the new day when the app comes back', (
+    tester,
+  ) async {
+    var now = DateTime(2026, 12, 1, 23, 30);
+    await pumpCalendar(
+      tester,
+      now: () => now,
+      activities: [
+        _activity(_math, 'Prova de hoje', DateTime(2026, 12, 1)),
+        _activity(_math, 'Prova de amanhã', DateTime(2026, 12, 2)),
+      ],
+    );
+    expect(find.text('Amanhã'), findsOneWidget);
+
+    now = DateTime(2026, 12, 2, 0, 10);
+    await leaveAndReturn(tester);
+
+    expect(find.text('Amanhã'), findsNothing);
+    expect(find.text('Já passou'), findsOneWidget);
+    expect(find.text('Hoje'), findsOneWidget);
   });
 
   testWidgets('says when a day has nothing', (tester) async {
