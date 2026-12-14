@@ -59,6 +59,35 @@
   "activityDeleted": "Atividade excluída.",
   "activitySaved": "Atividade salva.",
 
+  "remindersTitle": "Lembretes",
+  "remindersOfferTitle": "Quer receber lembretes das provas e entregas?",
+  "remindersOfferMessage": "O app avisa uma semana antes e na véspera, às {time}. Dá para mudar depois.",
+  "@remindersOfferMessage": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "remindersTurnOn": "Ativar lembretes",
+  "remindersNotNow": "Agora não",
+  "remindersBlockedTitle": "Os lembretes estão bloqueados",
+  "remindersBlockedMessage": "As notificações do SemestreFácil estão desligadas no celular. Sem elas, nenhum lembrete chega.",
+  "remindersOpenSettings": "Abrir configurações",
+  "remindersSwitch": "Receber lembretes",
+  "remindersSwitchHint": "Notificações antes das provas, dos trabalhos e das outras atividades.",
+  "remindersWhen": "Quando avisar",
+  "remindersLeadWeek": "Uma semana antes",
+  "remindersLeadDays": "{count} dias antes",
+  "@remindersLeadDays": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "remindersLeadDayBefore": "Na véspera",
+  "remindersLeadSameDay": "No dia",
+  "remindersTime": "Horário",
+  "remindersNext": "Próximo lembrete: {title}, {date}, às {time}. O Android pode atrasar o aviso em até uma hora.",
+  "@remindersNext": {
+    "placeholders": { "title": { "type": "String" }, "date": { "type": "String" }, "time": { "type": "String" } }
+  },
+  "remindersNone": "Nenhum lembrete pela frente. Eles são criados sozinhos quando você cadastra atividades.",
+  "remindersFailed": "Não foi possível agendar os lembretes. Feche o app e abra de novo.",
+
   "calendarTitle": "Calendário",
   "calendarPreviousMonth": "Mês anterior",
   "calendarNextMonth": "Próximo mês",

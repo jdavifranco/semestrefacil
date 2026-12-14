@@ -10,6 +10,8 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 
+import 'package:flutter_local_notifications/flutter_local_notifications.dart'
+    as _i163;
 import 'package:get_it/get_it.dart' as _i174;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:semestrefacil/data/activities/datasource/activities_local_datasource.dart'
@@ -21,6 +23,12 @@ import 'package:semestrefacil/data/disciplines/datasource/disciplines_local_data
     as _i507;
 import 'package:semestrefacil/data/disciplines/repository/disciplines_repository_impl.dart'
     as _i517;
+import 'package:semestrefacil/data/reminders/datasource/notifications_datasource.dart'
+    as _i993;
+import 'package:semestrefacil/data/reminders/datasource/reminder_settings_local_datasource.dart'
+    as _i371;
+import 'package:semestrefacil/data/reminders/repository/reminders_repository_impl.dart'
+    as _i960;
 import 'package:semestrefacil/data/settings/datasource/settings_local_datasource.dart'
     as _i320;
 import 'package:semestrefacil/data/settings/repository/settings_repository_impl.dart'
@@ -32,6 +40,7 @@ import 'package:semestrefacil/data/syllabus/datasource/pdf_text_datasource.dart'
 import 'package:semestrefacil/data/syllabus/repository/syllabus_repository_impl.dart'
     as _i270;
 import 'package:semestrefacil/di/drift_module.dart' as _i248;
+import 'package:semestrefacil/di/notifications_module.dart' as _i1014;
 import 'package:semestrefacil/di/preferences_module.dart' as _i774;
 import 'package:semestrefacil/domain/activities/repository/activities_repository.dart'
     as _i212;
@@ -57,6 +66,16 @@ import 'package:semestrefacil/domain/disciplines/use_cases/update_discipline.dar
     as _i667;
 import 'package:semestrefacil/domain/disciplines/use_cases/watch_disciplines.dart'
     as _i755;
+import 'package:semestrefacil/domain/reminders/repository/reminders_repository.dart'
+    as _i974;
+import 'package:semestrefacil/domain/reminders/use_cases/get_reminder_settings.dart'
+    as _i944;
+import 'package:semestrefacil/domain/reminders/use_cases/reminder_permission.dart'
+    as _i694;
+import 'package:semestrefacil/domain/reminders/use_cases/save_reminder_settings.dart'
+    as _i550;
+import 'package:semestrefacil/domain/reminders/use_cases/schedule_reminders.dart'
+    as _i52;
 import 'package:semestrefacil/domain/settings/repository/settings_repository.dart'
     as _i910;
 import 'package:semestrefacil/domain/settings/use_cases/get_theme_preference.dart'
@@ -84,6 +103,7 @@ Future<_i174.GetIt> $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final preferencesModule = _$PreferencesModule();
   final driftModule = _$DriftModule();
+  final notificationsModule = _$NotificationsModule();
   gh.factory<_i486.FilePickerDataSource>(() => _i486.FilePickerDataSource());
   gh.factory<_i822.PdfTextDataSource>(() => _i822.PdfTextDataSource());
   gh.factory<_i617.SyllabusParser>(() => _i617.SyllabusParser());
@@ -94,6 +114,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.lazySingleton<_i69.AppDatabase>(
     () => driftModule.database,
     dispose: _i248.closeDatabase,
+  );
+  gh.lazySingleton<_i163.FlutterLocalNotificationsPlugin>(
+    () => notificationsModule.notifications,
   );
   gh.factory<_i564.SyllabusRepository>(
     () => _i270.SyllabusRepositoryImpl(
@@ -108,6 +131,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i381.ReadSyllabusFile>(
     () => _i381.ReadSyllabusFile(gh<_i564.SyllabusRepository>()),
   );
+  gh.factory<_i371.ReminderSettingsLocalDataSource>(
+    () => _i371.ReminderSettingsLocalDataSource(gh<_i460.SharedPreferences>()),
+  );
   gh.factory<_i320.SettingsLocalDataSource>(
     () => _i320.SettingsLocalDataSource(gh<_i460.SharedPreferences>()),
   );
@@ -117,8 +143,19 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i507.DisciplinesLocalDataSource>(
     () => _i507.DisciplinesLocalDataSource(gh<_i69.AppDatabase>()),
   );
+  gh.lazySingleton<_i993.NotificationsDataSource>(
+    () => _i993.NotificationsDataSource(
+      gh<_i163.FlutterLocalNotificationsPlugin>(),
+    ),
+  );
   gh.factory<_i910.SettingsRepository>(
     () => _i832.SettingsRepositoryImpl(gh<_i320.SettingsLocalDataSource>()),
+  );
+  gh.factory<_i974.RemindersRepository>(
+    () => _i960.RemindersRepositoryImpl(
+      gh<_i371.ReminderSettingsLocalDataSource>(),
+      gh<_i993.NotificationsDataSource>(),
+    ),
   );
   gh.factory<_i382.GetThemePreference>(
     () => _i382.GetThemePreference(gh<_i910.SettingsRepository>()),
@@ -138,6 +175,18 @@ Future<_i174.GetIt> $initGetIt(
       gh<_i26.DisciplinesRepository>(),
       gh<_i212.ActivitiesRepository>(),
     ),
+  );
+  gh.factory<_i944.GetReminderSettings>(
+    () => _i944.GetReminderSettings(gh<_i974.RemindersRepository>()),
+  );
+  gh.factory<_i694.ReminderPermission>(
+    () => _i694.ReminderPermission(gh<_i974.RemindersRepository>()),
+  );
+  gh.factory<_i550.SaveReminderSettings>(
+    () => _i550.SaveReminderSettings(gh<_i974.RemindersRepository>()),
+  );
+  gh.factory<_i52.ScheduleReminders>(
+    () => _i52.ScheduleReminders(gh<_i974.RemindersRepository>()),
   );
   gh.factory<_i356.AddActivity>(
     () => _i356.AddActivity(gh<_i212.ActivitiesRepository>()),
@@ -175,3 +224,5 @@ Future<_i174.GetIt> $initGetIt(
 class _$PreferencesModule extends _i774.PreferencesModule {}
 
 class _$DriftModule extends _i248.DriftModule {}
+
+class _$NotificationsModule extends _i1014.NotificationsModule {}

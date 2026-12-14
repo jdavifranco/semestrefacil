@@ -5,8 +5,10 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'di/di_setup.dart';
 import 'generated/l10n.dart';
 import 'presentation/blocs/main_bloc/main_bloc.dart';
+import 'presentation/blocs/reminders_bloc/reminders_bloc.dart';
 import 'presentation/navigation/navigation_controller.dart';
 import 'presentation/theme/app_theme.dart';
+import 'presentation/widgets/reminders_keeper.dart';
 
 class SemestreFacilApp extends StatelessWidget {
   final NavigationController navigationController;
@@ -15,8 +17,14 @@ class SemestreFacilApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider<MainBloc>(
-      create: (_) => MainBloc(getIt(), getIt()),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider<MainBloc>(create: (_) => MainBloc(getIt(), getIt())),
+        BlocProvider<RemindersBloc>(
+          create: (_) =>
+              RemindersBloc(getIt(), getIt(), getIt(), getIt(), getIt()),
+        ),
+      ],
       child: BlocBuilder<MainBloc, MainState>(
         builder: (context, state) {
           return MaterialApp.router(
@@ -26,6 +34,8 @@ class SemestreFacilApp extends StatelessWidget {
             theme: AppTheme.lightTheme,
             darkTheme: AppTheme.darkTheme,
             themeMode: state.themeMode,
+            builder: (_, child) =>
+                RemindersKeeper(child: child ?? const SizedBox.shrink()),
             localizationsDelegates: const [
               S.delegate,
               GlobalMaterialLocalizations.delegate,

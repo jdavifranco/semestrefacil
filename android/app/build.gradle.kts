@@ -6,10 +6,13 @@ plugins {
 
 android {
     namespace = "com.jozaforge.semestrefacil"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications needs at least 37.
+    compileSdk = maxOf(37, flutter.compileSdkVersion)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
+        // Lets flutter_local_notifications use java.time on Android 7.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -41,4 +44,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

@@ -6,6 +6,7 @@ import '../screens/activities/activities_entry.dart';
 import '../screens/activity_form/activity_form_entry.dart';
 import '../screens/calendar/calendar_entry.dart';
 import '../screens/disciplines/disciplines_entry.dart';
+import '../screens/reminders/reminders_entry.dart';
 import '../screens/syllabus_review/syllabus_review_entry.dart';
 import '../screens/syllabus_upload/syllabus_upload_entry.dart';
 import 'main_screen_navigation.dart';
@@ -82,6 +83,13 @@ class NavigationController {
             ),
             state: state,
           );
+        },
+      ),
+      GoRoute(
+        parentNavigatorKey: parentNavigatorKey,
+        path: RemindersEntry.path,
+        pageBuilder: (context, state) {
+          return getPage(child: const RemindersEntry(), state: state);
         },
       ),
       GoRoute(

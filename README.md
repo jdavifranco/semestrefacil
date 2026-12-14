@@ -30,6 +30,7 @@ Os requisitos são os do documento de requisitos da Etapa 2. A matriz de rastrea
 | UC03 Consultar lista de atividades | RF02 | `activities` | `WatchActivities` |
 | UC04 Consultar calendário | RF02 | `calendar` | `WatchActivities` |
 | UC05 Importar plano de ensino | RF03 | `syllabus_upload`, `syllabus_review` | `PickSyllabusFile`, `ReadSyllabusFile`, `SaveSyllabusActivities` |
+| UC06 Configurar lembretes | RF04 | `reminders`; a oferta e o aviso de bloqueio ficam em `activities` | `GetReminderSettings`, `SaveReminderSettings`, `ReminderPermission`, `ScheduleReminders` |
 
 Dois requisitos não funcionais também aparecem no código:
 
@@ -72,7 +73,7 @@ lib/
   domain/            modelos, interfaces de repositório e casos de uso (Dart puro)
   data/              datasources, implementações dos repositórios e banco (drift)
   presentation/
-    blocs/           estado global (MainBloc)
+    blocs/           estado global (MainBloc e RemindersBloc)
     constants/       AppImages
     navigation/      NavigationController (go_router) e a barra de abas
     screens/         uma pasta por tela
@@ -99,6 +100,15 @@ Só os `*_entry.dart` e o `app.dart` chamam `getIt()`. As outras classes recebem
 Disciplinas e atividades ficam no banco local (drift), que começa vazio. O estudante cria as disciplinas na aba Disciplinas (em "Nova disciplina", importando o plano de ensino ou só com nome e cor) ou no formulário de atividade. Excluir uma disciplina exclui as atividades dela na mesma transação. Para recomeçar do zero, limpe os dados do aplicativo no Android.
 
 Quem instalou uma versão anterior ainda tem o semestre fictício que ela criava. As disciplinas dele podem ser excluídas pela aba Disciplinas.
+
+### Lembretes
+
+O app avisa antes de cada atividade (por padrão, uma semana antes e na véspera, às 8h). Tudo é agendado no próprio aparelho pelo `flutter_local_notifications`, sem servidor.
+
+- O `RemindersBloc` vive enquanto o app está aberto. A cada mudança nas atividades ou nas opções, ele refaz o plano inteiro (`planReminders`, Dart puro) e troca os lembretes agendados pelos novos. Nenhuma tela precisa lembrar de atualizar os lembretes.
+- O plano guarda os 200 lembretes mais próximos, porque o Android limita os alarmes por app, e é refeito a cada abertura.
+- O estudante decide num cartão na aba Atividades, e só então o Android pede a permissão de notificações. Se ela for negada, o app mostra que os lembretes estão bloqueados e leva às configurações do celular.
+- A hora não é exata: o Android pode atrasar o aviso em até uma hora. A hora exata exige uma permissão destinada a despertadores.
 
 ### Leitura dos planos de ensino
 
@@ -144,6 +154,7 @@ As versões estão no `pubspec.lock`. O registro de reuso completo, com licença
 | drift (SQLite) | Banco local de disciplinas e atividades, com migrações por versão |
 | pdfrx (PDFium) | Ler o PDF no aparelho, com a posição de cada letra na página |
 | file_picker | Seletor de arquivos do Android, sem pedir permissão de armazenamento |
+| flutter_local_notifications e timezone | Lembretes agendados no aparelho, mantidos depois de reiniciar o celular |
 | flutter_bloc e rxdart | Estado de cada tela (um Cubit por tela) e efeitos únicos, como snackbar e navegação |
 | go_router | Navegação e abas da barra inferior |
 | get_it e injectable | Injeção de dependências gerada a partir de anotações |
