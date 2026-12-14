@@ -142,7 +142,10 @@ void main() {
   ) async {
     await pumpForm(tester, activity: existing(date: DateTime(2015, 3, 9)));
 
-    await tester.tap(find.textContaining('9 de março de 2015'));
+    final date = find.textContaining('9 de março de 2015');
+    await tester.ensureVisible(date);
+    await tester.pumpAndSettle();
+    await tester.tap(date);
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);

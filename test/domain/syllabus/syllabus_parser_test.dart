@@ -135,8 +135,8 @@ void main() {
       expect(summary(parse(lines)), [
         '9/9/2026 assignment Projeto de Curso',
         '28/9/2026 exam Prova 1',
-        '19/10/2026 assignment Seminário 1',
-        '21/10/2026 assignment Seminário 1',
+        '19/10/2026 seminar Seminário 1',
+        '21/10/2026 seminar Seminário 1',
         '16/12/2026 assignment Avaliação dos projetos',
         '21/12/2026 exam Exame especial',
       ]);
@@ -172,8 +172,8 @@ void main() {
       expect(summary(parse(lines)), [
         '16/11/2026 assignment Diagnóstico do problema',
         '23/11/2026 assignment Proposta do projeto integrador',
-        '4/12/2026 assignment Apresentação de trabalhos',
-        '14/12/2026 assignment Apresentação de trabalhos',
+        '4/12/2026 presentation Apresentação de trabalhos',
+        '14/12/2026 presentation Apresentação de trabalhos',
         '21/12/2026 exam Exame especial',
       ]);
     });
@@ -356,7 +356,7 @@ void main() {
     );
   });
 
-  test('tells exams, assignments and exercise lists apart', () {
+  test('tells the types of activity apart', () {
     final draft = parse([
       'Cronograma:',
       row(['1', '01/09', 'P1']),
@@ -365,6 +365,9 @@ void main() {
       row(['4', '04/09', 'Questionário 2']),
       row(['5', '05/09', 'Entrega do relatório']),
       row(['6', '06/09', 'Trabalho prático']),
+      row(['7', '07/09', 'Seminário 1']),
+      row(['8', '08/09', 'Apresentações dos trabalhos']),
+      row(['9', '09/09', 'Entrega do trabalho e apresentação']),
     ]);
 
     expect(draft.activities.map((activity) => activity.type), [
@@ -373,6 +376,9 @@ void main() {
       ActivityType.exerciseList,
       ActivityType.exerciseList,
       ActivityType.assignment,
+      ActivityType.assignment,
+      ActivityType.seminar,
+      ActivityType.presentation,
       ActivityType.assignment,
     ]);
   });

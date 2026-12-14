@@ -188,10 +188,10 @@ class S {
     );
   }
 
-  /// `Trabalhos e listas`
+  /// `Trabalhos e outros`
   String get activitiesFilterTasks {
     return Intl.message(
-      'Trabalhos e listas',
+      'Trabalhos e outros',
       name: 'activitiesFilterTasks',
       desc: '',
       args: [],
@@ -228,10 +228,10 @@ class S {
     );
   }
 
-  /// `Nenhum trabalho ou lista por enquanto.`
+  /// `Nada além de provas por enquanto.`
   String get activitiesNoTasks {
     return Intl.message(
-      'Nenhum trabalho ou lista por enquanto.',
+      'Nada além de provas por enquanto.',
       name: 'activitiesNoTasks',
       desc: '',
       args: [],
@@ -294,6 +294,31 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Seminário`
+  String get activityTypeSeminar {
+    return Intl.message(
+      'Seminário',
+      name: 'activityTypeSeminar',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apresentação`
+  String get activityTypePresentation {
+    return Intl.message(
+      'Apresentação',
+      name: 'activityTypePresentation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Outro`
+  String get activityTypeOther {
+    return Intl.message('Outro', name: 'activityTypeOther', desc: '', args: []);
   }
 
   /// `Hoje`
@@ -661,6 +686,16 @@ class S {
       name: 'syllabusDatesFound',
       desc: '',
       args: [count],
+    );
+  }
+
+  /// `{count, plural, one{{count} data para conferir} other{{count} datas para conferir}} em {name}`
+  String syllabusReadyToReview(int count, String name) {
+    return Intl.message(
+      '${Intl.plural(count, one: '$count data para conferir', other: '$count datas para conferir')} em $name',
+      name: 'syllabusReadyToReview',
+      desc: '',
+      args: [count, name],
     );
   }
 

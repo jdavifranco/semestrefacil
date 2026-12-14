@@ -63,9 +63,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m16(percent) => "Reading the syllabus… ${percent}%";
 
-  static String m17(name) => "Remove ${name}";
+  static String m17(count, name) =>
+      "${Intl.plural(count, one: '${count} date to check', other: '${count} dates to check')} in ${name}";
 
-  static String m18(count) =>
+  static String m18(name) => "Remove ${name}";
+
+  static String m19(count) =>
       "${Intl.plural(count, zero: 'No activities saved', one: '${count} activity saved', other: '${count} activities saved')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -88,13 +91,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "activitiesFilterExams": MessageLookupByLibrary.simpleMessage("Exams"),
     "activitiesFilterTasks": MessageLookupByLibrary.simpleMessage(
-      "Assignments and lists",
+      "Assignments and others",
     ),
     "activitiesNextDays": MessageLookupByLibrary.simpleMessage("Next 7 days"),
     "activitiesNextUp": MessageLookupByLibrary.simpleMessage("Next up"),
     "activitiesNoExams": MessageLookupByLibrary.simpleMessage("No exams yet."),
     "activitiesNoTasks": MessageLookupByLibrary.simpleMessage(
-      "No assignments or exercise lists yet.",
+      "Nothing besides exams yet.",
     ),
     "activitiesSectionUpcoming": m1,
     "activitiesTitle": MessageLookupByLibrary.simpleMessage("Activities"),
@@ -152,6 +155,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "activityTypeExerciseList": MessageLookupByLibrary.simpleMessage(
       "Exercise list",
     ),
+    "activityTypeOther": MessageLookupByLibrary.simpleMessage("Other"),
+    "activityTypePresentation": MessageLookupByLibrary.simpleMessage(
+      "Presentation",
+    ),
+    "activityTypeSeminar": MessageLookupByLibrary.simpleMessage("Seminar"),
     "appTitle": MessageLookupByLibrary.simpleMessage("SemestreFácil"),
     "calendarBackToToday": MessageLookupByLibrary.simpleMessage(
       "Back to today",
@@ -264,9 +272,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "The PDFs stay on this device only, for your personal use.",
     ),
     "syllabusReading": m16,
-    "syllabusRemove": m17,
+    "syllabusReadyToReview": m17,
+    "syllabusRemove": m18,
     "syllabusReview": MessageLookupByLibrary.simpleMessage("Review and save"),
-    "syllabusSaved": m18,
+    "syllabusSaved": m19,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "See activities",
     ),

@@ -21,11 +21,11 @@
   "activitiesNextUp": "A seguir",
   "activitiesFilterAll": "Todas",
   "activitiesFilterExams": "Provas",
-  "activitiesFilterTasks": "Trabalhos e listas",
+  "activitiesFilterTasks": "Trabalhos e outros",
   "activitiesFilterDiscipline": "Filtrar por disciplina",
   "activitiesAllDisciplines": "Todas as disciplinas",
   "activitiesNoExams": "Nenhuma prova por enquanto.",
-  "activitiesNoTasks": "Nenhum trabalho ou lista por enquanto.",
+  "activitiesNoTasks": "Nada além de provas por enquanto.",
   "activitiesSectionUpcoming": "{count, plural, =0{Nada pela frente} one{{count} pela frente} other{{count} pela frente}}",
   "@activitiesSectionUpcoming": {
     "placeholders": { "count": { "type": "int" } }
@@ -35,6 +35,9 @@
   "activityTypeExam": "Prova",
   "activityTypeAssignment": "Trabalho",
   "activityTypeExerciseList": "Lista",
+  "activityTypeSeminar": "Seminário",
+  "activityTypePresentation": "Apresentação",
+  "activityTypeOther": "Outro",
   "activityToday": "Hoje",
   "activityTomorrow": "Amanhã",
   "activityInDays": "Em {count} dias",
@@ -93,6 +96,10 @@
   "syllabusDatesFound": "{count, plural, =0{Nenhuma data encontrada} one{{count} data encontrada} other{{count} datas encontradas}}",
   "@syllabusDatesFound": {
     "placeholders": { "count": { "type": "int" } }
+  },
+  "syllabusReadyToReview": "{count, plural, one{{count} data para conferir} other{{count} datas para conferir}} em {name}",
+  "@syllabusReadyToReview": {
+    "placeholders": { "count": { "type": "int" }, "name": { "type": "String" } }
   },
   "syllabusFailed": "Não foi possível ler este PDF.",
   "syllabusRemove": "Remover {name}",

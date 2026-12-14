@@ -260,6 +260,11 @@ class SyllabusParser {
   static final _listWords = RegExp(
     r'\b(?:listas?|questionarios?|roteiros?|exercicios?|atividades? praticas?)\b',
   );
+  static final _seminarWords = RegExp(r'\bseminarios?\b');
+
+  /// Only at the start: "Relatório final e apresentação" is a report to hand
+  /// in, "Apresentação de trabalhos" is not.
+  static final _presentationWords = RegExp(r'^apresentac(?:ao|oes)\b');
 
   /// Enough for a row of the class schedule to be an activity. Narrower than
   /// the words above: "exercícios" or "atividade prática" in the schedule are
@@ -446,12 +451,12 @@ class SyllabusParser {
       if (sameTitle.any((other) => other.date == activity.date)) continue;
 
       // Named another way on the same day: "Ex. Especial" and "Exame especial".
-      final type = _typeOf(activity.title);
+      final kind = _mergeKindOf(activity.title);
       final sameDay = kept.any(
         (other) =>
             !other.fromAssessments &&
             other.date == activity.date &&
-            _typeOf(other.title) == type,
+            _mergeKindOf(other.title) == kind,
       );
       if (sameDay || kept.any((other) => other.isSameAs(activity))) continue;
       kept.add(activity);
@@ -470,8 +475,19 @@ class SyllabusParser {
     final text = plainText(title);
     if (_examWords.hasMatch(text)) return ActivityType.exam;
     if (_listWords.hasMatch(text)) return ActivityType.exerciseList;
+    if (_seminarWords.hasMatch(text)) return ActivityType.seminar;
+    if (_presentationWords.hasMatch(text)) return ActivityType.presentation;
     return ActivityType.assignment;
   }
+
+  /// Coarser than [_typeOf], to tell when two names are the same activity: what
+  /// the table calls "Relatório final e apresentação", the schedule may call
+  /// "Apresentação de trabalhos" or "Seminário".
+  ActivityType _mergeKindOf(String title) => switch (_typeOf(title)) {
+    ActivityType.seminar ||
+    ActivityType.presentation => ActivityType.assignment,
+    final type => type,
+  };
 
   String _shorten(String title) {
     final text = _capitalize(title);

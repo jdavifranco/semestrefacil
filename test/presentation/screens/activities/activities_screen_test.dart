@@ -123,7 +123,7 @@ void main() {
   testWidgets('filters exams and tasks', (tester) async {
     await pumpActivities(tester);
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Trabalhos e listas'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Trabalhos e outros'));
     await tester.pumpAndSettle();
     expect(find.text('Modelagem'), findsOneWidget);
     expect(find.text('Prova 2', skipOffstage: false), findsNothing);
@@ -143,10 +143,10 @@ void main() {
       ],
     );
 
-    await tester.tap(find.widgetWithText(ChoiceChip, 'Trabalhos e listas'));
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Trabalhos e outros'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Nenhum trabalho ou lista por enquanto.'), findsOneWidget);
+    expect(find.text('Nada além de provas por enquanto.'), findsOneWidget);
   });
 
   testWidgets('narrows the list to one discipline, along with the type', (
