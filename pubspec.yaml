@@ -2,7 +2,7 @@ name: semestrefacil
 description: "SemestreFácil - Provas, trabalhos e planos de ensino em um só lugar."
 publish_to: 'none'
 
-version: 1.1.0+2
+version: 1.2.0+3
 
 environment:
   sdk: ^3.13.0

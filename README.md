@@ -37,7 +37,7 @@ lib/
   presentation/
     blocs/           estado global (MainBloc)
     constants/       AppImages
-    navigation/      NavigationController (go_router)
+    navigation/      NavigationController (go_router) e a barra de abas
     screens/         uma pasta por tela
     theme/           cores, tipografia e temas claro e escuro
     widgets/         widgets usados por mais de uma tela
@@ -59,9 +59,9 @@ Só os `*_entry.dart` e o `app.dart` chamam `getIt()`. As outras classes recebem
 
 ### Dados locais
 
-Disciplinas e atividades ficam no banco local (drift), que começa vazio. O estudante cria as disciplinas na tela Disciplinas, no formulário de atividade ou ao salvar um plano de ensino. Excluir uma disciplina exclui as atividades dela na mesma transação. Para recomeçar do zero, limpe os dados do aplicativo no Android.
+Disciplinas e atividades ficam no banco local (drift), que começa vazio. O estudante cria as disciplinas na aba Disciplinas (em "Nova disciplina", importando o plano de ensino ou só com nome e cor) ou no formulário de atividade. Excluir uma disciplina exclui as atividades dela na mesma transação. Para recomeçar do zero, limpe os dados do aplicativo no Android.
 
-Quem instalou uma versão anterior ainda tem o semestre fictício que ela criava. As disciplinas dele podem ser excluídas pela tela Disciplinas.
+Quem instalou uma versão anterior ainda tem o semestre fictício que ela criava. As disciplinas dele podem ser excluídas pela aba Disciplinas.
 
 ### Leitura dos planos de ensino
 
@@ -111,7 +111,7 @@ Crie `lib/presentation/screens/<tela>/` com:
 - `<tela>_effect.dart`: ações únicas, como snackbar e navegação. Só se a tela precisar.
 - `<tela>_screen.dart`: a interface.
 
-Depois registre a rota em `NavigationController`, sempre apontando para o `Entry`, e navegue com `context.push(OutraEntry.path)` (volta para a tela atual) ou `context.go(OutraEntry.path)` (volta para a tela inicial).
+Depois registre a rota em `NavigationController`, sempre apontando para o `Entry`. As abas da barra inferior (Atividades, Calendário e Disciplinas) são os ramos do `StatefulShellRoute`. As outras telas são rotas de primeiro nível e abrem por cima da barra. Navegue com `context.push(OutraEntry.path)` (o voltar retorna à tela atual) ou `context.go(OutraEntry.path)` (troca de aba e fecha o que estava aberto por cima).
 
 ### Textos, cores e imagens
 
