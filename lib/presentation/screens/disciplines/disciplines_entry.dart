@@ -13,8 +13,14 @@ class DisciplinesEntry extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<DisciplinesBloc>(
-      create: (_) =>
-          DisciplinesBloc(getIt(), getIt(), getIt(), getIt(), getIt())..init(),
+      create: (_) => DisciplinesBloc(
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+        getIt(),
+      )..init(),
       child: const DisciplinesScreen(),
     );
   }

@@ -14,6 +14,6 @@ abstract class DisciplinesRepository {
 
   Future<void> updateDiscipline(Discipline discipline);
 
-  /// Deletes the discipline's activities with it.
+  /// Deletes the discipline's activities and photos with it.
   Future<void> deleteDiscipline(String id);
 }

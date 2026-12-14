@@ -8,13 +8,13 @@ Projeto de Curso de CSI485 — Engenharia de Software I, UFOP, 2026/2.
 | --- | --- |
 | Equipe | João Davi Franco Gonçalves e Vinicius Ferreira de Deus |
 | Cliente | estudante de Engenharia de Computação da UFOP (ICEA) |
-| Versão | 1.2.0 ([última release](https://github.com/jdavifranco/semestrefacil/releases/latest)) |
+| Versão | 1.3.0 ([última release](https://github.com/jdavifranco/semestrefacil/releases/latest)) |
 
 ## Para avaliar
 
 O guia do avaliador é o [`LEIAME.txt`](LEIAME.txt) (Template 25). Ele traz a instalação, um roteiro de teste para cada caso de uso e as limitações conhecidas.
 
-- **APK:** `SemestreFacil-1.2.0.apk`, na página [Releases](https://github.com/jdavifranco/semestrefacil/releases/latest). Requer Android 7.0 ou mais novo.
+- **APK:** `SemestreFacil-1.3.0.apk`, na página [Releases](https://github.com/jdavifranco/semestrefacil/releases/latest). Requer Android 7.0 ou mais novo.
 - **Plano de ensino fictício** para testar a importação: [`exemplos/plano-de-ensino-exemplo.pdf`](exemplos/plano-de-ensino-exemplo.pdf).
 
 O app começa vazio e guarda tudo no aparelho. Não usa internet nem conta.
@@ -31,11 +31,12 @@ Os requisitos são os do documento de requisitos da Etapa 2. A matriz de rastrea
 | UC04 Consultar calendário | RF02 | `calendar` | `WatchActivities` |
 | UC05 Importar plano de ensino | RF03 | `syllabus_upload`, `syllabus_review` | `PickSyllabusFile`, `ReadSyllabusFile`, `SaveSyllabusActivities` |
 | UC06 Configurar lembretes | RF04 | `reminders`; a oferta e o aviso de bloqueio ficam em `activities` | `GetReminderSettings`, `SaveReminderSettings`, `ReminderPermission`, `ScheduleReminders` |
+| UC07 Guardar fotos da disciplina | RF05 | `discipline_photos`, com a foto em tela cheia em `photo_viewer_screen.dart` | `WatchPhotos`, `WatchPhotoCounts`, `AddPhotos`, `RecoverPhotos`, `ChangePhotoDate`, `DeletePhoto` |
 
 Dois requisitos não funcionais também aparecem no código:
 
 - **RNF01 (manutenibilidade, outros formatos de PDF):** toda a leitura das datas fica no `SyllabusParser`. Para aceitar outro formato de plano, só essa classe muda (veja [Leitura dos planos de ensino](#leitura-dos-planos-de-ensino)).
-- **RNF02 (privacidade e armazenamento local):** os dados ficam num banco local (drift) e o PDF é lido no próprio aparelho. O APK não pede a permissão de internet.
+- **RNF02 (privacidade e armazenamento local):** os dados ficam num banco local (drift), as fotos ficam numa pasta que só o app vê e o PDF é lido no próprio aparelho. O APK não pede permissão de internet, câmera nem galeria.
 
 ## Como rodar
 
@@ -110,6 +111,14 @@ O app avisa antes de cada atividade (por padrão, uma semana antes e na véspera
 - O estudante decide num cartão na aba Atividades, e só então o Android pede a permissão de notificações. Se ela for negada, o app mostra que os lembretes estão bloqueados e leva às configurações do celular.
 - A hora não é exata: o Android pode atrasar o aviso em até uma hora. A hora exata exige uma permissão destinada a despertadores.
 
+### Fotos das disciplinas
+
+- A câmera é a do próprio celular e a galeria é o seletor de fotos do Android, que só entrega ao app o que o estudante escolher. Por isso nenhuma das duas pede permissão.
+- O app guarda uma cópia reduzida (até 2560 px) em `photos/`, na pasta de documentos. O banco guarda só o nome do arquivo, a disciplina e o dia.
+- Uma foto tirada no app fica com a data de hoje. Uma da galeria fica com a data em que foi tirada (EXIF). Sem essa data, como nas recebidas pelo WhatsApp, fica com a de hoje e o app avisa.
+- O Android pode encerrar o app enquanto a câmera está aberta. Ao voltar, o app abre nas fotos da mesma disciplina e salva a foto tirada (`RecoverPhotos`).
+- As fotos ficam fora do backup automático do Android (`res/xml/`). Ele aceita até 25 MB por app e, acima disso, não salva nada, nem as disciplinas.
+
 ### Leitura dos planos de ensino
 
 O PDF é escolhido pelo seletor do sistema (`file_picker`) e lido no próprio aparelho com o `pdfrx` (PDFium). Nada sai do celular. A leitura tem três partes, cada uma em sua camada:
@@ -155,10 +164,12 @@ As versões estão no `pubspec.lock`. O registro de reuso completo, com licença
 | pdfrx (PDFium) | Ler o PDF no aparelho, com a posição de cada letra na página |
 | file_picker | Seletor de arquivos do Android, sem pedir permissão de armazenamento |
 | flutter_local_notifications e timezone | Lembretes agendados no aparelho, mantidos depois de reiniciar o celular |
+| image_picker | Câmera do celular e seletor de fotos do Android, sem pedir permissão |
+| exif | Data em que cada foto da galeria foi tirada |
 | flutter_bloc e rxdart | Estado de cada tela (um Cubit por tela) e efeitos únicos, como snackbar e navegação |
 | go_router | Navegação e abas da barra inferior |
 | get_it e injectable | Injeção de dependências gerada a partir de anotações |
-| shared_preferences | Preferência de tema |
+| shared_preferences | Preferência de tema e opções dos lembretes |
 | intl e intl_utils | Textos em português e inglês, e datas em português |
 
 ## Versões
@@ -172,6 +183,7 @@ O MVP foi entregue em incrementos, cada um num pull request.
 | Incremento 2 ([#3](https://github.com/jdavifranco/semestrefacil/pull/3)) | 10/12/2026 | Filtro por disciplina, quantos dias faltam no calendário, plano de exemplo e Flutter 3.50. |
 | 1.1.0, incremento 3 ([#4](https://github.com/jdavifranco/semestrefacil/pull/4)) | 10/12/2026 | Ícone, medição da leitura nos planos reais e LEIAME. Primeira versão do MVP ([release v1.1.0](https://github.com/jdavifranco/semestrefacil/releases/tag/v1.1.0)). |
 | 1.2.0 ([#6](https://github.com/jdavifranco/semestrefacil/pull/6)) | 13/12/2026 | Abas na barra inferior, a partir de uma sugestão do cliente: o app abre nas atividades. Importar o plano passou para "Nova disciplina" ([release v1.2.0](https://github.com/jdavifranco/semestrefacil/releases/tag/v1.2.0)). |
+| 1.3.0 ([#7](https://github.com/jdavifranco/semestrefacil/pull/7), [#8](https://github.com/jdavifranco/semestrefacil/pull/8) e [#9](https://github.com/jdavifranco/semestrefacil/pull/9)) | 14/12/2026 | Pedidos do cliente na aceitação: botão de revisar em destaque, tipos Seminário, Apresentação e Outro, lembretes por notificação e fotos por disciplina com filtro por data. |
 
 ## Como desenvolver
 

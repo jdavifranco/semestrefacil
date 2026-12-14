@@ -8,12 +8,15 @@ import 'package:semestrefacil/domain/disciplines/use_cases/add_discipline.dart';
 import 'package:semestrefacil/domain/disciplines/use_cases/delete_discipline.dart';
 import 'package:semestrefacil/domain/disciplines/use_cases/update_discipline.dart';
 import 'package:semestrefacil/domain/disciplines/use_cases/watch_disciplines.dart';
+import 'package:semestrefacil/domain/photos/models/photo.dart';
+import 'package:semestrefacil/domain/photos/use_cases/watch_photo_counts.dart';
 import 'package:semestrefacil/presentation/screens/disciplines/disciplines_bloc.dart';
 import 'package:semestrefacil/presentation/screens/disciplines/disciplines_screen.dart';
 import 'package:semestrefacil/presentation/widgets/error_view.dart';
 
 import '../../fake_activities_repository.dart';
 import '../../fake_disciplines_repository.dart';
+import '../../fake_photos_repository.dart';
 import '../../pump_screen.dart';
 
 const _math = Discipline(id: 'math', name: 'Cálculo II', colorIndex: 0);
@@ -47,6 +50,16 @@ void main() {
     final bloc = DisciplinesBloc(
       WatchDisciplines(disciplines),
       WatchActivities(activities),
+      WatchPhotoCounts(
+        FakePhotosRepository([
+          Photo(
+            id: '1',
+            disciplineId: _math.id,
+            path: '/photos/1.jpg',
+            date: DateTime(2026, 10, 2),
+          ),
+        ]),
+      ),
       AddDiscipline(disciplines),
       UpdateDiscipline(disciplines),
       DeleteDiscipline(disciplines),
@@ -91,6 +104,22 @@ void main() {
     expect(find.text('2 atividades'), findsOneWidget);
     expect(find.text('Engenharia de Software I'), findsOneWidget);
     expect(find.text('Nenhuma atividade'), findsOneWidget);
+    expect(find.text('1 foto'), findsOneWidget);
+    expect(find.text('Fotos'), findsOneWidget);
+  });
+
+  testWidgets('warns that the photos go with the discipline', (tester) async {
+    await pumpDisciplines(tester);
+
+    await openMenu(tester, 'Cálculo II', 'Excluir');
+    expect(
+      find.textContaining('A foto dela também vai ser excluída.'),
+      findsOneWidget,
+    );
+    await tapAndSettle(tester, find.text('Cancelar'));
+
+    await openMenu(tester, 'Engenharia de Software I', 'Excluir');
+    expect(find.textContaining('excluída'), findsNothing);
   });
 
   testWidgets('shows how to start when there are none', (tester) async {

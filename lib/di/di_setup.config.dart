@@ -13,6 +13,7 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart'
     as _i163;
 import 'package:get_it/get_it.dart' as _i174;
+import 'package:image_picker/image_picker.dart' as _i183;
 import 'package:injectable/injectable.dart' as _i526;
 import 'package:semestrefacil/data/activities/datasource/activities_local_datasource.dart'
     as _i760;
@@ -23,6 +24,16 @@ import 'package:semestrefacil/data/disciplines/datasource/disciplines_local_data
     as _i507;
 import 'package:semestrefacil/data/disciplines/repository/disciplines_repository_impl.dart'
     as _i517;
+import 'package:semestrefacil/data/photos/datasource/image_picker_datasource.dart'
+    as _i544;
+import 'package:semestrefacil/data/photos/datasource/interrupted_photos_local_datasource.dart'
+    as _i770;
+import 'package:semestrefacil/data/photos/datasource/photo_files_datasource.dart'
+    as _i294;
+import 'package:semestrefacil/data/photos/datasource/photos_local_datasource.dart'
+    as _i593;
+import 'package:semestrefacil/data/photos/repository/photos_repository_impl.dart'
+    as _i1059;
 import 'package:semestrefacil/data/reminders/datasource/notifications_datasource.dart'
     as _i993;
 import 'package:semestrefacil/data/reminders/datasource/reminder_settings_local_datasource.dart'
@@ -40,6 +51,7 @@ import 'package:semestrefacil/data/syllabus/datasource/pdf_text_datasource.dart'
 import 'package:semestrefacil/data/syllabus/repository/syllabus_repository_impl.dart'
     as _i270;
 import 'package:semestrefacil/di/drift_module.dart' as _i248;
+import 'package:semestrefacil/di/image_picker_module.dart' as _i587;
 import 'package:semestrefacil/di/notifications_module.dart' as _i1014;
 import 'package:semestrefacil/di/preferences_module.dart' as _i774;
 import 'package:semestrefacil/domain/activities/repository/activities_repository.dart'
@@ -66,6 +78,19 @@ import 'package:semestrefacil/domain/disciplines/use_cases/update_discipline.dar
     as _i667;
 import 'package:semestrefacil/domain/disciplines/use_cases/watch_disciplines.dart'
     as _i755;
+import 'package:semestrefacil/domain/photos/repository/photos_repository.dart'
+    as _i680;
+import 'package:semestrefacil/domain/photos/use_cases/add_photos.dart' as _i787;
+import 'package:semestrefacil/domain/photos/use_cases/change_photo_date.dart'
+    as _i705;
+import 'package:semestrefacil/domain/photos/use_cases/delete_photo.dart'
+    as _i945;
+import 'package:semestrefacil/domain/photos/use_cases/recover_photos.dart'
+    as _i1032;
+import 'package:semestrefacil/domain/photos/use_cases/watch_photo_counts.dart'
+    as _i466;
+import 'package:semestrefacil/domain/photos/use_cases/watch_photos.dart'
+    as _i971;
 import 'package:semestrefacil/domain/reminders/repository/reminders_repository.dart'
     as _i974;
 import 'package:semestrefacil/domain/reminders/use_cases/get_reminder_settings.dart'
@@ -103,7 +128,9 @@ Future<_i174.GetIt> $initGetIt(
   final gh = _i526.GetItHelper(getIt, environment, environmentFilter);
   final preferencesModule = _$PreferencesModule();
   final driftModule = _$DriftModule();
+  final imagePickerModule = _$ImagePickerModule();
   final notificationsModule = _$NotificationsModule();
+  gh.factory<_i294.PhotoFilesDataSource>(() => _i294.PhotoFilesDataSource());
   gh.factory<_i486.FilePickerDataSource>(() => _i486.FilePickerDataSource());
   gh.factory<_i822.PdfTextDataSource>(() => _i822.PdfTextDataSource());
   gh.factory<_i617.SyllabusParser>(() => _i617.SyllabusParser());
@@ -115,6 +142,7 @@ Future<_i174.GetIt> $initGetIt(
     () => driftModule.database,
     dispose: _i248.closeDatabase,
   );
+  gh.lazySingleton<_i183.ImagePicker>(() => imagePickerModule.imagePicker);
   gh.lazySingleton<_i163.FlutterLocalNotificationsPlugin>(
     () => notificationsModule.notifications,
   );
@@ -131,6 +159,9 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i381.ReadSyllabusFile>(
     () => _i381.ReadSyllabusFile(gh<_i564.SyllabusRepository>()),
   );
+  gh.factory<_i770.InterruptedPhotosLocalDataSource>(
+    () => _i770.InterruptedPhotosLocalDataSource(gh<_i460.SharedPreferences>()),
+  );
   gh.factory<_i371.ReminderSettingsLocalDataSource>(
     () => _i371.ReminderSettingsLocalDataSource(gh<_i460.SharedPreferences>()),
   );
@@ -142,6 +173,9 @@ Future<_i174.GetIt> $initGetIt(
   );
   gh.factory<_i507.DisciplinesLocalDataSource>(
     () => _i507.DisciplinesLocalDataSource(gh<_i69.AppDatabase>()),
+  );
+  gh.factory<_i593.PhotosLocalDataSource>(
+    () => _i593.PhotosLocalDataSource(gh<_i69.AppDatabase>()),
   );
   gh.lazySingleton<_i993.NotificationsDataSource>(
     () => _i993.NotificationsDataSource(
@@ -163,17 +197,18 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i193.SaveThemePreference>(
     () => _i193.SaveThemePreference(gh<_i910.SettingsRepository>()),
   );
-  gh.factory<_i26.DisciplinesRepository>(
-    () =>
-        _i517.DisciplinesRepositoryImpl(gh<_i507.DisciplinesLocalDataSource>()),
+  gh.factory<_i544.ImagePickerDataSource>(
+    () => _i544.ImagePickerDataSource(gh<_i183.ImagePicker>()),
   );
   gh.factory<_i212.ActivitiesRepository>(
     () => _i639.ActivitiesRepositoryImpl(gh<_i760.ActivitiesLocalDataSource>()),
   );
-  gh.factory<_i347.SaveSyllabusActivities>(
-    () => _i347.SaveSyllabusActivities(
-      gh<_i26.DisciplinesRepository>(),
-      gh<_i212.ActivitiesRepository>(),
+  gh.factory<_i680.PhotosRepository>(
+    () => _i1059.PhotosRepositoryImpl(
+      gh<_i593.PhotosLocalDataSource>(),
+      gh<_i294.PhotoFilesDataSource>(),
+      gh<_i544.ImagePickerDataSource>(),
+      gh<_i770.InterruptedPhotosLocalDataSource>(),
     ),
   );
   gh.factory<_i944.GetReminderSettings>(
@@ -203,6 +238,12 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i99.WatchActivities>(
     () => _i99.WatchActivities(gh<_i212.ActivitiesRepository>()),
   );
+  gh.factory<_i26.DisciplinesRepository>(
+    () => _i517.DisciplinesRepositoryImpl(
+      gh<_i507.DisciplinesLocalDataSource>(),
+      gh<_i294.PhotoFilesDataSource>(),
+    ),
+  );
   gh.factory<_i572.AddDiscipline>(
     () => _i572.AddDiscipline(gh<_i26.DisciplinesRepository>()),
   );
@@ -218,11 +259,37 @@ Future<_i174.GetIt> $initGetIt(
   gh.factory<_i755.WatchDisciplines>(
     () => _i755.WatchDisciplines(gh<_i26.DisciplinesRepository>()),
   );
+  gh.factory<_i787.AddPhotos>(
+    () => _i787.AddPhotos(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i705.ChangePhotoDate>(
+    () => _i705.ChangePhotoDate(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i945.DeletePhoto>(
+    () => _i945.DeletePhoto(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i1032.RecoverPhotos>(
+    () => _i1032.RecoverPhotos(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i466.WatchPhotoCounts>(
+    () => _i466.WatchPhotoCounts(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i971.WatchPhotos>(
+    () => _i971.WatchPhotos(gh<_i680.PhotosRepository>()),
+  );
+  gh.factory<_i347.SaveSyllabusActivities>(
+    () => _i347.SaveSyllabusActivities(
+      gh<_i26.DisciplinesRepository>(),
+      gh<_i212.ActivitiesRepository>(),
+    ),
+  );
   return getIt;
 }
 
 class _$PreferencesModule extends _i774.PreferencesModule {}
 
 class _$DriftModule extends _i248.DriftModule {}
+
+class _$ImagePickerModule extends _i587.ImagePickerModule {}
 
 class _$NotificationsModule extends _i1014.NotificationsModule {}

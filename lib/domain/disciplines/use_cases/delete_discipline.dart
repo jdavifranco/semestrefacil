@@ -2,7 +2,7 @@ import 'package:injectable/injectable.dart';
 
 import '../repository/disciplines_repository.dart';
 
-/// Deletes a discipline and all of its activities.
+/// Deletes a discipline and all of its activities and photos.
 @injectable
 class DeleteDiscipline {
   final DisciplinesRepository _disciplinesRepository;

@@ -5,13 +5,15 @@ import '../../../domain/common/plain_text.dart';
 import '../../../domain/disciplines/models/discipline.dart';
 import '../../../domain/disciplines/repository/disciplines_repository.dart';
 import '../../database/app_database.dart';
+import '../../photos/datasource/photo_files_datasource.dart';
 import '../datasource/disciplines_local_datasource.dart';
 
 @Injectable(as: DisciplinesRepository)
 class DisciplinesRepositoryImpl implements DisciplinesRepository {
   final DisciplinesLocalDataSource _localDataSource;
+  final PhotoFilesDataSource _photoFilesDataSource;
 
-  DisciplinesRepositoryImpl(this._localDataSource);
+  DisciplinesRepositoryImpl(this._localDataSource, this._photoFilesDataSource);
 
   @override
   Stream<List<Discipline>> watchDisciplines() {
@@ -46,8 +48,9 @@ class DisciplinesRepositoryImpl implements DisciplinesRepository {
   }
 
   @override
-  Future<void> deleteDiscipline(String id) {
-    return _localDataSource.deleteDiscipline(int.parse(id));
+  Future<void> deleteDiscipline(String id) async {
+    final fileNames = await _localDataSource.deleteDiscipline(int.parse(id));
+    await _photoFilesDataSource.delete(fileNames);
   }
 
   /// SQLite would put "Álgebra" after "Zoologia", so the sorting happens here.

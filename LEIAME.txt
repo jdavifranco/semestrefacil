@@ -11,7 +11,7 @@ DISCIPLINA: CSI485 — Engenharia de Software I — 2026/2
 
 Repositório: https://github.com/jdavifranco/semestrefacil
 Acesso ao MVP: aplicativo Android. O APK está na página Releases do
-repositório (SemestreFacil-1.2.0.apk). Também dá para gerar o APK a partir
+repositório (SemestreFacil-1.3.0.apk). Também dá para gerar o APK a partir
 do código, como descrito abaixo.
 
 Requisitos de software e hardware:
@@ -23,7 +23,7 @@ Requisitos de software e hardware:
 Passo a passo (APK pronto):
 1. Copie o APK para o celular e abra o arquivo. Se o Android pedir, permita
    instalar apps desta fonte. No emulador, basta arrastar o APK para a
-   janela ou rodar: adb install SemestreFacil-1.2.0.apk
+   janela ou rodar: adb install SemestreFacil-1.3.0.apk
 2. Abra o SemestreFácil. Ele começa vazio, na aba Atividades. A barra
    inferior tem três abas: Atividades, Calendário e Disciplinas. Nas
    abas Calendário e Disciplinas, o botão voltar do Android leva para
@@ -47,6 +47,7 @@ UC03 — Consultar lista de atividades
 UC04 — Consultar calendário
 UC05 — Importar plano de ensino
 UC06 — Configurar lembretes
+UC07 — Guardar fotos da disciplina
 
 Dados fictícios disponíveis:
 - exemplos/plano-de-ensino-exemplo.pdf: plano de ensino fictício da
@@ -128,8 +129,20 @@ Roteiro sugerido para o avaliador:
       hoje, marque "No dia" e escolha um horário dois ou três minutos à
       frente. Pode fechar o app.
 
-7. Para terminar, na aba Disciplinas, exclua Programação Funcional. O app
-   avisa que as 6 atividades dela também serão excluídas.
+7. UC07 — Guardar fotos da disciplina
+   a. Na aba Disciplinas, toque em "Fotos", no cartão da disciplina.
+   b. Toque em "Tirar foto" e confirme na câmera. A foto fica no dia de
+      hoje.
+   c. Toque em "Galeria" e escolha uma ou mais fotos. Cada uma vai para o
+      dia em que foi tirada. Se a foto não tiver essa data, fica em hoje e
+      o app avisa.
+   d. Toque numa foto para abrir em tela cheia. Aproxime com dois dedos,
+      deslize para ver as outras, e use "Mudar data" ou "Excluir".
+   e. Para filtrar, toque em "Um dia" (só os dias com foto podem ser
+      escolhidos) ou em "Um período". "Todas" desfaz o filtro.
+
+8. Para terminar, na aba Disciplinas, exclua Programação Funcional. O app
+   avisa que as 6 atividades dela, e as fotos, também serão excluídas.
 
 Para recomeçar do zero, limpe os dados do app nas configurações do
 Android (Apps > SemestreFácil > Armazenamento > Limpar dados).
@@ -140,6 +153,8 @@ Android (Apps > SemestreFácil > Armazenamento > Limpar dados).
 - Só Android. Não há versão para iPhone nem para a web.
 - Os dados ficam só no aparelho: não há conta, sincronização nem backup.
   Desinstalar o app apaga tudo.
+- As fotos guardadas no app não aparecem na galeria do celular e não
+  entram no backup do Android. As originais da galeria continuam lá.
 - O Android pode entregar um lembrete até uma hora depois do horário
   escolhido. Alguns aparelhos também seguram os avisos de apps em economia
   de bateria, e "Forçar parada" cancela os lembretes até o app ser aberto.

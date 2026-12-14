@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:semestrefacil/data/activities/datasource/activities_local_datasource.dart';
@@ -5,6 +7,7 @@ import 'package:semestrefacil/data/activities/repository/activities_repository_i
 import 'package:semestrefacil/data/database/app_database.dart';
 import 'package:semestrefacil/data/disciplines/datasource/disciplines_local_datasource.dart';
 import 'package:semestrefacil/data/disciplines/repository/disciplines_repository_impl.dart';
+import 'package:semestrefacil/data/photos/datasource/photo_files_datasource.dart';
 import 'package:semestrefacil/domain/activities/models/activity.dart';
 import 'package:semestrefacil/domain/disciplines/models/discipline.dart';
 
@@ -17,6 +20,7 @@ void main() {
     addTearDown(database.close);
     disciplines = DisciplinesRepositoryImpl(
       DisciplinesLocalDataSource(database),
+      PhotoFilesDataSource(documents: () async => Directory.systemTemp),
     );
     activities = ActivitiesRepositoryImpl(ActivitiesLocalDataSource(database));
   });

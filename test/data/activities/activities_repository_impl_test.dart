@@ -8,6 +8,7 @@ import 'package:semestrefacil/data/activities/repository/activities_repository_i
 import 'package:semestrefacil/data/database/app_database.dart';
 import 'package:semestrefacil/data/disciplines/datasource/disciplines_local_datasource.dart';
 import 'package:semestrefacil/data/disciplines/repository/disciplines_repository_impl.dart';
+import 'package:semestrefacil/data/photos/datasource/photo_files_datasource.dart';
 import 'package:semestrefacil/domain/activities/models/activity.dart';
 
 void main() {
@@ -19,7 +20,10 @@ void main() {
       ActivitiesRepositoryImpl(ActivitiesLocalDataSource(database));
 
   DisciplinesRepositoryImpl disciplinesOf(AppDatabase database) =>
-      DisciplinesRepositoryImpl(DisciplinesLocalDataSource(database));
+      DisciplinesRepositoryImpl(
+        DisciplinesLocalDataSource(database),
+        PhotoFilesDataSource(),
+      );
 
   /// A discipline with one activity, as the student would leave them.
   Future<Activity> seed(AppDatabase database) async {

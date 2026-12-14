@@ -10,12 +10,14 @@ import '../../../domain/disciplines/use_cases/add_discipline.dart';
 import '../../../domain/disciplines/use_cases/delete_discipline.dart';
 import '../../../domain/disciplines/use_cases/update_discipline.dart';
 import '../../../domain/disciplines/use_cases/watch_disciplines.dart';
+import '../../../domain/photos/use_cases/watch_photo_counts.dart';
 import 'disciplines_effect.dart';
 import 'disciplines_state.dart';
 
 class DisciplinesBloc extends Cubit<DisciplinesState> {
   final WatchDisciplines _watchDisciplines;
   final WatchActivities _watchActivities;
+  final WatchPhotoCounts _watchPhotoCounts;
   final AddDiscipline _addDiscipline;
   final UpdateDiscipline _updateDiscipline;
   final DeleteDiscipline _deleteDiscipline;
@@ -27,6 +29,7 @@ class DisciplinesBloc extends Cubit<DisciplinesState> {
   DisciplinesBloc(
     this._watchDisciplines,
     this._watchActivities,
+    this._watchPhotoCounts,
     this._addDiscipline,
     this._updateDiscipline,
     this._deleteDiscipline,
@@ -36,13 +39,15 @@ class DisciplinesBloc extends Cubit<DisciplinesState> {
     emit(state.copyWith(isLoading: true, hasError: false));
     _subscription?.cancel();
     _subscription =
-        Rx.combineLatest2(
+        Rx.combineLatest3(
           _watchDisciplines(),
           _watchActivities(),
-          (disciplines, activities) => state.copyWith(
+          _watchPhotoCounts(),
+          (disciplines, activities, photoCounts) => state.copyWith(
             isLoading: false,
             disciplines: disciplines,
             activityCounts: _countByDiscipline(activities),
+            photoCounts: photoCounts,
           ),
         ).listen(
           emit,
