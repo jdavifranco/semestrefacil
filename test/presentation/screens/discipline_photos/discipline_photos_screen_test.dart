@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -200,6 +202,40 @@ void main() {
 
     await tester.fling(find.byType(PageView), const Offset(-400, 0), 1000);
     await tester.pumpAndSettle();
+    expect(find.text(_third), findsOneWidget);
+  });
+
+  testWidgets('two fingers zoom in, sideways too, without changing the photo', (
+    tester,
+  ) async {
+    // As on Android, where a drag starts sooner than in tests: after 8 dp.
+    tester.view.gestureSettings = GestureSettings(
+      physicalTouchSlop: 8 * tester.view.devicePixelRatio,
+    );
+    addTearDown(tester.view.resetGestureSettings);
+    await pumpPhotos(tester);
+    await tapAndSettle(tester, thumbnail(1, 1, _third));
+    double scale() => tester
+        .widget<InteractiveViewer>(find.byType(InteractiveViewer))
+        .transformationController!
+        .value
+        .getMaxScaleOnAxis();
+
+    // The fingers open along the same line the pages move.
+    final center = tester.getCenter(find.byType(PageView));
+    final left = await tester.startGesture(center - const Offset(40, 0));
+    final right = await tester.startGesture(center + const Offset(40, 0));
+    await tester.pump();
+    for (var i = 0; i < 10; i++) {
+      await left.moveBy(const Offset(-10, 0));
+      await right.moveBy(const Offset(10, 0));
+      await tester.pump();
+    }
+    await left.up();
+    await right.up();
+    await tester.pumpAndSettle();
+
+    expect(scale(), greaterThan(1.5));
     expect(find.text(_third), findsOneWidget);
   });
 
