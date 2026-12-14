@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:semestrefacil/app.dart';
 import 'package:semestrefacil/data/database/app_database.dart';
+import 'package:semestrefacil/data/reminders/datasource/notifications_datasource.dart';
 import 'package:semestrefacil/data/syllabus/datasource/file_picker_datasource.dart';
 import 'package:semestrefacil/data/syllabus/datasource/pdf_text_datasource.dart';
 import 'package:semestrefacil/di/di_setup.dart';
@@ -18,6 +19,7 @@ import 'package:semestrefacil/presentation/screens/syllabus_review/syllabus_revi
 import 'package:semestrefacil/presentation/screens/syllabus_upload/syllabus_upload_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_notifications_datasource.dart';
 import 'presentation/pump_screen.dart';
 
 class _FakeFilePicker implements FilePickerDataSource {
@@ -38,10 +40,13 @@ class _FakePdfText implements PdfTextDataSource {
 }
 
 void main() {
+  late FakeNotificationsDataSource notifications;
+
   Future<void> pumpApp(
     WidgetTester tester, {
     required Locale locale,
-    Map<String, Object> savedPrefs = const {},
+    // Already decided, so the offer doesn't push the list down.
+    Map<String, Object> savedPrefs = const {'reminders_status': 'off'},
   }) async {
     tester.platformDispatcher.localesTestValue = [locale];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
@@ -60,6 +65,9 @@ void main() {
       ),
       dispose: (database) => database.close(),
     );
+    notifications = FakeNotificationsDataSource();
+    await getIt.unregister<NotificationsDataSource>();
+    getIt.registerSingleton<NotificationsDataSource>(notifications);
 
     await tester.pumpWidget(
       SemestreFacilApp(navigationController: NavigationController()),
@@ -355,6 +363,48 @@ void main() {
 
     expect(find.text('Editar atividade'), findsOneWidget);
     expect(find.text('Lista 2: álgebra relacional'), findsOneWidget);
+  });
+
+  testWidgets('reminds of the activities until they are deleted', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      locale: const Locale('pt', 'BR'),
+      savedPrefs: const {},
+    );
+    await seed(
+      title: 'Prova 1',
+      date: DateTime.now().add(const Duration(days: 30)),
+    );
+    await tester.pumpAndSettle();
+    expect(notifications.scheduled, isEmpty);
+
+    await tester.ensureVisible(find.text('Ativar lembretes'));
+    await tester.tap(find.text('Ativar lembretes'));
+    await tester.pumpAndSettle();
+    expect(notifications.scheduled.map((one) => one.title), [
+      'Em 7 dias: Prova 1',
+      'Amanhã: Prova 1',
+    ]);
+    expect(notifications.scheduled.first.body, 'Prova · Banco de Dados');
+
+    await tester.tap(find.byTooltip('Lembretes'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Uma semana antes'));
+    await tester.pumpAndSettle();
+    expect(notifications.scheduled.single.title, 'Amanhã: Prova 1');
+
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    await openTab(tester, 'Disciplinas');
+    await tester.tap(find.byTooltip('Opções de Banco de Dados'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Excluir'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(TextButton, 'Excluir'));
+    await tester.pumpAndSettle();
+    expect(notifications.scheduled, isEmpty);
   });
 
   testWidgets('a deleted discipline takes its activities along', (

@@ -406,6 +406,191 @@ class S {
     );
   }
 
+  /// `Lembretes`
+  String get remindersTitle {
+    return Intl.message(
+      'Lembretes',
+      name: 'remindersTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quer receber lembretes das provas e entregas?`
+  String get remindersOfferTitle {
+    return Intl.message(
+      'Quer receber lembretes das provas e entregas?',
+      name: 'remindersOfferTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `O app avisa uma semana antes e na véspera, às {time}. Dá para mudar depois.`
+  String remindersOfferMessage(String time) {
+    return Intl.message(
+      'O app avisa uma semana antes e na véspera, às $time. Dá para mudar depois.',
+      name: 'remindersOfferMessage',
+      desc: '',
+      args: [time],
+    );
+  }
+
+  /// `Ativar lembretes`
+  String get remindersTurnOn {
+    return Intl.message(
+      'Ativar lembretes',
+      name: 'remindersTurnOn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Agora não`
+  String get remindersNotNow {
+    return Intl.message(
+      'Agora não',
+      name: 'remindersNotNow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Os lembretes estão bloqueados`
+  String get remindersBlockedTitle {
+    return Intl.message(
+      'Os lembretes estão bloqueados',
+      name: 'remindersBlockedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `As notificações do SemestreFácil estão desligadas no celular. Sem elas, nenhum lembrete chega.`
+  String get remindersBlockedMessage {
+    return Intl.message(
+      'As notificações do SemestreFácil estão desligadas no celular. Sem elas, nenhum lembrete chega.',
+      name: 'remindersBlockedMessage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Abrir configurações`
+  String get remindersOpenSettings {
+    return Intl.message(
+      'Abrir configurações',
+      name: 'remindersOpenSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Receber lembretes`
+  String get remindersSwitch {
+    return Intl.message(
+      'Receber lembretes',
+      name: 'remindersSwitch',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Notificações antes das provas, dos trabalhos e das outras atividades.`
+  String get remindersSwitchHint {
+    return Intl.message(
+      'Notificações antes das provas, dos trabalhos e das outras atividades.',
+      name: 'remindersSwitchHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Quando avisar`
+  String get remindersWhen {
+    return Intl.message(
+      'Quando avisar',
+      name: 'remindersWhen',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Uma semana antes`
+  String get remindersLeadWeek {
+    return Intl.message(
+      'Uma semana antes',
+      name: 'remindersLeadWeek',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{count} dias antes`
+  String remindersLeadDays(int count) {
+    return Intl.message(
+      '$count dias antes',
+      name: 'remindersLeadDays',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Na véspera`
+  String get remindersLeadDayBefore {
+    return Intl.message(
+      'Na véspera',
+      name: 'remindersLeadDayBefore',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No dia`
+  String get remindersLeadSameDay {
+    return Intl.message(
+      'No dia',
+      name: 'remindersLeadSameDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Horário`
+  String get remindersTime {
+    return Intl.message('Horário', name: 'remindersTime', desc: '', args: []);
+  }
+
+  /// `Próximo lembrete: {title}, {date}, às {time}. O Android pode atrasar o aviso em até uma hora.`
+  String remindersNext(String title, String date, String time) {
+    return Intl.message(
+      'Próximo lembrete: $title, $date, às $time. O Android pode atrasar o aviso em até uma hora.',
+      name: 'remindersNext',
+      desc: '',
+      args: [title, date, time],
+    );
+  }
+
+  /// `Nenhum lembrete pela frente. Eles são criados sozinhos quando você cadastra atividades.`
+  String get remindersNone {
+    return Intl.message(
+      'Nenhum lembrete pela frente. Eles são criados sozinhos quando você cadastra atividades.',
+      name: 'remindersNone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Não foi possível agendar os lembretes. Feche o app e abra de novo.`
+  String get remindersFailed {
+    return Intl.message(
+      'Não foi possível agendar os lembretes. Feche o app e abra de novo.',
+      name: 'remindersFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Calendário`
   String get calendarTitle {
     return Intl.message(

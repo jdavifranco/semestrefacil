@@ -43,32 +43,40 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(name) => "Options for ${name}";
 
-  static String m9(title) => "Fix ${title}";
+  static String m9(count) => "${count} days before";
 
-  static String m10(title) => "Include ${title}";
+  static String m10(title, date, time) =>
+      "Next reminder: ${title}, ${date}, at ${time}. Android may delay it by up to an hour.";
 
-  static String m11(dates) =>
+  static String m11(time) =>
+      "The app reminds you a week before and the day before, at ${time}. You can change this later.";
+
+  static String m12(title) => "Fix ${title}";
+
+  static String m13(title) => "Include ${title}";
+
+  static String m14(dates) =>
       "The syllabus also mentions ${dates}. Check which one holds.";
 
-  static String m12(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'Select an activity', one: 'Save ${count} activity', other: 'Save ${count} activities')}";
 
-  static String m13(count, discipline) =>
+  static String m16(count, discipline) =>
       "${Intl.plural(count, one: '${count} activity saved to ${discipline}.', other: '${count} activities saved to ${discipline}.')}";
 
-  static String m14(selected, total) => "Selected: ${selected} of ${total}";
+  static String m17(selected, total) => "Selected: ${selected} of ${total}";
 
-  static String m15(count) =>
+  static String m18(count) =>
       "${Intl.plural(count, zero: 'No dates found', one: '${count} date found', other: '${count} dates found')}";
 
-  static String m16(percent) => "Reading the syllabus… ${percent}%";
+  static String m19(percent) => "Reading the syllabus… ${percent}%";
 
-  static String m17(count, name) =>
+  static String m20(count, name) =>
       "${Intl.plural(count, one: '${count} date to check', other: '${count} dates to check')} in ${name}";
 
-  static String m18(name) => "Remove ${name}";
+  static String m21(name) => "Remove ${name}";
 
-  static String m19(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, zero: 'No activities saved', one: '${count} activity saved', other: '${count} activities saved')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -226,6 +234,43 @@ class MessageLookup extends MessageLookupByLibrary {
       "No courses yet",
     ),
     "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Courses"),
+    "remindersBlockedMessage": MessageLookupByLibrary.simpleMessage(
+      "SemestreFácil\'s notifications are turned off on your phone. Without them, no reminder arrives.",
+    ),
+    "remindersBlockedTitle": MessageLookupByLibrary.simpleMessage(
+      "Reminders are blocked",
+    ),
+    "remindersFailed": MessageLookupByLibrary.simpleMessage(
+      "The reminders couldn\'t be scheduled. Close the app and open it again.",
+    ),
+    "remindersLeadDayBefore": MessageLookupByLibrary.simpleMessage(
+      "The day before",
+    ),
+    "remindersLeadDays": m9,
+    "remindersLeadSameDay": MessageLookupByLibrary.simpleMessage("On the day"),
+    "remindersLeadWeek": MessageLookupByLibrary.simpleMessage("A week before"),
+    "remindersNext": m10,
+    "remindersNone": MessageLookupByLibrary.simpleMessage(
+      "No reminders ahead. They are created on their own when you add activities.",
+    ),
+    "remindersNotNow": MessageLookupByLibrary.simpleMessage("Not now"),
+    "remindersOfferMessage": m11,
+    "remindersOfferTitle": MessageLookupByLibrary.simpleMessage(
+      "Want reminders for exams and due dates?",
+    ),
+    "remindersOpenSettings": MessageLookupByLibrary.simpleMessage(
+      "Open settings",
+    ),
+    "remindersSwitch": MessageLookupByLibrary.simpleMessage("Get reminders"),
+    "remindersSwitchHint": MessageLookupByLibrary.simpleMessage(
+      "Notifications before exams, assignments and other activities.",
+    ),
+    "remindersTime": MessageLookupByLibrary.simpleMessage("Time"),
+    "remindersTitle": MessageLookupByLibrary.simpleMessage("Reminders"),
+    "remindersTurnOn": MessageLookupByLibrary.simpleMessage(
+      "Turn on reminders",
+    ),
+    "remindersWhen": MessageLookupByLibrary.simpleMessage("When to remind"),
     "reviewDiscipline": MessageLookupByLibrary.simpleMessage("Course"),
     "reviewDisciplineExisting": MessageLookupByLibrary.simpleMessage(
       "You already have this course. The activities will go into it.",
@@ -233,22 +278,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviewDisciplineRequired": MessageLookupByLibrary.simpleMessage(
       "Enter the course.",
     ),
-    "reviewEdit": m9,
+    "reviewEdit": m12,
     "reviewEditDone": MessageLookupByLibrary.simpleMessage("Done"),
     "reviewEditTitle": MessageLookupByLibrary.simpleMessage("Fix activity"),
-    "reviewInclude": m10,
+    "reviewInclude": m13,
     "reviewIntro": MessageLookupByLibrary.simpleMessage(
       "Check them against the syllabus. Untick what you don\'t want to save and tap an activity to fix it.",
     ),
-    "reviewOtherDates": m11,
-    "reviewSave": m12,
-    "reviewSaved": m13,
-    "reviewSelectedCount": m14,
+    "reviewOtherDates": m14,
+    "reviewSave": m15,
+    "reviewSaved": m16,
+    "reviewSelectedCount": m17,
     "reviewTitle": MessageLookupByLibrary.simpleMessage("Review dates"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Something went wrong. Try again.",
     ),
-    "syllabusDatesFound": m15,
+    "syllabusDatesFound": m18,
     "syllabusFailed": MessageLookupByLibrary.simpleMessage(
       "This PDF couldn\'t be read.",
     ),
@@ -271,11 +316,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "syllabusPrivacyNote": MessageLookupByLibrary.simpleMessage(
       "The PDFs stay on this device only, for your personal use.",
     ),
-    "syllabusReading": m16,
-    "syllabusReadyToReview": m17,
-    "syllabusRemove": m18,
+    "syllabusReading": m19,
+    "syllabusReadyToReview": m20,
+    "syllabusRemove": m21,
     "syllabusReview": MessageLookupByLibrary.simpleMessage("Review and save"),
-    "syllabusSaved": m19,
+    "syllabusSaved": m22,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "See activities",
     ),

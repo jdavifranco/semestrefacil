@@ -5,11 +5,14 @@ import 'package:semestrefacil/domain/activities/models/activity.dart';
 import 'package:semestrefacil/domain/activities/use_cases/delete_activity.dart';
 import 'package:semestrefacil/domain/activities/use_cases/watch_activities.dart';
 import 'package:semestrefacil/domain/disciplines/models/discipline.dart';
+import 'package:semestrefacil/domain/reminders/models/reminder_settings.dart';
 import 'package:semestrefacil/presentation/screens/activities/activities_bloc.dart';
 import 'package:semestrefacil/presentation/screens/activities/activities_screen.dart';
 
 import '../../fake_activities_repository.dart';
+import '../../fake_reminders_repository.dart';
 import '../../pump_screen.dart';
+import '../../reminders_bloc_of.dart';
 
 const _math = Discipline(id: 'math', name: 'Cálculo II', colorIndex: 0);
 const _database = Discipline(id: 'db', name: 'Banco de Dados', colorIndex: 1);
@@ -45,12 +48,15 @@ final _activities = [
 
 void main() {
   late FakeActivitiesRepository repository;
+  late FakeRemindersRepository reminders;
 
   Future<ActivitiesBloc> pumpActivities(
     WidgetTester tester, {
     List<Activity>? activities,
     bool fails = false,
     DateTime Function()? now,
+    ReminderStatus reminderStatus = ReminderStatus.off,
+    bool remindersAllowed = true,
   }) async {
     repository = FakeActivitiesRepository(
       activities ?? _activities,
@@ -63,9 +69,23 @@ void main() {
       now: now ?? () => DateTime(2026, 11, 30, 23, 30),
     )..init();
     addTearDown(bloc.close);
+    reminders = FakeRemindersRepository(
+      settings: ReminderSettings(status: reminderStatus),
+      allowed: remindersAllowed,
+      grants: remindersAllowed,
+    );
+    final remindersBloc = remindersBlocOf(reminders, repository);
+    addTearDown(remindersBloc.close);
+    await remindersBloc.refresh();
     await pumpScreen(
       tester,
-      BlocProvider.value(value: bloc, child: const ActivitiesScreen()),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider.value(value: bloc),
+          BlocProvider.value(value: remindersBloc),
+        ],
+        child: const ActivitiesScreen(),
+      ),
     );
     return bloc;
   }
@@ -118,6 +138,47 @@ void main() {
     expect(find.text('A seguir · Banco de Dados'), findsOneWidget);
     // On the board and on its tile.
     expect(find.text('Amanhã'), findsNWidgets(2));
+  });
+
+  testWidgets('offers reminders until the student decides', (tester) async {
+    await pumpActivities(tester, reminderStatus: ReminderStatus.undecided);
+    expect(
+      find.text('Quer receber lembretes das provas e entregas?'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Ativar lembretes'));
+    await tester.pumpAndSettle();
+
+    expect(reminders.settings.isOn, isTrue);
+    expect(reminders.permissionRequests, 1);
+    expect(find.text('Ativar lembretes'), findsNothing);
+  });
+
+  testWidgets('takes a no to reminders without asking for the permission', (
+    tester,
+  ) async {
+    await pumpActivities(tester, reminderStatus: ReminderStatus.undecided);
+
+    await tester.tap(find.text('Agora não'));
+    await tester.pumpAndSettle();
+
+    expect(reminders.settings.status, ReminderStatus.off);
+    expect(reminders.permissionRequests, 0);
+    expect(find.text('Agora não'), findsNothing);
+  });
+
+  testWidgets('warns when the phone blocks the reminders', (tester) async {
+    await pumpActivities(
+      tester,
+      reminderStatus: ReminderStatus.on,
+      remindersAllowed: false,
+    );
+
+    await tester.tap(find.text('Abrir configurações'));
+    await tester.pumpAndSettle();
+
+    expect(reminders.phoneSettingsOpened, 1);
   });
 
   testWidgets('filters exams and tasks', (tester) async {

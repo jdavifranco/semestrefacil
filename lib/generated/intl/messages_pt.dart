@@ -43,32 +43,40 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m8(name) => "Opções de ${name}";
 
-  static String m9(title) => "Corrigir ${title}";
+  static String m9(count) => "${count} dias antes";
 
-  static String m10(title) => "Incluir ${title}";
+  static String m10(title, date, time) =>
+      "Próximo lembrete: ${title}, ${date}, às ${time}. O Android pode atrasar o aviso em até uma hora.";
 
-  static String m11(dates) =>
+  static String m11(time) =>
+      "O app avisa uma semana antes e na véspera, às ${time}. Dá para mudar depois.";
+
+  static String m12(title) => "Corrigir ${title}";
+
+  static String m13(title) => "Incluir ${title}";
+
+  static String m14(dates) =>
       "O plano também cita ${dates}. Confira qual vale.";
 
-  static String m12(count) =>
+  static String m15(count) =>
       "${Intl.plural(count, zero: 'Selecione uma atividade', one: 'Salvar ${count} atividade', other: 'Salvar ${count} atividades')}";
 
-  static String m13(count, discipline) =>
+  static String m16(count, discipline) =>
       "${Intl.plural(count, one: '${count} atividade salva em ${discipline}.', other: '${count} atividades salvas em ${discipline}.')}";
 
-  static String m14(selected, total) => "Selecionadas: ${selected} de ${total}";
+  static String m17(selected, total) => "Selecionadas: ${selected} de ${total}";
 
-  static String m15(count) =>
+  static String m18(count) =>
       "${Intl.plural(count, zero: 'Nenhuma data encontrada', one: '${count} data encontrada', other: '${count} datas encontradas')}";
 
-  static String m16(percent) => "Lendo o plano… ${percent}%";
+  static String m19(percent) => "Lendo o plano… ${percent}%";
 
-  static String m17(count, name) =>
+  static String m20(count, name) =>
       "${Intl.plural(count, one: '${count} data para conferir', other: '${count} datas para conferir')} em ${name}";
 
-  static String m18(name) => "Remover ${name}";
+  static String m21(name) => "Remover ${name}";
 
-  static String m19(count) =>
+  static String m22(count) =>
       "${Intl.plural(count, zero: 'Nenhuma atividade salva', one: '${count} atividade salva', other: '${count} atividades salvas')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -234,6 +242,45 @@ class MessageLookup extends MessageLookupByLibrary {
       "Nenhuma disciplina ainda",
     ),
     "disciplinesTitle": MessageLookupByLibrary.simpleMessage("Disciplinas"),
+    "remindersBlockedMessage": MessageLookupByLibrary.simpleMessage(
+      "As notificações do SemestreFácil estão desligadas no celular. Sem elas, nenhum lembrete chega.",
+    ),
+    "remindersBlockedTitle": MessageLookupByLibrary.simpleMessage(
+      "Os lembretes estão bloqueados",
+    ),
+    "remindersFailed": MessageLookupByLibrary.simpleMessage(
+      "Não foi possível agendar os lembretes. Feche o app e abra de novo.",
+    ),
+    "remindersLeadDayBefore": MessageLookupByLibrary.simpleMessage(
+      "Na véspera",
+    ),
+    "remindersLeadDays": m9,
+    "remindersLeadSameDay": MessageLookupByLibrary.simpleMessage("No dia"),
+    "remindersLeadWeek": MessageLookupByLibrary.simpleMessage(
+      "Uma semana antes",
+    ),
+    "remindersNext": m10,
+    "remindersNone": MessageLookupByLibrary.simpleMessage(
+      "Nenhum lembrete pela frente. Eles são criados sozinhos quando você cadastra atividades.",
+    ),
+    "remindersNotNow": MessageLookupByLibrary.simpleMessage("Agora não"),
+    "remindersOfferMessage": m11,
+    "remindersOfferTitle": MessageLookupByLibrary.simpleMessage(
+      "Quer receber lembretes das provas e entregas?",
+    ),
+    "remindersOpenSettings": MessageLookupByLibrary.simpleMessage(
+      "Abrir configurações",
+    ),
+    "remindersSwitch": MessageLookupByLibrary.simpleMessage(
+      "Receber lembretes",
+    ),
+    "remindersSwitchHint": MessageLookupByLibrary.simpleMessage(
+      "Notificações antes das provas, dos trabalhos e das outras atividades.",
+    ),
+    "remindersTime": MessageLookupByLibrary.simpleMessage("Horário"),
+    "remindersTitle": MessageLookupByLibrary.simpleMessage("Lembretes"),
+    "remindersTurnOn": MessageLookupByLibrary.simpleMessage("Ativar lembretes"),
+    "remindersWhen": MessageLookupByLibrary.simpleMessage("Quando avisar"),
     "reviewDiscipline": MessageLookupByLibrary.simpleMessage("Disciplina"),
     "reviewDisciplineExisting": MessageLookupByLibrary.simpleMessage(
       "Você já tem essa disciplina. As atividades vão entrar nela.",
@@ -241,24 +288,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "reviewDisciplineRequired": MessageLookupByLibrary.simpleMessage(
       "Informe a disciplina.",
     ),
-    "reviewEdit": m9,
+    "reviewEdit": m12,
     "reviewEditDone": MessageLookupByLibrary.simpleMessage("Pronto"),
     "reviewEditTitle": MessageLookupByLibrary.simpleMessage(
       "Corrigir atividade",
     ),
-    "reviewInclude": m10,
+    "reviewInclude": m13,
     "reviewIntro": MessageLookupByLibrary.simpleMessage(
       "Confira com o plano de ensino. Desmarque o que não quiser salvar e toque em uma atividade para corrigir.",
     ),
-    "reviewOtherDates": m11,
-    "reviewSave": m12,
-    "reviewSaved": m13,
-    "reviewSelectedCount": m14,
+    "reviewOtherDates": m14,
+    "reviewSave": m15,
+    "reviewSaved": m16,
+    "reviewSelectedCount": m17,
     "reviewTitle": MessageLookupByLibrary.simpleMessage("Revisar datas"),
     "somethingWentWrong": MessageLookupByLibrary.simpleMessage(
       "Algo deu errado. Tente novamente.",
     ),
-    "syllabusDatesFound": m15,
+    "syllabusDatesFound": m18,
     "syllabusFailed": MessageLookupByLibrary.simpleMessage(
       "Não foi possível ler este PDF.",
     ),
@@ -281,11 +328,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "syllabusPrivacyNote": MessageLookupByLibrary.simpleMessage(
       "Os PDFs ficam só neste aparelho, para seu uso pessoal.",
     ),
-    "syllabusReading": m16,
-    "syllabusReadyToReview": m17,
-    "syllabusRemove": m18,
+    "syllabusReading": m19,
+    "syllabusReadyToReview": m20,
+    "syllabusRemove": m21,
     "syllabusReview": MessageLookupByLibrary.simpleMessage("Revisar e salvar"),
-    "syllabusSaved": m19,
+    "syllabusSaved": m22,
     "syllabusSeeActivities": MessageLookupByLibrary.simpleMessage(
       "Ver atividades",
     ),

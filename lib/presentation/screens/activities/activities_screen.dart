@@ -9,13 +9,17 @@ import 'package:semestrefacil/presentation/theme/extensions.dart';
 import '../../../domain/activities/models/activity.dart';
 import '../../../domain/disciplines/models/discipline.dart';
 import '../../../generated/l10n.dart';
+import '../../blocs/reminders_bloc/reminders_bloc.dart';
+import '../../blocs/reminders_bloc/reminders_state.dart';
 import '../../constants/app_images.dart';
 import '../../widgets/activity_type_display.dart';
 import '../../widgets/centered_message.dart';
 import '../../widgets/countdown.dart';
 import '../../widgets/default_snackbar.dart';
 import '../../widgets/error_view.dart';
+import '../../widgets/reminders_card.dart';
 import '../activity_form/activity_form_entry.dart';
+import '../reminders/reminders_entry.dart';
 import '../syllabus_upload/syllabus_upload_entry.dart';
 import 'activities_bloc.dart';
 import 'activities_effect.dart';
@@ -92,7 +96,10 @@ class _ActivitiesScreenState extends State<ActivitiesScreen> {
     return Scaffold(
       // Adding a syllabus adds a discipline, so it lives on that tab. Only the
       // welcome, before there is anything, offers it here.
-      appBar: AppBar(title: Text(s.activitiesTitle)),
+      appBar: AppBar(
+        title: Text(s.activitiesTitle),
+        actions: const [_RemindersButton()],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _addActivity,
         icon: const Icon(Icons.add_rounded),
@@ -234,6 +241,7 @@ class _ActivitiesList extends StatelessWidget {
       ),
       children: [
         _NextDaysBoard(state: state),
+        const _RemindersNotice(),
         const SizedBox(height: 16),
         if (state.disciplines.length > 1) ...[
           // In line with the type chips below, which start at the edge.
@@ -334,6 +342,57 @@ class _NextDaysBoard extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+
+/// Opens the reminders, and tells whether they are on.
+class _RemindersButton extends StatelessWidget {
+  const _RemindersButton();
+
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<RemindersBloc, RemindersState>(
+      builder: (context, state) => IconButton(
+        onPressed: () => context.push(RemindersEntry.path),
+        tooltip: S.of(context).remindersTitle,
+        icon: Icon(
+          state.settings.isOn && state.isAllowed
+              ? Icons.notifications_active_outlined
+              : Icons.notifications_off_outlined,
+        ),
+      ),
+    );
+  }
+}
+
+/// Offers the reminders until the student decides, and warns when the phone
+/// blocks them. Takes no room otherwise.
+class _RemindersNotice extends StatelessWidget {
+  const _RemindersNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    final bloc = BlocProvider.of<RemindersBloc>(context);
+
+    return BlocBuilder<RemindersBloc, RemindersState>(
+      builder: (context, state) {
+        final card = switch (state) {
+          _ when state.isUndecided => RemindersOfferCard(
+            settings: state.settings,
+            onAccept: bloc.turnOn,
+            onRefuse: bloc.turnOff,
+          ),
+          _ when state.isBlocked => RemindersBlockedCard(
+            onOpenSettings: bloc.openPhoneSettings,
+          ),
+          _ => null,
+        };
+        if (card == null) return const SizedBox.shrink();
+        return Padding(padding: const EdgeInsets.only(top: 16), child: card);
+      },
     );
   }
 }

@@ -46,6 +46,7 @@ UC02 — Gerenciar disciplinas
 UC03 — Consultar lista de atividades
 UC04 — Consultar calendário
 UC05 — Importar plano de ensino
+UC06 — Configurar lembretes
 
 Dados fictícios disponíveis:
 - exemplos/plano-de-ensino-exemplo.pdf: plano de ensino fictício da
@@ -115,7 +116,19 @@ Roteiro sugerido para o avaliador:
       Tocar no dia de novo volta para o mês inteiro.
    c. "Voltar para hoje" volta ao mês atual.
 
-6. Para terminar, na aba Disciplinas, exclua Programação Funcional. O app
+6. UC06 — Configurar lembretes
+   a. Na aba Atividades, toque em "Ativar lembretes" no cartão "Quer
+      receber lembretes das provas e entregas?" e permita as notificações.
+      (O cartão aparece quando já há atividades. O sino no alto da aba
+      leva às mesmas opções a qualquer momento.)
+   b. Toque no sino. Escolha os dias do aviso (uma semana antes, 3 dias
+      antes, na véspera ou no dia) e o horário. A tela mostra qual é o
+      próximo lembrete.
+   c. Para ver um lembrete chegar na hora: cadastre uma atividade para
+      hoje, marque "No dia" e escolha um horário dois ou três minutos à
+      frente. Pode fechar o app.
+
+7. Para terminar, na aba Disciplinas, exclua Programação Funcional. O app
    avisa que as 6 atividades dela também serão excluídas.
 
 Para recomeçar do zero, limpe os dados do app nas configurações do
@@ -127,7 +140,9 @@ Android (Apps > SemestreFácil > Armazenamento > Limpar dados).
 - Só Android. Não há versão para iPhone nem para a web.
 - Os dados ficam só no aparelho: não há conta, sincronização nem backup.
   Desinstalar o app apaga tudo.
-- Lembretes por notificação ficaram fora do MVP.
+- O Android pode entregar um lembrete até uma hora depois do horário
+  escolhido. Alguns aparelhos também seguram os avisos de apps em economia
+  de bateria, e "Forçar parada" cancela os lembretes até o app ser aberto.
 - A leitura do PDF segue o modelo de plano de ensino da UFOP (tabela de
   atividades avaliativas e cronograma) e é uma sugestão: o estudante
   confere tudo na revisão antes de salvar.
