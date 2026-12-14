@@ -28,6 +28,7 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
   late List<Photo> _photos;
   late int _index;
   var _isZoomed = false;
+  var _fingerCount = 0;
 
   Photo get _photo => _photos[_index];
 
@@ -61,6 +62,12 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
       _isZoomed = false;
     });
     _pageController.jumpToPage(_index);
+  }
+
+  void _onFingersChanged(int change) {
+    // A finger may still be down when the screen closes.
+    if (!mounted) return;
+    setState(() => _fingerCount += change);
   }
 
   Future<void> _changeDate() async {
@@ -108,24 +115,33 @@ class _PhotoViewerScreenState extends State<PhotoViewerScreen> {
             style: context.typography.subtitle.copyWith(color: Colors.white),
           ),
         ),
-        body: PageView.builder(
-          controller: _pageController,
-          // While zoomed in, dragging moves the photo instead of the page.
-          physics: _isZoomed ? const NeverScrollableScrollPhysics() : null,
-          onPageChanged: (index) => setState(() {
-            _index = index;
-            _isZoomed = false;
-          }),
-          itemCount: _photos.length,
-          itemBuilder: (context, index) => _ZoomablePhoto(
-            key: ValueKey(_photos[index].id),
-            photo: _photos[index],
-            label: s.photoLabel(
-              index + 1,
-              _photos.length,
-              photoDayLabel(context, _photos[index].date),
+        body: Listener(
+          onPointerDown: (_) => _onFingersChanged(1),
+          onPointerUp: (_) => _onFingersChanged(-1),
+          onPointerCancel: (_) => _onFingersChanged(-1),
+          child: PageView.builder(
+            controller: _pageController,
+            // While zoomed in, dragging moves the photo instead of the page. With
+            // two fingers the page would win over the zoom, as it needs less
+            // movement to start.
+            physics: _isZoomed || _fingerCount > 1
+                ? const NeverScrollableScrollPhysics()
+                : null,
+            onPageChanged: (index) => setState(() {
+              _index = index;
+              _isZoomed = false;
+            }),
+            itemCount: _photos.length,
+            itemBuilder: (context, index) => _ZoomablePhoto(
+              key: ValueKey(_photos[index].id),
+              photo: _photos[index],
+              label: s.photoLabel(
+                index + 1,
+                _photos.length,
+                photoDayLabel(context, _photos[index].date),
+              ),
+              onZoomChanged: (isZoomed) => setState(() => _isZoomed = isZoomed),
             ),
-            onZoomChanged: (isZoomed) => setState(() => _isZoomed = isZoomed),
           ),
         ),
         bottomNavigationBar: SafeArea(
