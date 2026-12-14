@@ -1,25 +1,62 @@
 # SemestreFácil
 
-Aplicativo Android para estudantes universitários acompanharem planos de ensino, provas e trabalhos em um só lugar.
+Aplicativo Android para estudantes universitários acompanharem as provas, os trabalhos e as listas do semestre em um só lugar. O estudante importa o PDF do plano de ensino, o app acha as datas das avaliações e o estudante confere tudo antes de salvar.
+
+Projeto de Curso de CSI485 — Engenharia de Software I, UFOP, 2026/2.
+
+| | |
+| --- | --- |
+| Equipe | João Davi Franco Gonçalves e Vinicius Ferreira de Deus |
+| Cliente | estudante de Engenharia de Computação da UFOP (ICEA) |
+| Versão | 1.2.0 ([última release](https://github.com/jdavifranco/semestrefacil/releases/latest)) |
+
+## Para avaliar
+
+O guia do avaliador é o [`LEIAME.txt`](LEIAME.txt) (Template 25). Ele traz a instalação, um roteiro de teste para cada caso de uso e as limitações conhecidas.
+
+- **APK:** `SemestreFacil-1.2.0.apk`, na página [Releases](https://github.com/jdavifranco/semestrefacil/releases/latest). Requer Android 7.0 ou mais novo.
+- **Plano de ensino fictício** para testar a importação: [`exemplos/plano-de-ensino-exemplo.pdf`](exemplos/plano-de-ensino-exemplo.pdf).
+
+O app começa vazio e guarda tudo no aparelho. Não usa internet nem conta.
+
+## Casos de uso e onde estão no código
+
+Os requisitos são os do documento de requisitos da Etapa 2. A matriz de rastreabilidade completa (Template 24, Etapa 4) traz também a origem de cada requisito e os testes de aceitação.
+
+| Caso de uso | Requisito | Telas em `lib/presentation/screens/` | Casos de uso do domínio |
+| --- | --- | --- | --- |
+| UC01 Gerenciar atividades | RF01 | `activity_form`; excluir em `activities`; tocar numa atividade em `calendar` abre a edição | `AddActivity`, `GetActivity`, `UpdateActivity`, `DeleteActivity` |
+| UC02 Gerenciar disciplinas | RF01 | `disciplines`, com a folha `widgets/discipline_sheet.dart` | `WatchDisciplines`, `AddDiscipline`, `UpdateDiscipline`, `DeleteDiscipline` |
+| UC03 Consultar lista de atividades | RF02 | `activities` | `WatchActivities` |
+| UC04 Consultar calendário | RF02 | `calendar` | `WatchActivities` |
+| UC05 Importar plano de ensino | RF03 | `syllabus_upload`, `syllabus_review` | `PickSyllabusFile`, `ReadSyllabusFile`, `SaveSyllabusActivities` |
+
+Dois requisitos não funcionais também aparecem no código:
+
+- **RNF01 (manutenibilidade, outros formatos de PDF):** toda a leitura das datas fica no `SyllabusParser`. Para aceitar outro formato de plano, só essa classe muda (veja [Leitura dos planos de ensino](#leitura-dos-planos-de-ensino)).
+- **RNF02 (privacidade e armazenamento local):** os dados ficam num banco local (drift) e o PDF é lido no próprio aparelho. O APK não pede a permissão de internet.
 
 ## Como rodar
 
-Requer Flutter 3.47 ou mais recente.
+Requer Flutter 3.47 ou mais novo (testado com o 3.50.2), o Android SDK e o JDK 17 ou mais novo.
 
 ```
 flutter pub get
-flutter run
+flutter run                  # no celular ou emulador conectado
+flutter test                 # testes automatizados
+flutter build apk --release  # gera build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Geração de código
+## Testes
 
-| Depois de alterar | Rode |
-| --- | --- |
-| `lib/l10n/*.arb` | `make intl` ou `dart run intl_utils:generate` |
-| tabelas do drift ou anotações do injectable | `make build-runner` ou `dart run build_runner build` |
-| `assets/images/logo.png` (ícone do app) | `dart pub global activate flutter_launcher_icons` e `dart pub global run flutter_launcher_icons` |
+O `flutter test` não precisa de aparelho:
 
-Não edite à mão `lib/generated/` nem arquivos `*.g.dart` e `*.config.dart`.
+- `test/domain`: o `SyllabusParser`, com linhas no formato dos planos reais e do plano de exemplo, e as regras das disciplinas.
+- `test/data`: o banco (drift em memória), os repositórios e a leitura do PDF.
+- `test/presentation`: cada tela com o seu bloc, sobre repositórios falsos.
+- `test/app_test.dart`: o app inteiro, com a injeção de dependências real, banco em memória e um PDF simulado. Cobre a navegação pelas abas, a importação de um plano, o cadastro de atividades, a exclusão de disciplinas, o idioma e o tema.
+
+Os testes de aceitação com o cliente (Template 22) são manuais e ficam nos documentos da Etapa 4.
 
 ## Arquitetura
 
@@ -75,7 +112,7 @@ Os testes do parser usam linhas no formato dos planos reais de 2026/2, sem nomes
 
 #### Acertos nos planos reais
 
-Medido em 09/12/2026 com o APK de release (1.1.0) no emulador. Cada plano foi importado até a tela de revisão, sem salvar, e o resultado foi comparado com as avaliações datadas do PDF (tabela de atividades avaliativas e cronograma). Os PDFs não estão no repositório.
+Medido em 09/12/2026 com o APK de release (1.1.0) no emulador. A versão 1.2.0 não mudou a leitura. Cada plano foi importado até a tela de revisão, sem salvar, e o resultado foi comparado com as avaliações datadas do PDF (tabela de atividades avaliativas e cronograma). Os PDFs não estão no repositório.
 
 | Plano | Avaliações com data no PDF | Achadas na data certa | A mais | Observação |
 | --- | --- | --- | --- | --- |
@@ -97,9 +134,45 @@ adb push exemplos/plano-de-ensino-exemplo.pdf /sdcard/Download/
 
 O PDF é gerado por `exemplos/gerar_plano_exemplo.py`, que só usa a biblioteca padrão do Python. Para mudar as datas, edite o script, rode `python exemplos/gerar_plano_exemplo.py` e atualize as mesmas linhas no grupo `the sample syllabus` de `test/domain/syllabus/syllabus_parser_test.dart`.
 
-### Nova tabela
+## Bibliotecas reutilizadas
 
-Crie o arquivo em `lib/data/database/tables/`, registre a tabela em `AppDatabase`, aumente `schemaVersion`, adicione um bloco `if (from < N)` em `onUpgrade` e rode `make build-runner`. Só os datasources consultam o banco.
+As versões estão no `pubspec.lock`. O registro de reuso completo, com licenças e motivos, é o Template 21 da Etapa 4.
+
+| Biblioteca | Para quê |
+| --- | --- |
+| Flutter | Telas e build do APK Android |
+| drift (SQLite) | Banco local de disciplinas e atividades, com migrações por versão |
+| pdfrx (PDFium) | Ler o PDF no aparelho, com a posição de cada letra na página |
+| file_picker | Seletor de arquivos do Android, sem pedir permissão de armazenamento |
+| flutter_bloc e rxdart | Estado de cada tela (um Cubit por tela) e efeitos únicos, como snackbar e navegação |
+| go_router | Navegação e abas da barra inferior |
+| get_it e injectable | Injeção de dependências gerada a partir de anotações |
+| shared_preferences | Preferência de tema |
+| intl e intl_utils | Textos em português e inglês, e datas em português |
+
+## Versões
+
+O MVP foi entregue em incrementos, cada um num pull request.
+
+| Versão | Data | O que mudou |
+| --- | --- | --- |
+| 1.0.0 | 01/12/2026 | Protótipo: telas de início, atividades, formulário e envio do plano, com dados fictícios só na memória. |
+| Incremento 1 ([#1](https://github.com/jdavifranco/semestrefacil/pull/1)) | 08/12/2026 | Banco local, disciplinas, calendário e leitura do PDF do plano de ensino. |
+| Incremento 2 ([#3](https://github.com/jdavifranco/semestrefacil/pull/3)) | 10/12/2026 | Filtro por disciplina, quantos dias faltam no calendário, plano de exemplo e Flutter 3.50. |
+| 1.1.0, incremento 3 ([#4](https://github.com/jdavifranco/semestrefacil/pull/4)) | 10/12/2026 | Ícone, medição da leitura nos planos reais e LEIAME. Primeira versão do MVP ([release v1.1.0](https://github.com/jdavifranco/semestrefacil/releases/tag/v1.1.0)). |
+| 1.2.0 ([#6](https://github.com/jdavifranco/semestrefacil/pull/6)) | 13/12/2026 | Abas na barra inferior, a partir de uma sugestão do cliente: o app abre nas atividades. Importar o plano passou para "Nova disciplina" ([release v1.2.0](https://github.com/jdavifranco/semestrefacil/releases/tag/v1.2.0)). |
+
+## Como desenvolver
+
+### Geração de código
+
+| Depois de alterar | Rode |
+| --- | --- |
+| `lib/l10n/*.arb` | `make intl` ou `dart run intl_utils:generate` |
+| tabelas do drift ou anotações do injectable | `make build-runner` ou `dart run build_runner build` |
+| `assets/images/logo.png` (ícone do app) | `dart pub global activate flutter_launcher_icons` e `dart pub global run flutter_launcher_icons` |
+
+Não edite à mão `lib/generated/` nem arquivos `*.g.dart` e `*.config.dart`.
 
 ### Nova tela
 
@@ -113,8 +186,16 @@ Crie `lib/presentation/screens/<tela>/` com:
 
 Depois registre a rota em `NavigationController`, sempre apontando para o `Entry`. As abas da barra inferior (Atividades, Calendário e Disciplinas) são os ramos do `StatefulShellRoute`. As outras telas são rotas de primeiro nível e abrem por cima da barra. Navegue com `context.push(OutraEntry.path)` (o voltar retorna à tela atual) ou `context.go(OutraEntry.path)` (troca de aba e fecha o que estava aberto por cima).
 
+### Nova tabela
+
+Crie o arquivo em `lib/data/database/tables/`, registre a tabela em `AppDatabase`, aumente `schemaVersion`, adicione um bloco `if (from < N)` em `onUpgrade` e rode `make build-runner`. Só os datasources consultam o banco.
+
 ### Textos, cores e imagens
 
 - Textos: `S.of(context).chave`
 - Cores e tipografia: `context.colors` e `context.typography`
 - Imagens: `AppImages.nome`
+
+## Uso de IA
+
+O código do MVP e a documentação deste repositório foram escritos com ajuda do Claude Code (Anthropic). A política de IA da disciplina permite isso com declaração. A declaração completa está no relatório final (Template 13).
